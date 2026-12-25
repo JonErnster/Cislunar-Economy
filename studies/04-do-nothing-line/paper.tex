@@ -1,0 +1,55 @@
+% Applied study 04. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{04}{Put a Price on Do Nothing}{Idle machine hours, a new machine, and the option that every capital request leaves out}{capital budgeting, capacity expansion, net present value, demand uncertainty}
+\begin{abstract}
+A capital request usually compares a new machine with no machine. It leaves out two options: the cost of no action, and the hours that the current machines stand idle. This paper prices four options for a synthetic cell in which \val{idle}\% of the available hours have no crew. Demand is uncertain. With no action, the expected lost margin over six years is \$\val{exp6} million, with an 80\% range from \$\val{exp6lo} to \$\val{exp6hi} million. A crew for the idle hours has the best net present value, $\val{flow}$ million dollars above no action. A new machine alone gives $\val{buy}$ million. After the idle hours have a crew, the machine adds $\val{addbuy}$ million, so it destroys value at the base margin. The ranking depends on the margin of one unit, and the paper gives the three margins at which the decision changes.
+\end{abstract}
+\keywords{capital budgeting, capacity expansion, net present value, demand uncertainty}
+
+\section{Question}
+A manager who asks for a machine must show that the machine pays. Two weak points are common in the request. The base case is a flat line, although demand moves and lost orders have a cost. The request also takes the staffed hours as the capacity, although the same machines could run longer. This paper asks how the ranking of the options changes when both points are corrected.
+
+\section{Related work}
+Factory physics separates the capacity of a machine from the capacity of a staffed machine and treats utilization, variability and lead time together \citep{hopp2011}. The benefit of flexible capacity under uncertain demand is well known: a limited quantity of flexibility gives most of the benefit of full flexibility \citep{jordan1995}. Staffed hours are a flexible form of capacity, because a plant can add them in weeks and remove them again.
+
+\section{Model}
+The cell can make 24 units a year with a crew on each hour, and makes 15 units with the crew of today. Demand starts at 11 units a year. The growth rate for each path is normal with a mean of 28\% and a standard deviation of 15\%. Monthly noise is lognormal. The horizon is 72 months and the simulation uses 20,000 paths. For option $k$ with monthly capacity $C_k(t)$ and cost $K_k(t)$, the value is
+\begin{equation} \mathrm{NPV}_k = \mathbb{E}\sum_{t=0}^{71}\frac{m\,\min\{D(t),C_k(t)\}-K_k(t)}{(1+i)^{t/12}} - I_k, \end{equation}
+with margin $m=\$0.45$ million a unit and discount rate $i=10\%$. The options are:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Do nothing.} Capacity stays at 15 units a year.
+\item \textbf{Staff the idle hours.} Capacity is 24 units a year after three months, for \$0.9 million a year.
+\item \textbf{Buy a machine.} Eight more units a year after 14 months, for \$5.4 million and \$0.4 million a year.
+\item \textbf{Both.}
+\end{itemize}
+
+\section{Results}
+\tab{Value of each option above do nothing, in \$ million, at a margin of \$0.45 million a unit.}{lcccc}{
+Option & Mean & 10th percentile & 90th percentile & Chance of a loss (\%)\\\midrule
+Staff the idle hours & $\val{flow}$ & $\val{flowlo}$ & $\val{flowhi}$ & \val{flowneg}\\
+Buy a machine & $\val{buy}$ & $\val{buylo}$ & $\val{buyhi}$ & \val{buyneg}\\
+Both & $\val{both}$ & $\val{bothlo}$ & $\val{bothhi}$ & \val{bothneg}}
+
+\subsection{No action has a cost}
+Demand first passes the staffed capacity after a median of \val{cross} months. The expected loss is \val{lost1} units in year one, \val{lost3} in year three and \val{lost6} in year six. The loss is small when the request is written and large when the machine would arrive. A request that shows only the first year will always favor no action.
+
+\subsection{Order of the options}
+Table~\ref{tab} shows that the idle hours come first. They need no capital, start in three months, and stop if demand does not come. The machine has a positive mean when it stands alone, but its value comes from units that the idle hours could also make. After those hours have a crew, the machine is worth $\val{addbuy}$ million.
+
+\subsection{Margins that change the decision}
+The margin is the input that people dispute most. The model gives the margins at which each decision changes. Idle hours pay above \$\val{be_flow} million a unit. A machine alone pays above \$\val{be_buy} million. A machine after the idle hours pays only above \$\val{be_add} million. A group that cannot agree on the margin can perhaps agree on which side of these three values it is.
+
+\fig{Left: median demand with an 80\% band, against the two capacities. Right: value above do nothing for each margin.}
+
+\section{Discussion}
+A good request has four lines. The first line is the expected loss with no action, for each year and with a range. The second line is the best option that needs no capital. The third line is the machine, valued after the second line and not before it. The fourth line is the break-even margin. The paper does not say that machines are a bad purchase. With faster growth or a higher margin, the third line becomes positive, and the same table shows it.
+
+It is also useful to state a trigger. For example: buy the machine when demand stays above 90\% of the full capacity for six months. A trigger turns a debate about a forecast into a measurement.
+
+\section{Limits}
+All inputs are made up. The model has one product and one resource, so it cannot show a bottleneck that moves. It assumes that a crew can be found in three months and that lost demand never comes back. It includes no tax, no resale value and no cost of overtime. A lead time that grows as utilization approaches one would add a cost to no action before demand passes the capacity, so the loss here is a low estimate in that respect.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

@@ -1,0 +1,54 @@
+% Applied study 19. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{19}{Split the Shop or Share It?}{Repeat work and urgent work on the same machines}{queueing, resource pooling, priority, urgent work, variability}
+\begin{abstract}
+A shop that makes repeat parts and urgent parts can give each its own machines. The idea looks clean. This paper compares a split with a shared shop on synthetic work with equal machines. At 85\% utilization, one shared queue gives each class a mean wait of \val{share_rep} days. A split of six machines into four and two gives the repeat work \val{split_rep} days and the urgent work \val{split_urg} days. The split hurts the class that it was made to protect. One shared queue in which urgent work goes first gives the urgent work \val{prio_urg} days and the repeat work \val{prio_rep} days. The exception is long urgent jobs: when they take three times the time of a repeat job, the priority makes repeat work wait \val{lg_prio_rep} days, and a split is worth a study.
+\end{abstract}
+\keywords{queueing, resource pooling, priority, urgent work, variability}
+
+\section{Question}
+Repeat production wants a steady rhythm. Urgent work, such as development parts and repairs, arrives without a plan. When both use the same machines, each side has a complaint. This paper asks which of three arrangements gives the lowest wait: one queue, separate machines, or one queue with a priority.
+
+\section{Related work}
+Smith and Whitt proved that two service systems with equal service times never lose when they join their servers, and showed that they can lose when the service times are different \citep{smith1981}. Cobham gave the wait of each class under a priority order \citep{cobham1954}. Jordan and Graves showed that a small quantity of flexibility gives most of the benefit of full flexibility \citep{jordan1995}. The case of mixed work in a small shop lies between the proofs, so this paper uses simulation.
+
+\section{Model}
+There are six equal machines. Jobs arrive at random and 65\% are repeat jobs. Repeat jobs have a mean of one day and a squared coefficient of variation of 0.25. Urgent jobs have a mean of one day and a squared coefficient of variation of 3. The split gives four machines to the repeat work and two to the urgent work, which is close to their shares of the load. The three arrangements are:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Share.} One queue in order of arrival.
+\item \textbf{Split.} Two queues with their own machines.
+\item \textbf{Urgent first.} One queue. A free machine takes the oldest urgent job, and a job that runs is never stopped.
+\end{itemize}
+Each result is the mean of five runs with 30,000 jobs. For pooled servers with $m$ machines the wait falls roughly as
+\begin{equation} W_q \approx \frac{c_a^2+c_s^2}{2}\cdot\frac{u^{\sqrt{2(m+1)}-1}}{m(1-u)}\,t_e, \end{equation}
+so a pool of two at the same utilization has a longer wait than a pool of six \citep{sakasegawa1977}.
+
+\section{Results}
+\tab{Wait in days at 85\% utilization, equal mean job times.}{lccccc}{
+& \multicolumn{2}{c}{Repeat work} & \multicolumn{2}{c}{Urgent work} & All\\
+Arrangement & Mean & 90th pct. & Mean & 90th pct. & Mean\\\midrule
+Share & \val{share_rep} & \val{share_rep90} & \val{share_urg} & \val{share_urg90} & \val{share_all}\\
+Split 4 + 2 & \val{split_rep} & \val{split_rep90} & \val{split_urg} & \val{split_urg90} & \val{split_all}\\
+Urgent first & \val{prio_rep} & \val{prio_rep90} & \val{prio_urg} & \val{prio_urg90} & \val{prio_all}}
+
+\subsection{The split fails for urgent work}
+The two urgent machines have the most variable work and the smallest pool (Table~\ref{tab}). One long job blocks half of the capacity. The 90th percentile of the wait is \val{split_urg90} days. The repeat work gains a tenth of a day.
+
+\subsection{A rule does what the split was meant to do}
+Urgent first gives a mean wait of \val{prio_urg} days for urgent work and adds approximately a third of a day to repeat work. The mean over all jobs does not change. The figure shows the same order at each utilization from 60 to 90\%.
+
+\subsection{Short and long urgent jobs}
+If urgent jobs take half a day, the result is the same: \val{shu_prio} days with priority, \val{shu_split} with a split of five and one. If they take three days, the picture changes. One shared queue gives a wait of \val{lg_share_rep} days for both classes. Urgent first gives \val{lg_prio_urg} days for urgent work and \val{lg_prio_rep} for repeat work. A split of three and three gives the repeat work \val{lg_split_rep} days and the urgent work \val{lg_split_urg}. No arrangement is good for both.
+
+\fig{Mean wait of each class for three arrangements. The two panels have the same scale.}
+
+\section{Discussion}
+Before a manager moves machines, three facts are useful: the share of urgent work, its mean time compared with repeat work, and its variation. If the mean times are similar, share the machines and write the priority on one line. Limit the priority to a fixed share of the work, since a priority for everyone is a priority for no one. If the urgent jobs are much longer, protect the repeat work with a minimum number of machines and let the other machines take either class. That is the small flexibility of Jordan and Graves.
+
+\section{Limits}
+The machines are equal and the setups are inside the job times. If a change between classes needs a long setup, the split gains. A separate cell has other benefits that a queue model does not show, such as a team that learns, a short path and a clear owner. Those can justify a cell. A shorter wait for urgent work cannot. The priority does not stop a job that runs. The model assumes that the priority mark is honest.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

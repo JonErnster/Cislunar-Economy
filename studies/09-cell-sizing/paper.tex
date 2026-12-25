@@ -1,0 +1,51 @@
+% Applied study 09. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{09}{Size the Cell from the Queue}{Release rhythm and machine count decide the lead time of a small cell}{cellular manufacturing, queueing approximation, capacity, release variability}
+\begin{abstract}
+A machine cell can fail because it has too few machines or because work arrives in lumps. This paper sizes a synthetic three-station cell with a queue formula and tests the formula with a simulation. With one lathe, one mill and two places for inspection and finish, the formula is within $\val{gap_hi}$ to $\val{gap_lo}$\% of the simulated mean lead time. The same machines give a 90th percentile of \val{p_lo} weeks with a level release and \val{p_hi} weeks with a lumpy release, an increase of \val{p90x}\%. Two more machines can repair the lumpy release: the mean becomes \val{s_buy} weeks, close to the \val{s_lo} weeks that four machines give with a level release. A release rule and two machines are therefore substitutes, and only one of them needs capital.
+\end{abstract}
+\keywords{cellular manufacturing, queueing approximation, capacity, release variability}
+
+\section{Question}
+A team that designs a cell must choose the number of machines at each station. Many teams use the load: total hours divided by available hours, rounded up. The load says if the cell can do the work. It does not say how long a job will take. This paper asks if a short formula predicts the lead time well enough to choose the machines, and how much of the answer depends on the release of work into the cell.
+
+\section{Related work}
+Kingman showed that the wait at a busy server grows with the variability of arrivals and services and with the ratio $u/(1-u)$ \citep{kingman1961}. Sakasegawa gave a simple form for several parallel machines \citep{sakasegawa1977}. Whitt linked stations in a network by an approximation of the variability of the departures \citep{whitt1983}. Fox showed when it is optimal to add one unit at a time at the place of the largest gain \citep{fox1966}. This paper joins these four parts and tests the result.
+
+\section{Model}
+Six jobs a week arrive and the cell has 110 staffed hours a week. The mean work is 14 hours for turning, 9 for milling and 22 for inspection and finish. The loads are \val{load} machines. At a station with $m$ machines, utilization $u=\lambda t_e/m$, and squared coefficients of variation $c_a^2$ and $c_s^2$ for arrivals and services, the mean wait is
+\begin{equation} W_q = \frac{c_a^2+c_s^2}{2}\cdot\frac{u^{\sqrt{2(m+1)}-1}}{m(1-u)}\,t_e. \end{equation}
+The arrivals of the next station have the variability
+\begin{equation} c_d^2 = 1+(1-u^2)(c_a^2-1)+\frac{u^2}{\sqrt m}(c_s^2-1). \end{equation}
+The search starts with the lowest stable number of machines and adds one machine at a time where it removes the most time, until the mean lead time is at most two times the work content. The simulation uses 20,000 jobs for each run and five runs.
+
+\section{Results}
+\tab{One cell with \val{m_lo} machines and three release rhythms. Lead time is in weeks.}{lcccc}{
+Release & Formula, mean & Simulation, mean & Simulation, 90th percentile & Formula error (\%)\\\midrule
+Level, $c_a^2=0.25$ & \val{f_lo} & \val{s_lo} & \val{p_lo} & $\val{gap_lo}$\\
+Random, $c_a^2=1$ & \val{f_mid} & \val{s_mid} & \val{p_mid} & $\val{gap_mid}$\\
+Lumpy, $c_a^2=4$ & \val{f_hi} & \val{s_hi} & \val{p_hi} & $\val{gap_hi}$}
+
+\subsection{The formula is sufficient for a design}
+The error of the formula is small against the effect that it must detect (Table~\ref{tab}). The work content is \val{work} hours, or \val{workw} weeks, so all of the lead time above that value is a wait.
+
+\subsection{Release has more effect than one machine}
+The utilizations of the stations are \val{util} in each row of the table. Only the rhythm of the release changes. The mean lead time rises from \val{s_lo} to \val{s_hi} weeks and the mean number of jobs in the cell from \val{wip_lo} to \val{wip_hi}. A load calculation gives the same answer for all three rows.
+
+\subsection{Two ways to the same lead time}
+For the goal of two times the work content, a level release needs \val{n_lo} machines (\val{m_lo}) and a lumpy release needs \val{n_hi} (\val{m_hi}). The lowest stable number is \val{n_min}.
+
+\fig{Left: the lead time of one cell against release variability. Right: the number of machines for each lead time goal.}
+
+\section{Discussion}
+A cell charter should name two numbers: the lead time that the cell promises, and the release rhythm that the promise needs. If the plant cannot hold the rhythm, it must buy the difference in machines or accept a longer promise. The cheapest change is often a calendar: release one job each day and not six on Monday.
+
+Report the 90th percentile to customers. The mean hides the jobs that cause the calls.
+
+\section{Limits}
+The model has no setup families, no operator who serves two machines, and no breakdowns. Those add variability and make the lead time longer. The approximation is known to be less accurate for low utilization with very irregular arrivals. All jobs follow one route. The formula predicts the mean only, so the percentile comes from the simulation.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

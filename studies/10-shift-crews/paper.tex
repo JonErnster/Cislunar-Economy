@@ -1,0 +1,49 @@
+% Applied study 10. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{10}{Where to Put the Next Operator}{One crew budget, four shifts, and a service curve that saturates}{staffing, shift planning, marginal analysis, machine tending}
+\begin{abstract}
+A plant has one crew budget and four shifts. Most of the crew works days, but machines wait for a person on each shift. This paper splits a synthetic crew of \val{tot} people so that the unmet machine hours are lowest. One more operator removes \val{mv_day} unmet hours a day on the day shift and \val{mv_nig} on the night shift, so the current split of \val{now} is not balanced. The best split is \val{best}. It removes \val{cut}\% of the unmet hours with the same people. A split in proportion to demand gives almost the same result. The practical message is modest: the split is easy to correct, the gain is small, and the larger part of the unmet hours is a question of total crew or of work that needs no operator.
+\end{abstract}
+\keywords{staffing, shift planning, marginal analysis, machine tending}
+
+\section{Question}
+Shift crews grow by history. People prefer days, and the office works days, so new operators go to the day shift. This paper asks where one more operator removes the most unmet work, how much the best split gains over the present one, and how precise the estimate of the service curve must be.
+
+\section{Related work}
+Staffing with demand that changes over the day is a standard problem for service systems \citep{green2007}. When each added unit has a smaller gain than the unit before, the greedy method that adds one unit at the place of the largest gain is optimal \citep{fox1966}. The effect of one operator who tends several machines is a form of shared resource. Sharing gives most of its benefit early and then saturates \citep{smith1981}.
+
+\section{Model}
+Shift $s$ has a demand of $D_s$ machine hours a day. A part $\phi_s$ of the demand runs without an operator. With crew $n$, the covered share is
+\begin{equation} S_s(n) = 1-(1-\phi_s)\exp\left(-\theta\,\frac{h\,n}{D_s}\right), \end{equation}
+where $h=7$ productive hours for each operator and $\theta=1.4$. The unmet hours are $U_s(n)=\mathbb{E}\,[D_s(1-S_s(n))]$ with a standard deviation of demand of 25\%. The mean demand is 230, 190, 130 and 90 hours for day, evening, night and weekend. The problem is
+\begin{equation} \min_{n_1,\dots,n_4}\sum_s U_s(n_s)\quad\text{subject to}\quad\sum_s n_s=\val{tot},\; n_s\ge 2. \end{equation}
+Each $U_s$ is convex in $n$, so the greedy method is exact. A complete search gives the same split.
+
+\section{Results}
+\tab{Four splits of one crew of \val{tot}. Order: day, evening, night, weekend.}{lcc}{
+Split & Crew & Unmet machine hours a day\\\midrule
+Today & \val{now} & \val{u0}\\
+In proportion to demand & \val{prop} & \val{uprop}\\
+Best & \val{best} & \val{u1}}
+
+\subsection{Marginal value}
+The value of one more operator is \val{mv_day} hours a day on days, \val{mv_eve} on evenings, \val{mv_nig} on nights and \val{mv_wkd} on weekends. Any split with unequal marginal values can be improved: move a person from the lowest to the highest. The next hire belongs to the night shift, if the present split stays.
+
+\subsection{Size of the gain}
+The best split decreases the unmet hours from \val{u0} to \val{u1} (Table~\ref{tab}). The curve is flat near the optimum, so the split in proportion to demand is as good in practice. This is useful. A plant can explain a proportional rule on a card and can apply it without this model.
+
+\subsection{Weak data are sufficient}
+The parameter $\theta$ must come from records, and a crew that hardly changes gives little information. With 25 days for each shift, the 90\% range of the estimate is \val{lo_s} to \val{hi_s} for a true value of 1.4. The plan from these weak estimates still gives a mean of \val{ul_s} unmet hours, equal to the best. The estimate is poor and the decision is good. A plan for the total crew would not have this property, because it needs the level of the curve and not only its shape.
+
+\fig{Left: unmet machine hours against crew. The dots are the present crews. Right: the present split and the best split.}
+
+\section{Discussion}
+The first step is to stop the drift: send the next hires to the shift with the largest marginal value. No person must change shift for this. The second step is to look at what remains. After the best split, \val{u1} hours a day are still unmet. More crew, more machines for each operator, or more work that runs without a person can remove them. The split cannot.
+
+\section{Limits}
+The service curve is an assumption about form. Real crews have different skills, and one certificate can decide which machine runs. The model leaves out overtime, shift premiums, fatigue and the wish of people to work days. Those can be larger than a gain of \val{cut}\%. The demand of a shift is also not fixed, because planners send work to the shift that has the crew. A plant should test the marginal value with one move and measure the shift before and after it.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

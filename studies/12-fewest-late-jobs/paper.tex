@@ -1,0 +1,57 @@
+% Applied study 12. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{12}{Fewest Late Jobs}{The Moore--Hodgson rule from one machine to a full shop, and its price}{scheduling, late jobs, Moore--Hodgson algorithm, dispatch rules, tardiness}
+\begin{abstract}
+If a queue cannot finish each job on time, which jobs must be late? For one machine the Moore--Hodgson algorithm gives the smallest possible number of late jobs. This paper checks an implementation against a complete search, applies the rule to each queue of a simulated job shop, and measures the price. The algorithm is optimal in \val{opt} of 200 small problems. On one queue of 25 jobs it leaves \val{one_mh} jobs late against \val{one_fifo} for first in, first out. In a full shop it decreases the late share from \val{fifo} to \val{mh}\%. The price falls on the jobs that it gives up: their mean lateness is \val{tard_mh} days against \val{tard_fifo}. A rule that counts late jobs must have a limit that protects the last one.
+\end{abstract}
+\keywords{scheduling, late jobs, Moore--Hodgson algorithm, dispatch rules, tardiness}
+
+\section{Question}
+Shops use the order of arrival, the earliest due date, or the voice of the person who calls most often. When the load is too high, each of these spreads the lateness over many jobs. This paper asks how many late jobs a better order can prevent, if the result for one machine survives in a shop with many machines, and who pays.
+
+\section{Related work}
+Moore published the algorithm in 1968 and credited a simpler form to Hodgson \citep{moore1968}. It is exact for one machine with all jobs present. For a job shop, no simple rule is optimal, and the survey literature compares rules by simulation \citep{panwalkar1977}. Baker showed that the best rule depends on how due dates are set and how tight they are \citep{baker1984}.
+
+\section{Method}
+\subsection{One machine}
+Sort the jobs by due date. Add them to the plan one by one. When the last job added is late, remove the longest job in the plan and put it at the end. With processing times $p_j$ and due dates $d_j$, the result minimizes
+\begin{equation} \sum_j U_j,\qquad U_j=\begin{cases}1 & C_j>d_j\\ 0 & \text{otherwise.}\end{cases} \end{equation}
+The first test compares it with all orders of seven jobs in 200 random problems. The second test uses 3,000 queues of 25 jobs in which the due dates cover 1.3 times the total work.
+
+\subsection{Full shop}
+The shop has six work centers and jobs that visit two to five of them. The mean load is 83\%, and \val{entry}\% of the jobs enter after their need date. Each time a machine becomes free, the rule runs on the queue at that machine. The due date of a step is the due date of the job minus the work that remains after the step. Four rules use the same 16 sets of jobs.
+
+\section{Results}
+\tab{Four queue rules. The last three columns are for the full shop.}{lcccc}{
+Rule & Late, one queue of 25 & Late (\%) & Mean days late & 98th percentile (days)\\\midrule
+First in, first out & \val{one_fifo} & \val{fifo} & \val{tard_fifo} & \val{p98_fifo}\\
+Earliest due date & \val{one_edd} & \val{edd} & \val{tard_edd} & \val{p98_edd}\\
+Shortest step & \val{one_spt} & \val{spt} & \val{tard_spt} & \val{p98_spt}\\
+Moore--Hodgson & \val{one_mh} & \val{mh} & \val{tard_mh} & \val{p98_mh}}
+
+\subsection{Fewer late jobs}
+On one machine the rule removes \val{one_gain}\% of the late jobs of the arrival order. In the full shop it removes \val{gain}\% (Table~\ref{tab}). The paired difference is \val{d_fifo} points against arrival order (95\% interval \val{lo_fifo} to \val{hi_fifo}) and \val{d_spt} points against the shortest step (\val{lo_spt} to \val{hi_spt}). Since \val{entry}\% of the jobs were late at entry, the rule is close to the lowest value that is possible.
+
+\subsection{Earliest due date fails here}
+Earliest due date is the most common advice, and in this shop it is no better than arrival order. It gives the machine to the job with the oldest date. That job is already lost, and the next job becomes late while it runs. The rule is good at another goal: it has the lowest 98th percentile, \val{p98_edd} days.
+
+\subsection{The price}
+The jobs that Moore--Hodgson gives up wait for a long time. Their mean lateness is \val{tard_mh} days and the 98th percentile is \val{p98_mh}. The count of late jobs improves and the worst promises become worse.
+
+\subsection{Bad estimates}
+With an error of a factor of about two in each estimated time, the late share rises from \val{mh} to \val{mh_err}\%. The rule needs the order of the times and not their exact values.
+
+\fig{Left: late jobs in the full shop. Right: how late the late jobs are.}
+
+\section{Discussion}
+The rule turns an implicit choice into a list. The jobs that it removes are the ones that somebody must talk to a customer about today. That is its best use: not as an automatic dispatcher, but as a daily list of the jobs that the shop cannot save without help. A person can then add capacity, divide the job, or agree on a new date.
+
+Two protections are necessary. Give each job a maximum age, after which it goes first. Give a weight to the few jobs whose lateness has a very high cost, because the rule counts each late job as one.
+
+\section{Limits}
+The shop has no setups, no transport and one machine at each center. If a setup depends on the sequence, the order of the rule can cost time that this model does not show. The rule sees only the queue at one machine and not the queues that follow. A large part of the jobs enters late in this shop, which makes earliest due date look worse than in a shop with sound dates.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

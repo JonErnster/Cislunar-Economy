@@ -1,0 +1,53 @@
+% Applied study 23. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{23}{Which Project Was That?}{Link a work session to its project from the files that it reads}{activity recognition, traceability, personal information management, AI agents, evaluation}
+\begin{abstract}
+A person who works with an AI agent on many projects leaves many sessions with no project name. This paper compares simple rules that link a session to a project, on \val{n} synthetic sessions with a known answer. A map from the start folder or the title gives a link to \val{map_cov}\% of the sessions, and \val{map_prec}\% of those links are right. A vote over the files that the session reads gives a link to \val{act_cov}\%, of which \val{act_prec}\% are right. If the winner must lead by two votes, \val{act2_prec}\% of the links are right at \val{act2_cov}\% coverage. The paper also shows a leak that makes a rule look better than it is: if the test counts evidence that the session made after its answer was known, the measured accuracy is \val{leak}\% and not \val{act_right}\%.
+\end{abstract}
+\keywords{activity recognition, traceability, personal information management, AI agents, evaluation}
+
+\section{Question}
+A log of work is useful only if each entry has the correct project. People do not label their sessions, and a label by rule can be wrong without any sign. This paper asks which evidence is the best, how a rule can decline to answer, and how a test of such a rule can go wrong.
+
+\section{Related work}
+TaskTracer recorded the use of files and windows to connect them with tasks \citep{dragunov2005}, and a later system predicted the task from the activity \citep{shen2006}. Research on software has the same problem with links between bug reports and code changes. Bachmann and coauthors showed that the missing links are not random, so a study of the linked cases alone is biased \citep{bachmann2010}. ReLink recovered links from the text and the time \citep{wu2011}. An agent session is an easier case in one way: it records each file that it opens.
+
+\section{Model}
+There are twelve projects with unequal shares of the work. A session starts in a project folder in 28\% of the cases, and the folder is then right in 80\% of them or random otherwise. A title names a project in 18\% of the cases, at 85\%. A session reads a Poisson number of files with a mean of 3. Each file belongs to the true project with a chance of 60\%, or to a random one otherwise. Let $n_k$ be the number of files read from project $k$. The vote rule is
+\begin{equation} \hat k = \arg\max_k n_k\quad\text{if}\quad n_{(1)}-n_{(2)}\ge t,\qquad\text{otherwise no link,} \end{equation}
+where $n_{(1)}$ and $n_{(2)}$ are the two highest counts and $t$ is the lead that the rule needs.
+
+\section{Results}
+\tab{Rules on all sessions. Right is the share of all sessions with a correct link.}{lccc}{
+Rule & Link given (\%) & Right, of all (\%) & Right, of links (\%)\\\midrule
+Folder or title & \val{map_cov} & \val{map_right} & \val{map_prec}\\
+Most-read project & \val{act_cov} & \val{act_right} & \val{act_prec}\\
+Most-read, lead of 2 & \val{act2_cov} & \val{act2_right} & \val{act2_prec}\\
+Lead of 2, then folder or title & \val{both_cov} & \val{both_right} & \val{both_prec}}
+
+\subsection{Files are better evidence than folders}
+The map has a hard limit: more than half of the sessions start in a general folder and have no useful title (Table~\ref{tab}). The files that a session reads exist in almost each session. The simple vote is right for two times as many sessions as the map.
+
+\subsection{A rule that can decline}
+A lead of two votes changes the character of the rule. It gives a link in \val{act2_cov}\% of the cases, and \val{act2_prec}\% of those are right. With the folder as a second choice, coverage is \val{both_cov}\% at \val{both_prec}\%. The best rule depends on the use. An archive wants coverage. An automatic action on a project wants the high precision.
+
+\subsection{Leaks}
+In a real test, the correct project often comes from the files that the session writes. A session that writes a file will also read it again. If those later reads enter the vote, the rule sees the answer. In the simulation this raises the accuracy from \val{act_right} to \val{leak}\%. The correct test uses only evidence from before the first write.
+
+\subsection{Small tests}
+A person must label the test set by hand, so it is small. If 40\% of the links are right in a test, the 95\% Wilson interval \citep{wilson1927} is \val{w30}\% for 30 sessions, \val{w100}\% for 100 and \val{w400}\% for 400. A test with 30 sessions can only find large differences.
+
+\fig{Left: what each rule does with all sessions. Right: coverage and precision when the winner must lead by 0 to 5 votes.}
+
+\section{Discussion}
+Store the evidence and not only the link. A record with the votes for each project lets a person see why the rule decided and lets a better rule run again later. Show the sessions with no link as a group. If they have something in common, for example a new project, that is the useful finding.
+
+Privacy is a design input. The rule needs only the project of each path. It does not need the text of the session, so the log should not keep it.
+
+\section{Limits}
+The reads are independent in the model. In practice a session opens many files of one folder in sequence, so the votes carry less information than their number. A session can also serve two projects, and the rule gives one answer. The shares in the model are assumptions. A person who always starts in the project folder has no need of any of this.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

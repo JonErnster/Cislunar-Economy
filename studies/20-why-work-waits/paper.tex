@@ -1,0 +1,69 @@
+% Applied study 20. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{20}{Why Work Waits}{A short card that finds the cause of idle time}{lead time, waiting time, diagnosis, workload control, job shop}
+\begin{abstract}
+A job in a shop waits for most of its lead time. The share is easy to compute and often appears on a slide. This paper shows that it does not help to choose a remedy. Four synthetic shops with four different main causes of waiting all have an idle share of \val{idle1}\%. A card with five simple measures from completed jobs separates them. With 20 jobs the card names the correct cause in \val{acc20}\% of the cases, with 50 jobs in \val{acc50}\% and with 200 jobs in \val{acc200}\%. The choice has value: a remedy for the correct cause cuts the lead time by \val{right}\%, and the same effort on a random cause cuts it by \val{rand}\%.
+\end{abstract}
+\keywords{lead time, waiting time, diagnosis, workload control, job shop}
+
+\section{Question}
+A team learns that its jobs are idle for three quarters of the time. The usual next step is a program that somebody liked at another plant: smaller batches, a limit on open jobs, a vendor meeting or a new schedule. Each of these acts on one cause of waiting. This paper asks if the causes can be separated with data that a shop already has, and how many jobs are necessary.
+
+\section{Related work}
+Kingman's formula explains why a busy and variable resource has a queue \citep{kingman1961}. Workload control explains the wait of jobs that were released too early \citep{land1998}. Factory physics gives the full list of the parts of lead time \citep{hopp2011}. The literature is rich in remedies for each cause and poor in short tests that choose between them.
+
+\section{The four causes}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Interference.} The job waits because other types of jobs use the same machines.
+\item \textbf{Early release.} The job was sent to the floor before a machine could take it.
+\item \textbf{Hand-off.} The job waits before or after a step outside the shop.
+\item \textbf{Inside queue.} The job waits in the normal queue of its own type of work.
+\end{itemize}
+
+\section{Method}
+Each synthetic shop has one dominant cause that holds 50 to 70\% of the wait. The other three share the remainder at random. The wait of a job is a sum of four gamma variables. For a sample of $n$ completed jobs, the card has five lines:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item idle time divided by lead time;
+\item the share of the wait during which another job type used the machine;
+\item the median wait before the first step, divided by the median lead time;
+\item one minus the mean lead time of jobs with no hand-off, divided by that of jobs with one;
+\item the idle share of the jobs with no hand-off.
+\end{enumerate}
+Lines 2, 3 and 4 are scores for the first three causes. The score of the inside queue is
+\begin{equation} s_4 = \max\{0,\;1-s_1-s_2-s_3\}. \end{equation}
+The card names the cause with the highest score. The test uses 2,000 shops for each sample size.
+
+\section{Results}
+\tab{The idle share and the hit rate of the card for each true cause, with 200 jobs.}{lcc}{
+True main cause & Idle share of lead time (\%) & Card names it (\%)\\\midrule
+Interference & \val{idle1} & \val{rec1}\\
+Early release & \val{idle2} & \val{rec2}\\
+Hand-off & \val{idle3} & \val{rec3}\\
+Inside queue & \val{idle4} & \val{rec4}}
+
+\subsection{The idle share is not a diagnosis}
+The idle share is the same for all four causes (Table~\ref{tab}), because the model gives each cause the same range of total wait. A real shop has no rule that prevents this. From shop to shop it moves between \val{idmin} and \val{idmax}\%, and this movement says nothing about the cause.
+
+\subsection{Fifty jobs are a good start}
+With 20 jobs the card is correct in three of four cases. With 50 jobs it is correct in \val{acc50}\%. Most shops can collect 50 completed jobs from their records in one afternoon.
+
+\subsection{Faster machines}
+At an idle share of \val{idle}\%, a cut of 30\% in the machine time gives \val{cut_touch}\% less lead time. A cut of 30\% in the wait gives \val{cut_wait}\%. The ratio is about \val{ratio} to 1. This part of the slide is correct: the wait is the larger target.
+
+\subsection{Value of the correct cause}
+A remedy that removes 60\% of the wait of one cause gives \val{right}\% less lead time if it fits the main cause, and \val{rand}\% if the cause is chosen at random.
+
+\fig{Left: the idle share of four shops with four causes. Right: the true cause and the cause that the card names, with 200 jobs.}
+
+\section{Discussion}
+Each cause has its own remedy. For interference, use a priority or reserved hours. For early release, hold the job until a machine can take it. For a hand-off, agree on a time with the other party and give the request before the job is ready. For an inside queue, add hours at the longest queue or make the arrivals more level. A remedy for one cause can make another one worse. A hold at the release, for example, does not help a job that waits for a vendor.
+
+The card is a first look. After it, walk to five of the waiting jobs and ask the people there why each one waits. If the answers do not fit the card, trust the answers.
+
+\section{Limits}
+The high hit rate has a simple reason: the card was made for the same family of shops that tests it. Real shops have two main causes at a time, records with gaps, and hand-offs that do not appear as a step. Expect a lower rate. The line for interference is the most difficult to measure, since it needs the job type on each machine at each hour. The next test should compare the card with the judgment of experienced supervisors on real jobs.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

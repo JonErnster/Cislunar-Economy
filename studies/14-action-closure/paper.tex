@@ -1,0 +1,50 @@
+% Applied study 14. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{14}{Did the Action Work, and Did It Last?}{Closing improvement actions on evidence}{corrective action, intervention analysis, statistical power, continuous improvement}
+\begin{abstract}
+Improvement boards close an action when somebody finishes the task. This paper asks what a closure on evidence would need. On synthetic weekly series, an action improves one machine out of eight by 1.5 standard deviations. After twelve weeks, the series of that machine shows the gain with a chance of \val{pw_own12}\%. The series of the whole shop shows it with a chance of \val{pw_shop12}\%. The second part follows an action whose gain fades between week 8 and week 20. The closed record claims the full gain. The true mean gain over 40 weeks is \val{claim}\% of the claim. A simple check after closure finds the fade in \val{found_b}\% of the cases at a median of week \val{wk_b}, and it raises a false alarm on \val{fr_b}\% of the actions that did last, if the gain is large.
+\end{abstract}
+\keywords{corrective action, intervention analysis, statistical power, continuous improvement}
+
+\section{Question}
+A team closes many actions in a year and reports the sum of their benefits. The shop does not feel better by that sum. Three explanations are possible. The action did nothing, the measure could not see what it did, or the gain did not last. This paper asks which measure and which period can separate these cases.
+
+\section{Related work}
+Box and Tiao gave the method to estimate the effect of an intervention on an autocorrelated series \citep{box1975}. Repenning and Sterman described why gains fade: the pressure for output takes the time that the improvement needs, and the loss appears later than the gain \citep{repenning2001}. The control chart gives the baseline and its noise \citep{shewhart1931}.
+
+\section{Model}
+A metric $x_t$ has unit variance and a lag-one correlation of $\rho=0.3$. The baseline has 30 weeks. After the action there are $n$ weeks. The test compares the two means with the standard error
+\begin{equation} \mathrm{SE}(n)=\sqrt{\frac{f_{30}}{30}+\frac{f_n}{n}},\qquad f_k = 1+2\sum_{j=1}^{k-1}\left(1-\tfrac{j}{k}\right)\rho^{j}, \end{equation}
+and accepts the gain if the difference is more than 1.96 standard errors. The machine is one of eight. On the shop series, its gain is diluted to \val{dil} standard deviations.
+
+For the fade, the full gain holds for eight weeks, then falls in a straight line to zero at week 20. The check takes a four-week mean. If the mean is below the midpoint of the old level and the new level two times in a row, the action opens again.
+
+\section{Results}
+\tab{Chance to see a real gain of 1.5 standard deviations on one of eight machines, and the smallest gain with an 80\% chance.}{lccc}{
+Weeks after the action & Machine series (\%) & Shop series (\%) & Smallest visible gain ($\sigma$)\\\midrule
+4 & \val{pw_own4} & \val{pw_shop4} & \val{mde4}\\
+12 & \val{pw_own12} & \val{pw_shop12} & \val{mde12}}
+
+\subsection{Measure where the action was}
+The whole-shop series cannot see a good action on one machine (Table~\ref{tab}). With 12 weeks of data it finds the gain in fewer than one of four cases. A team that uses this series will conclude that its good actions do nothing. When an action truly does nothing, the test accepts it in \val{false}\% of the cases.
+
+\subsection{Small gains need other evidence}
+With 12 weeks, only gains above \val{mde12} standard deviations have a good chance to show. Many useful actions are smaller. They need direct evidence at the cause: count the event that the action was meant to stop.
+
+\subsection{Gains fade in silence}
+The check finds each faded gain (\val{found_a}\% for a small gain, \val{found_b}\% for a large one) at a median of week \val{wk_a} after the action, before the gain is completely lost. False alarms are the cost. For a gain of 2.5 standard deviations, \val{fr_b}\% of the lasting actions open again within the 40 weeks. For a gain of 1.5 standard deviations, \val{fr_a}\% do. The check is thus useful for large gains only.
+
+\fig{Left: the chance to see the gain on two series. The dotted line is 80\%. Right: one synthetic action that closed at week 8 and then faded.}
+
+\section{Discussion}
+A record for an action needs five fields: the metric at the place of the action, the baseline, the expected gain, the date of the test, and the date of the check after closure. A task with no expected gain can still be a good task. It should close as done and make no claim.
+
+The sum of the claims in a yearly report should count only the gains that passed the second check. In the example, a report with no second check is wrong by a factor of almost three.
+
+\section{Limits}
+The series has no season and no other change at the same time. In a real shop several actions occur together, and a comparison with similar machines that had no action is stronger than a before and after test. The form of the fade is an assumption. The false alarm rate of the check depends strongly on the correlation of the series, so each user should compute it on a quiet period of the metric.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

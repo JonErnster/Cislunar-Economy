@@ -1,0 +1,52 @@
+% Applied study 05. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{05}{The Fourth Silent Day}{Survival analysis finds jobs that will stand still for weeks}{survival analysis, censoring, dwell time, work in process}
+\begin{abstract}
+Most jobs in a shop move again within a few days. A few do not move for weeks, and those few hold much of the total delay. This paper uses \val{n} synthetic silent periods to ask how early a simple score can find the long ones. Gaps of 20 days or more are \val{long_n}\% of the gaps and \val{long_d}\% of the silent days. On the fourth silent day, a score built from facts known at the start gives an area under the curve of \val{auc}. The score is modest. It is still useful, because the days are concentrated: the top 10\% of the list holds \val{cap10}\% of the days past day 20, and the top 30\% holds \val{cap30}\%. A points card that a person can add by hand gives the same area as the fitted model.
+\end{abstract}
+\keywords{survival analysis, censoring, dwell time, work in process}
+
+\section{Question}
+A job is silent when no person records any work on it. Shops react to silence late, because each silent job looks normal for the first days. This paper asks three questions. How large is the part of the delay that long gaps hold? On which day is a flag useful? How much does a statistical model add over a simple card?
+
+\section{Related work}
+A gap that has not ended is censored: the record gives a lower limit of its length and not the length. Kaplan and Meier gave the standard estimate of a survival curve from such data \citep{kaplan1958}, and Cox gave the standard regression \citep{cox1972}. Both methods come from medicine and reliability and apply to waiting jobs without change. A probability forecast must be judged on data that come after the data of the fit \citep{gneiting2007}.
+
+\section{Model}
+Each gap has a next step of one of five kinds, and three facts that are known on the first day: the step is the first of its kind for this part, the job has a quality hold, and the job had a long gap before. The gap length is lognormal with
+\begin{equation} \ln G = \mu_{\text{kind}} + 0.75\,\text{first} + 0.25\,\text{hold} + 0.30\,\text{prior} + 1.25\,\varepsilon. \end{equation}
+The gaps start at random over 900 days. The fit uses the gaps that start before day 600 and the test uses the later ones, for \val{nte} test cases that reach day four. The outcome is a gap of 20 days or more.
+
+\section{Results}
+\tab{Chance that a job which reaches the fourth silent day stays silent to day 20, by the kind of next step.}{lc}{
+Next step & Chance of a long gap (\%)\\\midrule
+Machine & \val{mach}\\
+Inspection & \val{insp}\\
+Engineering & \val{engr}\\
+Logistics & \val{logi}\\
+Outside vendor & \val{vend}\\\midrule
+All & \val{base}}
+
+\subsection{Silence is concentrated}
+The median gap is \val{allmed} days. If a report shows only the jobs that are silent today, the median is \val{openmed} days. Both numbers are correct. The second sample contains long gaps with a higher chance, because a long gap is open on more days. A report that mixes the two will make a shop look six times worse or six times better than it is.
+
+\subsection{The flag}
+At day four, \val{base}\% of the jobs that are still silent will reach day 20. The kind of next step changes that chance from \val{mach}\% to \val{vend}\% (Table~\ref{tab}). The logistic model has an area under the curve of \val{auc} on later data. In the top 10\% of its list, \val{hit10}\% of the jobs become long gaps, against \val{tebase}\% for all.
+
+\subsection{The card}
+A card gives one point for an inspection or engineering step, two for logistics, three for a vendor, two for a first step of its kind, one for a hold and one for a prior long gap. Its area is \val{aucp}, equal to the model. The card is easy to explain, and a person can apply it without a computer.
+
+\fig{Left: survival curves for three kinds of next step. The dotted line is the fourth day. Right: the share of the days past day 20 that a list of a given length holds.}
+
+\section{Discussion}
+A daily list from a flag of this quality will be wrong about most jobs. In the top 10\%, about two of three flagged jobs would move without help. That is acceptable if the action is cheap, for example one question to the owner of the next step. It is not acceptable if the action is a meeting. The cost of the action must set the length of the list.
+
+The day of the flag is a compromise. An earlier flag names many jobs that will move tomorrow. A later flag finds the long gaps with more certainty and leaves fewer days to save.
+
+\section{Limits}
+The data come from the same family of models that the fit assumes, so the test is favorable. Real gaps have calendars, shifts and vendors with moods. The study predicts long gaps and does not show that a question makes them shorter. A fair test would ask the question for a random half of the flagged jobs and compare the two halves. Silence is also not idleness: some work leaves no record.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

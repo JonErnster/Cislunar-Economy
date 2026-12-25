@@ -1,0 +1,60 @@
+% Applied study 17. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{17}{When Can Quality Move into the Cell?}{Capability, small samples, and a safe rule for self-inspection}{process capability, inspection, confidence bounds, small samples, cellular manufacturing}
+\begin{abstract}
+A part that leaves its cell for inspection waits in a queue. If the process is capable, the operator can inspect the feature at the machine. The usual test is a capability index of at least 1.33. This paper shows what that test does with few parts. With ten measured parts, \val{pw10}\% of the features that pass on the point estimate are not capable. If the lower 95\% bound must pass, the error is \val{bw10}\%. The safe rule needs data: a feature must show an index of \val{need50} on 50 parts to pass. With a realistic spread of sample sizes, \val{cl_few}\% of the features have fewer than ten parts and \val{cl_self}\% can move to self-inspection. One further result limits the hope for a shorter lead time. A trip to inspection disappears only if all the features of the visit are free, and with \val{cl_self}\% that is \val{visit}\% of the visits.
+\end{abstract}
+\keywords{process capability, inspection, confidence bounds, small samples, cellular manufacturing}
+
+\section{Question}
+Inspection inside the cell removes a move and a queue. It also moves the responsibility. This paper asks how much evidence makes the move safe for one feature, how many features can pass with the data that a shop with small lots has, and how many trips to inspection disappear.
+
+\section{Related work}
+Bissell gave the simple approximation for the sampling error of the capability index \citep{bissell1990}. Shewhart put the control of the process before the inspection of the product \citep{shewhart1931}. An index has a meaning only for a process that is stable. The study assumes a stable process and asks only about the number of parts.
+
+\section{Model}
+The true index of 40,000 features follows a gamma distribution with a mean of about 1.5, so \val{cap}\% of the features have an index of 1.33 or more and \val{poor}\% are below 1. From $n$ parts the shop computes $\hat C$. The approximate lower 95\% bound is
+\begin{equation} C_L = \hat C - 1.645\sqrt{\frac{1}{9n}+\frac{\hat C^2}{2(n-1)}}. \end{equation}
+Rule A accepts a feature if $\hat C\ge1.33$. Rule B accepts it if $C_L\ge1.33$. A second experiment draws the number of parts for each feature from a lognormal distribution with a median of nine and sorts the features into four classes:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Too few parts:} $n<10$. Inspect as today and collect data.
+\item \textbf{Self-check:} $C_L\ge1.33$. The operator inspects and records.
+\item \textbf{Second check:} $\hat C\ge1$, but $C_L<1.33$. A second person in the cell checks.
+\item \textbf{Full inspection:} $\hat C<1$.
+\end{itemize}
+
+\section{Results}
+\tab{Two rules for the same features. The error is the share of passed features that are not capable.}{lcccc}{
+& \multicolumn{2}{c}{Rule A, point estimate} & \multicolumn{2}{c}{Rule B, lower bound}\\
+Parts measured & Pass (\%) & Error (\%) & Pass (\%) & Error (\%)\\\midrule
+5 & \val{pm5} & \val{pw5} & \val{bm5} & \val{bw5}\\
+10 & \val{pm10} & \val{pw10} & \val{bm10} & \val{bw10}\\
+25 & \val{pm25} & \val{pw25} & \val{bm25} & \val{bw25}\\
+50 & \val{pm50} & \val{pw50} & \val{bm50} & \val{bw50}\\
+100 & \val{pm100} & \val{pw100} & \val{bm100} & \val{bw100}}
+
+\subsection{The point estimate promises too much}
+Rule A passes about the same share of features with any number of parts (Table~\ref{tab}). That looks like stability and is the opposite. With five parts, more than one of five passed features is not capable. Rule B passes few features when data are thin and more as the data grow. Its error is small from ten parts on.
+
+\subsection{Thin data}
+With sample sizes like those of a shop with small lots, \val{cl_few}\% of the features have too few parts for any claim. The self-check class holds \val{cl_self}\%, and \val{selfbad}\% of those are not capable. If the shop used rule A for all features, the error would be \val{naive}\%.
+
+\subsection{Trips to inspection}
+A visit to the inspection room checks several features. If each feature is free with probability $q$ and a visit has four features, the visit disappears with probability $q^4$. At \val{cl_self}\% that is \val{visit}\%. Even at 80\% it is only \val{visit80}\%. The lead time does not improve in proportion to the features. It improves when the last feature of a visit is free.
+
+\fig{Left: the error of each rule. Right: the four classes when the number of parts is realistic.}
+
+\section{Discussion}
+Choose the visit first and not the feature. Select one part number and one visit, and list the features that hold it. Then collect data on those. That gives a shorter lead time from a small amount of work.
+
+Join data where it is correct to do so. The same feature type on the same machine with the same tool can share a sample, after a test that the groups are equal. This is the fastest way out of the first class.
+
+A feature must also be able to leave the self-check class. One part outside the limits, a new tool or a new program starts the data collection again.
+
+\section{Limits}
+The data are normal, stable and one-sided. Real measurements include the error of the gauge, which decreases the observed index. The bound is an approximation and is less accurate for $n<10$, which is one reason for the first class. Features with a safety function, or with a requirement from a customer for independent inspection, stay out of this scheme for any index.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

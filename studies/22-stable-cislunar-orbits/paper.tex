@@ -1,0 +1,56 @@
+% Applied study 22. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{22}{Which Earth--Moon Orbits Stay Put?}{Periodic orbits and their stability from public constants}{circular restricted three-body problem, cislunar space, distant retrograde orbit, near-rectilinear halo orbit, stability}
+\begin{abstract}
+Space between the Earth and the Moon has many periodic orbits, and most of them do not hold a spacecraft without control. This paper computes four families in the circular restricted three-body problem from public constants and compares their stability. Planar orbits around the L1 point have a stability index of \val{l1_nmin} to \val{l1_nmax}, and an error doubles in \val{l1_dbl} to \val{l1_dblmax} days. Orbits around L2 have an index of \val{l2_nmin} to \val{l2_nmax}. Near-rectilinear halo orbits have an index of \val{nrho_nmin} to \val{nrho_nmax}, and an error doubles in \val{nrho_dbl} to \val{nrho_dblmax} days. The distant retrograde orbits in the sample have an index of \val{dro_nmin}: an error does not grow at an exponential rate. The code is short, uses no external library for the orbits, and closes each orbit to \val{closure}~km or less.
+\end{abstract}
+\keywords{circular restricted three-body problem, cislunar space, distant retrograde orbit, near-rectilinear halo orbit, stability}
+
+\section{Question}
+A crewed station, a communication relay and a store of propellant need different orbits, but each wants a low cost to stay there. This paper asks how quickly a small error grows in four well-known families. The answer gives an order of merit for the control that each family needs. It is also a test case that a reader can run and check in a few minutes.
+
+\section{Related work}
+Szebehely gave the standard theory of the restricted problem \citep{szebehely1967}. Koon and coauthors describe the orbits around the libration points and the transport between them \citep{koon2011}. Zimovan-Spreen, Howell and Davis studied the stability of near-rectilinear halo orbits and the nearby families of higher period \citep{zimovan2020}. The results here reproduce known behavior. The contribution is a compact and open computation with a common measure for all four families.
+
+\section{Model}
+The Earth and the Moon move on circles around their common center. In the rotating frame, with the total mass, the distance and the angular rate equal to one, a spacecraft follows
+\begin{align}
+\ddot x-2\dot y &= \Omega_x, & \ddot y+2\dot x &= \Omega_y, & \ddot z &= \Omega_z,\\
+\Omega &= \tfrac12(x^2+y^2)+\frac{1-\mu}{r_1}+\frac{\mu}{r_2}, & \mu&=0.0121505856.
+\end{align}
+One unit of length is 389,703~km and one unit of time is 4.4326 days. The points L1 and L2 are at $x=\val{L1}$ and $x=\val{L2}$.
+
+\subsection{Method}
+An embedded Runge--Kutta method of order five integrates the state and its first-order variation $\Phi(t)$, with a relative tolerance of $10^{-11}$. Each orbit crosses the $x$--$z$ plane at a right angle two times. A Newton correction changes the start speed, and for the halo orbits also the start position, until the second crossing is at a right angle. The monodromy matrix $\Phi(T)$ after one period $T$ has eigenvalues $\lambda_i$, and the stability index is
+\begin{equation} \nu = \max_i\;\tfrac12\left|\lambda_i+\frac{1}{\lambda_i}\right|. \end{equation}
+An index of one means that no small error grows at an exponential rate. For $\nu>1$ an error along the unstable direction doubles in $T\ln2/\ln\lambda_{\max}$.
+
+\section{Results}
+\tab{Four families. The index is one for a stable orbit.}{lccc}{
+Family & Period (days) & Stability index & Time to double an error (days)\\\midrule
+L1 Lyapunov, planar & \val{l1_tmin} to \val{l1_tmax} & \val{l1_nmin} to \val{l1_nmax} & \val{l1_dbl} to \val{l1_dblmax}\\
+L2 Lyapunov, planar & \val{l2_tmin} to \val{l2_tmax} & \val{l2_nmin} to \val{l2_nmax} & \val{l2_dbl} to \val{l2_dblmax}\\
+Near-rectilinear halo, L2 & \val{nrho_tmin} to \val{nrho_tmax} & \val{nrho_nmin} to \val{nrho_nmax} & \val{nrho_dbl} to \val{nrho_dblmax}\\
+Distant retrograde & \val{dro_tmin} to \val{dro_tmax} & \val{dro_nmin} & no exponential growth}
+
+\subsection{Libration point orbits}
+The planar orbits around L1 and L2 are strongly unstable (Table~\ref{tab}). An error of 10~km along the unstable direction of the first L1 orbit would grow to about \val{grow_l1}~km in 10 days in the linear model. That number is larger than the range of the model and has one message: these orbits need frequent control.
+
+\subsection{Near-rectilinear halo orbits}
+The first orbit of this family has a period of \val{nrho_T} days and passes the Moon at \val{nrho_rp}~km from its center. A lunar month of 29.53 days holds \val{res} of its periods. Its index is \val{nrho_nu}. An error of 10~km grows to about \val{grow_nrho}~km in 30 days. A small correction on each turn is then sufficient in this model.
+
+\subsection{Distant retrograde orbits}
+These orbits go around the Moon in the direction opposite to its own motion. In the sample they start between \val{dro_rmin} and \val{dro_rmax}~km from the center of the Moon on the Earth side. All have an index of \val{dro_nmin}. A stable periodic orbit has a region around it in which a spacecraft stays without control in this model, so the family suits objects that must stay for a long time.
+
+\fig{Left: one orbit of each family in the rotating frame, seen from above. The gray dot is the Moon. Right: the stability index against the period.}
+
+\section{Discussion}
+Stability is one of several criteria. A stable orbit is difficult to leave as well as easy to hold, so the transfer costs more. A near-rectilinear halo orbit comes close to the surface once in each turn, which helps a lander, and it keeps a view of one pole for most of the period. An L1 orbit has a constant view of both bodies and needs the most control. The table supports the first question of a mission study: who pays for the control, and how often?
+
+\section{Limits}
+The model leaves out the eccentricity of the Moon's orbit, the gravity of the Sun, the shape of the Moon and solar radiation pressure. Each of these moves a real spacecraft away from the periodic orbit, also from a stable one. The sample is small: nine orbits for each planar family, eleven distant retrograde orbits and five halo orbits. The growth of an error uses the linear model. A mission needs an ephemeris model, navigation errors and a control plan. This paper is not a source for mission design.
+
+\studytail{This paper uses only public physical constants and published methods. It describes no company, vehicle or program.}
+\end{document}

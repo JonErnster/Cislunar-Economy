@@ -1,0 +1,55 @@
+% Applied study 24. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{24}{Installs Do Not Show Reuse}{How to measure if ideas travel between people}{knowledge transfer, reuse, diffusion, measurement, internal tools}
+\begin{abstract}
+A team that shares tools in a library often reports installs. This paper compares three synthetic libraries with equal installs and very different behavior. In the first, authors build on the work of each other, and other authors reuse \val{wide_r}\% of the tools. In the second, one author dominates, and the share is \val{star_r}\%. In the third, each author works alone, and the share is \val{silo_r}\%. Installs are the same in all three. The paper gives three measures that separate them, shows that a forecast from an early adoption curve is within 20\% of the truth in only \val{f20}\% of the cases, and computes the size of a pilot that can show an effect: \val{n5080} handoffs in each group to find a rise in reuse from 50 to 80\%.
+\end{abstract}
+\keywords{knowledge transfer, reuse, diffusion, measurement, internal tools}
+
+\section{Question}
+A library of prompts, scripts or templates has a purpose: one person solves a problem and others do not have to solve it again. Installs do not measure that, in particular when a default setting installs the library for everyone. This paper asks which measure shows that ideas move between people, and how large a trial must be.
+
+\section{Related work}
+Szulanski described the transfer of practice inside a firm as sticky and found causes in the knowledge and the relation and not in the motivation \citep{szulanski1996}. Argote and Ingram connect transfer with tools and routines that move together \citep{argote2000}. Rogers and Bass describe adoption over time with a curve that has the form of an S \citep{rogers2003,bass1969}. Haefliger, von Krogh and Spaeth studied reuse in open source projects from the code and from interviews, so they saw reuse directly \citep{haefliger2008}.
+
+\section{Model}
+A library has 60 tools from eight authors and 100 references. A reference is an event in which one tool uses another. Two inputs change: how much one author dominates the authorship, and the chance that a reference goes to a tool of another author. The measures are:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Reuse by others.} The share of the tools that a tool of another author refers to.
+\item \textbf{Concentration.} With $q_a$ the share of these cross references that author $a$ makes,
+\begin{equation} H = \sum_a q_a^2, \end{equation}
+which is 1 if one author makes all of them.
+\item \textbf{Reuse without the top referrer.} The first measure again, without the author whose absence decreases it the most.
+\end{itemize}
+Each library type has 2,000 random examples.
+
+\section{Results}
+\tab{Three libraries with the same number of tools, references and installs.}{lccc}{
+Library & Reused by others (\%) & Concentration $H$ & Without the top referrer (\%)\\\midrule
+Many authors share & \val{wide_r} & \val{wide_h} & \val{wide_d}\\
+One author dominates & \val{star_r} & \val{star_h} & \val{star_d}\\
+Each author alone & \val{silo_r} & \val{silo_h} & \val{silo_d}}
+
+\subsection{Reuse separates the libraries}
+All three libraries reach \val{inst} installs. The first measure finds the library in which each author works alone (Table~\ref{tab}). It does not separate the first two well. The concentration and the third measure do. In the library with one dominant author, reuse falls from \val{star_r} to \val{star_d}\% without that person. The library depends on one enthusiast.
+
+\subsection{Early curves do not predict}
+The next test fits an S curve to the first 15 weeks of a known curve with small noise and predicts week 40. The error has an 80\% range from $\val{f10}$ to $\val{f90}$\%. Only \val{f20}\% of the predictions are within 20\% of the truth. Before the curve bends, many final levels fit the data equally well.
+
+\subsection{Size of a pilot}
+A handoff is one event in which a person receives a tool or a method from another. A trial can assign each handoff at random to the usual way or to a new way, such as a short card with an example, and then count reuse after four weeks. To find a rise from 50 to 80\% with 80\% power, each group needs \val{n5080} handoffs. At ten handoffs a week that takes \val{wk} weeks. A rise from 50 to 60\% needs \val{n5060} in each group. A pilot with ten handoffs in each group shows nothing except a very large effect.
+
+\fig{Left: reuse by other authors, with all authors and without the top referrer. Right: handoffs in each group against the reuse rate that the pilot must find.}
+
+\section{Discussion}
+A report on a library should replace the install count with one sentence: this month, a certain number of people used a tool that another person made, for the first time. That number is small in the beginning. It is also the only one that shows the purpose of the library.
+
+If reuse depends on one person, the next action is not more promotion. It is a second person who refers to the work of others. If each author works alone, look at the handoff. A tool with one example and one named contact travels better than a list, or so the literature on transfer suggests. The pilot can test it.
+
+\section{Limits}
+References between tools are a proxy. A person can copy an idea and leave no reference, and a tool can refer to another one that nobody opens. The three libraries are extreme cases, and real ones lie between them. The installs in the model are independent of reuse by design. In a library that people install by choice, installs carry some information.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

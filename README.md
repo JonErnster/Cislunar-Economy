@@ -6,6 +6,12 @@
 
 Explore the orbital geometry and possible transport infrastructure of the Earth–Moon–Mars system. Rotate the scene, animate markers, choose orbital layers, and inspect the equations and tradeoffs behind the paths.
 
+## Applied studies
+
+This repository also holds [24 applied studies](studies/README.md) on operations, manufacturing, quality, space and work with AI agents. Each study has a paper in LaTeX and PDF, a blog post, and a script that makes every number. The studies use synthetic data and public constants only.
+
+The rest of this page describes the Atlas.
+
 ## Lunar communications evidence register
 
 [Explore the three records](https://jonernster.github.io/Cislunar-Economy/infrastructure/) or [download the JSON](data/lunar-communications.json). Each record links technical claims to dated agency reports and describes the limits of the evidence for service availability.

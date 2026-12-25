@@ -1,0 +1,49 @@
+% Applied study 18. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{18}{Point to the Rule}{Copied rules, stale instructions, and the review work that keeps them current}{configuration management, documentation, AI agents, instructions, security}
+\begin{abstract}
+Teams write instruction files for people and for AI agents. The files often copy a rule from a standard, a policy or a manual. The source changes and the copy does not. This paper computes how fast the copies go stale. If a source rule changes every 14 months on average and the files get a review once a year, a file with one copied rule is stale \val{file1}\% of the time, and a file with three copied rules \val{file3}\%. A file that points to the rule and does not repeat it cannot go stale in this way. Its links can break, in \val{broken}\% of the cases with the same review, and a reader sees a broken link at once. The review itself has a limit: when changes arrive faster than one reviewer can read them, the queue has no end.
+\end{abstract}
+\keywords{configuration management, documentation, AI agents, instructions, security}
+
+\section{Question}
+An AI agent does what its instruction file says. A person who reads an old rule may feel a doubt, but an agent does not. The number of such files grows quickly, because they are easy to write. This paper asks three questions. How often is a copied rule wrong? How often must a team review a file to keep it correct? What happens to the reviewer when each file change needs approval?
+
+\section{Related work}
+Configuration management has a simple rule: one authority for each item, and references to it from other places. Saltzer and Schroeder state principles that apply to the write access of an agent, such as least privilege and complete mediation \citep{saltzer1975}. The control catalog of NIST asks for a baseline configuration and a control of changes \citep{nist80053}. This paper adds the time dimension: a copy that was correct on the day of approval becomes wrong at a rate that can be computed.
+
+\section{Model}
+A source rule changes at random with a rate of $\lambda=1/14$ a month. A file has $c$ copied rules and gets a review every $T$ months that corrects each copy. At a random time, the chance that at least one copy is stale is
+\begin{equation} P(c,T) = 1-\frac{1-e^{-c\lambda T}}{c\lambda T}. \end{equation}
+A simulation of a library with 40 files and staggered reviews gives the values for whole libraries. A pointer has a link that breaks with a chance of 0.4\% a month, and the file has three of them. The review queue has one person with 30 minutes a day and 10 minutes for each change. Changes arrive at random.
+
+\section{Results}
+\tab{Share of files with at least one stale rule, and the review interval that holds the share at 10\% or less.}{lccc}{
+Copied rules & Review each 12 months & Review each 3 months & Interval for 10\% (months)\\\midrule
+1 & \val{file1} & \val{fq1} & \val{need1}\\
+3 & \val{file3} & \val{fq3} & \val{need3}\\
+5 & \val{file5} & \val{fq5} & \val{need5}}
+
+\subsection{Copies go stale quickly}
+For one copy, the formula gives \val{st3}\% at three months, \val{st6}\% at six, \val{st12}\% at twelve and \val{st24}\% at twenty-four. The number of copies multiplies the rate (Table~\ref{tab}). A yearly review is common in policy and leaves two of three files with three copies in a wrong state.
+
+\subsection{More review does not scale}
+To hold the stale share at 10\%, files with three copies need a review each month. Forty files with a review each year take \val{h12} hours a year. A review each quarter takes \val{h3} hours. That is possible. A review each month for a few hundred files is not.
+
+\subsection{The approval queue}
+With 30 minutes a day, one reviewer can read three changes. At two changes a day the queue is short. At 2.8 changes a day, a load of \val{u_mid}\%, about \val{q_mid} changes wait. At 3.5 a day, the load is \val{u_hi}\% and \val{q_hi} changes wait after 250 work days. A queue like this ends in one way: the reviewer approves without reading.
+
+\fig{Left: stale files against the review interval. Right: changes that wait for one reviewer with 30 minutes a day.}
+
+\section{Discussion}
+Three practices follow. First, write the pointer: the name of the rule, its place, and what to do if it cannot be read. Second, keep local text in the file only for local facts that have no other source, and give those an owner and a date. Third, spend the review time by risk. A change that gives an agent new write access needs a person. A change of wording can pass an automatic check and a sample.
+
+A pointer fails in the open. If the agent cannot open the source, it must stop and say so. An instruction that continues with its best guess brings the stale copy back.
+
+\section{Limits}
+The change rate of 14 months is an assumption. Rules in a library change at different rates and often together. The model counts a stale rule as wrong, although many changes are small. It also assumes that a review finds each stale copy. A pointer has a cost that is not in the model: the reader must open one more document, and an agent uses more context.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}

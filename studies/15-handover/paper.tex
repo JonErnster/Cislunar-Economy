@@ -1,0 +1,52 @@
+% Applied study 15. Build: tectonic -Z search-path=../_shared paper.tex
+\documentclass[11pt]{article}
+\usepackage{study}
+\begin{document}
+\studyhead{15}{What Survives the Handover}{Which properties keep a management tool alive after its builder leaves}{handover, continuous improvement, internal tools, survival, ownership}
+\begin{abstract}
+One person builds a report, a spreadsheet or a small application, and a team starts to use it. Then the person leaves. This paper models what happens next. A tool stops when it breaks and no person sees the break and can repair it, or when no person misses it. In the model, a tool with six parts tied to its builder has a \val{asis}\% chance to be in use after 24 months. Documentation in the form of a second trained operator changes that to \val{doc}\%. A tool with no personal parts, an alarm and two operators has a \val{clean2}\% chance. If a regular meeting also reads its output and will ask when it is missing, the chance is \val{full}\%. The removal of personal parts has the largest effect, and the meeting is second. No engineer can add the meeting alone.
+\end{abstract}
+\keywords{handover, continuous improvement, internal tools, survival, ownership}
+
+\section{Question}
+Handover plans usually ask for documentation and training. Both add knowledge. This paper asks which properties of a tool decide its survival, and in which order a builder should add them before leaving.
+
+\section{Related work}
+Repenning and Sterman described why improvements disappear when no person has time for their maintenance \citep{repenning2001}. Szulanski found that a transfer of practice fails less from bad will than from missing knowledge at the receiver and unclear causes \citep{szulanski1996}. Argote and Ingram place organizational knowledge in people, tools and routines, and note that the three must move together \citep{argote2000}. The model here gives each of the three one simple term.
+
+\section{Model}
+Time runs in months from the day the builder leaves. A tool has six normal parts, each with a 1\% chance to break in a month, and $k$ personal parts, each with a 2\% chance. A personal part is a file in a private folder, an account of the builder, or a step that only the builder knows. Each personal part also has a 4\% chance to stop the tool on the first day. If a break occurs, the tool lives only if a person sees it and an operator can repair it:
+\begin{equation} \Pr(\text{stop}) = \Pr(\text{break})\,\bigl[1-\Pr(\text{seen})\Pr(\text{repaired})\,\mathbf{1}\{\text{operator present}\}\bigr] + \delta. \end{equation}
+A repair works with a chance of 0.95, less 0.05 for each personal part. The chance that a person sees the break is 0.95 with an alarm, 0.75 with only a meeting that reads the output, and 0.5 with neither. An operator leaves with a chance of 3\% a month. A meeting replaces a lost operator in about two months, if one operator remains. The last term $\delta$ is the chance that people stop the use of the tool: 3\% a month with no meeting and 0.3\% with one. Each design has 40,000 runs.
+
+\section{Results}
+\tab{Survival of the tool after the builder leaves.}{lccc}{
+Design & Median months & 12 months (\%) & 24 months (\%)\\\midrule
+As built, one operator & \val{asis_med} & \val{asis_y1} & \val{asis}\\
+As built, two operators & \val{doc_med} & \val{doc_y1} & \val{doc}\\
+As built, two operators, alarm, meeting & \val{forum9_med} & \val{forum9_y1} & \val{forum9}\\
+No personal parts, one operator & \val{clean_med} & \val{clean_y1} & \val{clean}\\
+No personal parts, two operators, alarm & \val{clean2_med} & \val{clean2_y1} & \val{clean2}\\
+The same, and a meeting & 24+ & \val{full_y1} & \val{full}}
+
+\subsection{A second operator alone does almost nothing}
+A second person does not remove the personal parts and does not make anyone miss the tool (Table~\ref{tab}). The survival at 24 months moves from \val{asis} to \val{doc}\%. This is the usual handover: a session, a document and a new name on the list.
+
+\subsection{Personal parts first, then use}
+No personal parts and one operator give \val{clean}\%. An alarm and a second operator double that. The meeting doubles it again. If one property is removed from the full design, the loss is $\val{no_forum}$ points for the meeting, $\val{no_own}$ for three personal parts that stay, $\val{no_ops}$ for the second operator and $\val{no_alarm}$ for the alarm. If all six personal parts stay, the full design falls to \val{forum9}\%, so the personal parts come first.
+
+\subsection{Size}
+A tool with half of the parts has a survival of \val{size_small}\%, and a tool with two times the parts has \val{size_big}\%. A smaller tool lives longer, but size has less effect than each of the four properties.
+
+\fig{Left: survival after the builder leaves. Right: the loss when one property is removed from the full design.}
+
+\section{Discussion}
+The order of work for a builder follows from the table. First, move each personal part to a shared place: accounts, folders, schedules and passwords. Second, name one meeting that will ask for the output, and let that meeting run without the builder at least two times. If no meeting wants the output, stop the tool now. That is a good result, because it costs nothing later. Third, add an alarm that goes to the operators and not to the builder. Fourth, train the second operator on a real break.
+
+The test of a handover is an absence. The builder takes two weeks away and changes nothing. What breaks in that time is the list of the work that remains.
+
+\section{Limits}
+Each rate in the model is a judgment. The study did not vary the rates, so the order of the properties is a result for these rates, and the levels are not a forecast for a real tool. The properties are independent in the model. In practice a tool that a meeting reads also gets more operators and better repairs. An empirical study would need a list of tools with the date of the last use, and the tools that stopped are the hard ones to find.
+
+\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\end{document}
