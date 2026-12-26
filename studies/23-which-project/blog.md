@@ -1,39 +1,39 @@
-# Your computer already knows what you worked on
+# Your files already know what you worked on
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-At the end of a week with an AI assistant, I've got a pile of sessions with names like "quick fix" and "continue from yesterday." Which project was that? No idea.
+Friday, 4:45. The timesheet wants to know which project you worked on Tuesday. You have no idea. Nobody does.
 
-![Left: for four rules, the share of sessions with a right link, a wrong link and no link. Right: precision against coverage as the winner must lead by more votes.](figure.png)
+![Left: a vote of the changed files names the correct project for 93 percent of later changes. Right: when the rule may stay silent, 99 percent of its answers are correct.](figure.png)
 
-I wanted a way to sort them without having to be disciplined about it. So I made up 20,000 sessions where I know the right answer and tried a few ideas.
+Your files do, though.
 
-## Folder names aren't enough
+## A test with an answer key
 
-The obvious move is to go by the folder you started in, or the title. That gave an answer for only 41% of sessions, because people start in whatever folder happens to be open. Hi, it's me.
+I needed a place where people always write down the project, so I could check. Apache Hadoop, a giant open-source project, is perfect. It's really four projects living in one house, and most changes say which one it's for.
 
-## Look at what it read
+I let a simple rule learn from the first 15,000 changes. Then it guessed on the next 10,000 by letting the changed files vote. Mostly storage files? Call it storage.
 
-An assistant opens files. Files live in projects. So let every file it reads cast a vote, and the project with the most votes wins.
+It was right 95% of the time. No AI. Just counting folders and letting them vote.
 
-That got 75% of all sessions right. Twice as good as the folder.
+## Let it shrug
 
-## Let it say "I don't know"
+Then I gave it permission to say "not sure." It only answers when the vote's lopsided.
 
-Then the best tweak. The winner has to lead by at least two votes, or no answer. It answers less often, 42% of the time, but when it does, it's right 98% of the time.
+It went quiet on about a third of them, and got 99% of the rest right.
 
-I'll take a helper that says "not sure" over one that's confidently wrong.
+I'd take that deal every time. Fill in the easy ones, and ask me about the weird ones. A tool that says "I don't know" is one I'll believe when it says "I do."
 
-## How to fool yourself
+## I almost fooled myself
 
-Say you check your work by looking at which project the session *saved* files to. Seems fair. But the assistant re-reads what it just saved, and now those reads are voting too. The answer leaked into the question. My score jumped to 91% and none of it was real.
+About 10,000 of the older changes also added a line to a file called CHANGES.txt inside their own project. If I'd left those in, my rule would've looked like a genius. All it'd be doing is reading the answer off the label.
 
-Only count what happened *before* the first save.
+So whenever something works a little too well, go look for the label.
 
-One more thing I like about this: it never has to look at what you typed. Paths are enough. Your half-baked questions stay yours.
+And if you try this with your own team's files, ask them first. Nobody likes finding out their folders have been talking.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Apache Hadoop, public Git history](https://github.com/apache/hadoop), Apache Software Foundation. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

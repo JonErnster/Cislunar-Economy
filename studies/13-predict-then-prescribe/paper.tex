@@ -2,52 +2,45 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{13}{A Risk Score Is Not a Decision}{From late-job prediction to a list of jobs to expedite}{predictive analytics, prescriptive analytics, expediting, knapsack, uplift}
+\studyhead{13}{A Risk Score Is Not a Decision}{Who should get the letter? A field experiment with 229,444 voters}{uplift, targeting, field experiment, prescriptive analytics}
 \begin{abstract}
-A model that predicts late jobs is easy to build. This paper asks if it helps. On synthetic jobs, a logistic model predicts lateness with an area under the curve of \val{auc}, and the single ratio of work to slack gives \val{auc1}. A shop then has a fixed number of expedite hours each week, equal to 15\% of the work. If it spends them on the jobs with the highest risk, it saves \val{risk}\% of the late jobs. A random choice saves \val{random}\%. The same model and the same hours save \val{riskhr}\% when the list uses risk for each hour, and \val{uplift}\% when it uses an estimate of the effect of the expedite. Perfect foresight would save \val{oracle}\%. The gain comes from the question that the list answers and not from the accuracy of the score.
+A model finds the cases with the highest risk, and the team starts there. This is correct only if the help works best on the highest risk. This study tests that on a field experiment with a random choice of who got help. In 2006, \val{nt} people in Michigan got a letter that showed the voting record of their household and their neighbors, and \val{nc} got nothing. The letter raised turnout by \val{ate} points. For the fifth of people with the highest risk not to vote, the effect was \val{d1} points. For the other four fifths it was \val{d2} to \val{d5} points. With letters for 20\% of the people, a list by expected effect gives \val{upliftw} extra voters for each 1,000 letters, and a list by risk gives \val{riskw}.
 \end{abstract}
-\keywords{predictive analytics, prescriptive analytics, expediting, knapsack, uplift}
+\keywords{uplift, targeting, field experiment, prescriptive analytics}
 
 \section{Question}
-A dashboard that marks jobs in red gives a prediction. A supervisor needs a decision: which jobs get the few hours of extra attention this week? This paper asks how much a prediction model adds over one ratio, and how much each way to turn the prediction into a list saves with the same hours.
+If there is help for one case in five, is it best to help the cases with the highest risk?
 
 \section{Related work}
-Bertsimas and Kallus formalized the step from prediction to prescription \citep{bertsimas2020}. Elmachtoub and Grigas showed that a model with lower prediction error can lead to worse decisions, so the loss of the model should come from the decision \citep{elmachtoub2022}. A probability score must be judged with a proper rule, such as the Brier score \citep{gneiting2007}.
+Bertsimas and Kallus separate the prediction of an outcome from the choice of an action \citep{bertsimas2020}. Elmachtoub and Grigas train a model on the quality of the decision \citep{elmachtoub2022}. Ascarza found in two field experiments that the customers with the highest risk to leave are not the best targets for an offer \citep{ascarza2018}.
 
-\section{Model}
-A job has work content $w$, slack $s$ to its due date, a number of steps, a mark for a new part, and a mark for a busy period. Its flow time is lognormal around a function of these. The job is late if the flow time is longer than the slack. An expedited job takes 55\% of its normal flow time. The training set has 1,200 jobs, and the test set has 6,000 jobs in weekly groups of 40. The hours of an expedite equal the work content of the job. Each week the shop solves
-\begin{equation} \max_{x\in\{0,1\}^{40}}\sum_i v_i x_i\quad\text{subject to}\quad\sum_i w_i x_i\le 0.15\sum_i w_i, \end{equation}
-and the methods differ in the value $v_i$ and in the way to solve the problem. The uplift value is the difference between two models, one for expedited jobs and one for the others, from a randomized trial with 1,200 more jobs.
+\section{Data}
+The experiment sent one of four letters, or none, to random households before the primary election of August 2006 in Michigan \citep{gerber2008}. The study uses the strongest letter, called ``Neighbors'', and the control group: \val{n} people. The file gives the age, the sex, the size of the household, the vote in the 2004 primary and the vote in 2006. In the control group \val{yc}\% voted, and in the letter group \val{yt}\%.
+
+\section{Method}
+One half of the data trains two logistic models: the chance to vote with no letter and the chance with a letter. Risk is a low chance to vote with no letter. The expected effect is the difference between the two models. The other half is the test. The script orders the test people by each score and measures the real effect in the first part of each list, as the difference between the letter group and the control group. It repeats this for 20 splits. Blocks of 200 rows stay together, which keeps almost all households in one half.
 
 \section{Results}
-\tab{Late jobs saved with the same expedite hours. The base rate of late jobs is \val{base}\%.}{lcc}{
-Way to choose & Late jobs saved (\%) & Jobs expedited a week\\\midrule
-Random & \val{random} & \val{random_n}\\
-Highest risk first & \val{risk} & \val{risk_n}\\
-Risk for each hour & \val{riskhr} & \val{riskhr_n}\\
-Knapsack on risk & \val{knap} & \val{knap_n}\\
-Knapsack on uplift & \val{uplift} & \val{uplift_n}\\
-Perfect foresight & \val{oracle} & \val{oracle_n}}
+\tab{Letters for the first 20\% of each list, mean of 20 splits.}{lcc}{
+Order of the list & Effect (points) & Extra voters for each 1,000 letters\\\midrule
+Highest risk first & \val{risk20} & \val{riskw}\\
+Random & \val{ate} & \val{rnd}\\
+Most likely voter first & \val{sure20} & \val{surew}\\
+Largest expected effect first & \val{uplift20} & \val{upliftw}}
 
-\subsection{One ratio carries the signal}
-In the lowest fifth of the jobs by work over slack, \val{lowq}\% finish late. In the highest fifth, \val{highq}\% do. The full model improves the area under the curve from \val{auc1} to \val{auc} and the Brier score from \val{brier1} to \val{brier}. A shop with no model can start with the ratio today.
+\subsection{The highest risk reacts least}
+The effect rises from \val{d1} points in the fifth with the highest risk to \val{d5} points in the fifth with the lowest (Figure~\ref{fig}). A list by risk is worse than a random list.
 
-\subsection{Highest risk first is a poor list}
-The jobs with the highest risk are large and have little slack. They use many hours, and most of them are late even with the expedite. The list therefore saves no more than a random one (Table~\ref{tab}). Risk for each hour prefers small jobs that can still be saved, and it doubles the result. The exact knapsack solution adds nothing to the simple ratio.
+\subsection{The expected effect wins}
+The list by expected effect gives \val{rat} times the extra voters of the list by risk, and it wins in \val{win} of 20 splits. The list of the most likely voters is almost as good here. The risk model itself has an AUC of \val{auc}.
 
-\subsection{Effect and not risk}
-A list on the estimated effect saves \val{uplift}\%. The added gain of three points needs a randomized trial. A trial is not large: to find a reduction of the late rate from 50 to 25\%, \val{arm50} jobs in each group are sufficient. For a reduction from 50 to 35\%, \val{arm30} jobs are necessary.
-
-\subsection{The limit}
-If the shop expedited each job, it would save \val{auto}\% of the late jobs. The others are lost at any effort. With the available hours and perfect knowledge it would save \val{oracle}\%.
-
-\fig{Left: late jobs by tenth of the ratio of work to slack. Right: the same hours with six ways to choose.}
+\fig{Left: the effect of the letter for each fifth of the people, with the highest risk first. The dotted line is the mean effect. Right: extra voters for each 1,000 people in the test, against the share who get the letter.}
 
 \section{Discussion}
-The usual project spends its effort on the model and gives the supervisor a list by risk. The results suggest another order. Start with work over slack. Divide the risk by the hours that the rescue needs. Remove the jobs that are lost, and tell the customer. Then run a small trial to learn the effect of an expedite. A better prediction comes last.
+A risk score answers the question ``who will probably fail?'' A manager asks ``where does my hour help most?'' Only a record of help and no help can answer the second question, and a random choice is the best way to get it. A team can start small: for a month, choose by chance among the cases that are about equal, and write down what happened.
 
 \section{Limits}
-The effect of an expedite is an assumption here, and equal for each job. In a real shop an expedite also delays other jobs, and this model leaves out that cost. A fair trial must measure the jobs that were pushed back. The synthetic features are clean and complete. The area under the curve from real records will be lower.
+This is one letter, one state and one election in 2006. In other fields the highest risk can react the most, so the result is a warning and not a law. The facts about each person are few, so better models are possible. The letter used social pressure, which not every reader will like; this study uses the experiment for its method. The outcome here has one value for each person, while a real team also cares about how much each case is worth.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the field experiment of Gerber, Green and Larimer \citep{gerber2008}, in the version that K. Imai publishes with the book \emph{Quantitative Social Science}. It holds no name and no address.}
 \end{document}

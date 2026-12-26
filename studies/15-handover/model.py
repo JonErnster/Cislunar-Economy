@@ -1,29 +1,30 @@
-"""Which properties let a management tool live after its builder leaves? All data here is synthetic."""
+"""What keeps a package alive? The full release history of CRAN. Source: crandb.r-pkg.org (METACRAN)."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+import collections
 
-rng = np.random.default_rng(1515); S = Study(__file__); R, H = 40000, 24     # months after the builder leaves
-
-
-def live(own, ops=1, alarm=False, forum=False, shared=6, runs=R):
-    """own: parts tied to the builder. shared: normal parts. A break needs a person who sees it and can repair it."""
-    t = np.full(runs, H, float); alive = np.ones(runs, bool); n = np.full(runs, ops); keyed = rng.random(runs) < .96 ** own   # each personal part has a chance of 4% to end the tool at once
-    alive &= keyed; t[~keyed] = 0
-    for m in range(1, H + 1):
-        n -= rng.binomial(n, .03); n = np.where((n < ops) & forum & (n > 0), n + (rng.random(runs) < .5), n)   # a forum that reads the output replaces an operator
-        brk = rng.random(runs) < 1 - (1 - .01) ** shared * (1 - .02) ** own; see = rng.random(runs) < (.95 if alarm else .75 if forum else .5); fix = (n > 0) & see & (rng.random(runs) < .95 - .05 * min(own, 9))
-        die = alive & ((brk & ~fix) | (rng.random(runs) < (.003 if forum else .03))); t[die] = m; alive &= ~die
-    return t, alive
-
-
-D = {"asis": dict(own=6), "doc": dict(own=6, ops=2), "clean": dict(own=0), "clean2": dict(own=0, ops=2, alarm=True), "full": dict(own=0, ops=2, alarm=True, forum=True), "forum9": dict(own=6, ops=2, alarm=True, forum=True)}; cur = {}
-for k, a in D.items(): t, al = live(**a); S.put(k, 100 * al.mean(), ".0f"); S.put(k + "_med", np.median(t), ".0f"); S.put(k + "_y1", 100 * (t > 12).mean(), ".0f"); cur[k] = [100 * (t > m).mean() if m < H else 100 * al.mean() for m in range(H + 1)]
-full = live(**D["full"])[1].mean()
-for k, a in (("no_own", dict(D["full"], own=3)), ("no_ops", dict(D["full"], ops=1)), ("no_alarm", dict(D["full"], alarm=False)), ("no_forum", dict(D["full"], forum=False))): S.put(k, 100 * (live(**a)[1].mean() - full), "+.0f")
-for s, k in ((12, "big"), (3, "small")): S.put("size_" + k, 100 * live(**dict(D["full"], shared=s))[1].mean(), ".0f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6))
-for k, l, c in (("asis", "As built", GRAY), ("doc", "As built + two operators", ORANGE), ("clean2", "No personal parts, alarm", AQUA), ("full", "+ a meeting that reads it", BLUE)): ax[0].plot(range(H + 1), cur[k], color=c, label=l)
-ax[0].set(xlabel="Months after the builder leaves", ylabel="Still in use (%)", title="Survival of the tool", ylim=(0, 105)); ax[0].legend(fontsize=7, loc="upper center", bbox_to_anchor=(.45, -.33), ncol=2, columnspacing=.8)
-k = ["no_forum", "no_own", "no_alarm", "no_ops"]; l = ["Lose the meeting", "Keep 3 personal parts", "Lose the alarm", "One operator, not two"]; y = [float(S.v[i]) for i in k]; o = np.argsort(y)[::-1]; b = ax[1].barh([l[i] for i in o], [y[i] for i in o], color=BLUE, height=.5); ax[1].bar_label(b, fmt="%.0f ", fontsize=8); ax[1].set(xlabel="Change in 24-month survival (points)", title="Take one property away"); ax[1].margins(x=.15); ax[1].tick_params(axis="y", labelsize=7.5)
-fig.tight_layout(); S.save(fig)
+S = Study(__file__); C = json.load(open(os.path.join(RAW, "cran_history.json"))); T0, T1 = "2021-01-01", "2026-01-01"; S.put("all", len(C), ",d"); D = lambda s: np.datetime64(s[:10])
+A = []; nodate = sum(bool(a) and not t for _, a, t, _ in C)
+for name, ar, t, V in C:
+    if ar and not t: continue                          # archived with no date in the source
+    v = [x for x in V if x[1] and x[1][:10] < T0]
+    if v and not (ar and t[:10] < T0): v.sort(key=lambda x: x[1]); A.append((name, t[:10] if ar else None, v))
+S.put("nodate", nodate); alive = {a[0] for a in A}; rev = collections.Counter(d for a in A for d in set(a[2][-1][7]) if d in alive); M = collections.Counter(a[2][-1][2] for a in A); S.put("n", len(A), ",d")
+y = np.array([a[1] is None or a[1] >= T1 for a in A]); S.put("surv", 100 * y.mean(), ".0f"); S.put("lost", int((~y).sum()), ",d")
+last = [a[2][-1] for a in A]; age = np.array([(D(T0) - D(x[1])).astype(int) / 365.25 for x in last]); F = {
+    "Other packages use it": np.array([rev[a[0]] > 0 for a in A]), "Release in the last year": age < 1, "Has automatic tests": np.array([bool(x[6]) for x in last]), "Has an address for bugs": np.array([bool(x[4]) for x in last]),
+    "Two or more authors": np.array([x[3] >= 2 for x in last]), "Had a new maintainer before": np.array([len({x[2] for x in a[2]}) > 1 for a in A])}
+Z = np.array(list(F.values()), float).T; f = logit_fit(Z, y.astype(float)); p = f(Z); R = []
+for i, (k, x) in enumerate(F.items()):
+    a, b = Z.copy(), Z.copy(); a[:, i] = 1; b[:, i] = 0; ad = 100 * (f(a) - f(b)).mean(); g = np.random.default_rng(i); bt = []
+    for _ in range(200): j = g.integers(0, len(y), len(y)); h = logit_fit(Z[j], y[j].astype(float), it=8); bt.append(100 * (h(a) - h(b)).mean())
+    R.append((k, 100 * x.mean(), 100 * y[x].mean(), 100 * y[~x].mean(), ad, *np.quantile(bt, [.025, .975]))); kk = "abcdef"[i]; S.put(kk + "_n", R[-1][1], ".0f"); S.put(kk + "_y", R[-1][2], ".0f"); S.put(kk + "_o", R[-1][3], ".0f"); S.put(kk + "_d", ad, "+.0f"); S.put(kk + "_lo", R[-1][5], "+.0f"); S.put(kk + "_hi", R[-1][6], "+.0f")
+S.put("auc", auc(p, y.astype(float)), ".2f"); r = np.array([rev[a[0]] for a in A]); bins = [(0, 0), (1, 1), (2, 5), (6, 20), (21, 10 ** 6)]; B = [(100 * y[(r >= a) & (r <= b)].mean(), ((r >= a) & (r <= b)).sum()) for a, b in bins]
+for i, (v, n) in enumerate(B): S.put(f"r{i}", v, ".0f"); S.put(f"rn{i}", int(n), ",d")
+two = F["Other packages use it"] & F["Release in the last year"]; non = ~F["Other packages use it"] & ~F["Release in the last year"]; S.put("both", 100 * y[two].mean(), ".0f"); S.put("none", 100 * y[non].mean(), ".0f"); S.put("maint", len(M), ",d")
+S.data(["property", "share_with_pct", "alive_with_pct", "alive_without_pct", "adjusted_difference_points", "lo95", "hi95"], R)
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.8), gridspec_kw={"width_ratios": [1, 1.1]}); b = ax[0].bar(range(5), [v for v, _ in B], color=BLUE, width=.62); ax[0].bar_label(b, fmt="%.0f", fontsize=8); ax[0].set_xticks(range(5), ["0", "1", "2-5", "6-20", "21+"]); ax[0].grid(axis="x", visible=False); ax[0].set(xlabel="Other packages that use it, January 2021", ylabel="Still there five years later (%)", ylim=(0, 110), title="A user keeps a tool alive")
+o = np.argsort([r_[4] for r_ in R]); ax[1].axvline(0, color=GRAY, lw=1)
+for i, j in enumerate(o): ax[1].plot([R[j][5], R[j][6]], [i, i], color=BLUE, lw=3, alpha=.35); ax[1].plot(R[j][4], i, "o", color=BLUE)
+ax[1].set_yticks(range(6), [R[j][0] for j in o], fontsize=8); ax[1].grid(axis="y", visible=False); ax[1].set(xlabel="Difference in survival, others equal (points)", title="Six properties"); fig.tight_layout(); S.save(fig)

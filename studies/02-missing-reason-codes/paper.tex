@@ -2,56 +2,51 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{02}{Missing Reason Codes Are Data}{Safe rules, honest tests, and a short card for the operator}{missing data, reason codes, downtime, data quality, manufacturing}
+\studyhead{02}{Missing Reason Codes Are Data}{One change in the records moved the most common cause of New York City crashes}{missing data, reason codes, data quality, traffic safety}
 \begin{abstract}
-Machines record when they stop. People record why. The second record is often empty. This paper uses a synthetic plant with \val{stops} stops in which the true cause is known, and removes the codes in the way that real records lose them: more on nights, more on long stops, and more when no operator is present. As a result, \val{missing}\% of the stopped half hours have no code. Three fill rules look good in the usual test, which hides known codes and predicts them. The test overstates the accuracy: \val{app1}, \val{app2} and \val{app3}\% in the test, against \val{true1}, \val{true2} and \val{true3}\% in truth. If the analyst deletes the empty blocks, the share of stop time with no operator reads \val{sh_drop}\%. The truth is \val{sh_true}\%. One safe rule together with a card that asks about five stops a shift gives \val{sh_card}\%.
+A field for the reason of an event often holds a blank or a code such as ``Unspecified''. Reports usually drop these records. This study looks at \val{n} police crash records of New York City from 2021 to November 2026. In April 2025 ``Unspecified'' almost disappeared from the column of the first vehicle, and ``Does Not Apply'' rose from \val{na_old} to \val{na_new}\%. In the same month, driver inattention fell from \val{dist_old} to \val{dist_new}\% of the crashes in that column. With the columns of the first two vehicles together, the share was \val{ei_old}\% before and \val{ei_new}\% after. The codes moved between columns, and the streets did not change.
 \end{abstract}
-\keywords{missing data, reason codes, downtime, data quality, manufacturing}
+\keywords{missing data, reason codes, data quality, traffic safety}
 
 \section{Question}
-A plant that wants to reduce stop time starts with a list of causes. If most of the stop time has no cause on record, the list describes only the part that people wrote down. Three choices are common: delete the empty blocks, fill them with a rule, or ask the operators. This paper asks which choice gives a correct list, and if the usual test of a fill rule can be trusted.
+What can a reader safely say about a cause when a large share of the reason codes is empty, and what happens to a trend when the use of the codes changes?
 
 \section{Related work}
-Rubin defined when a missing value can be ignored \citep{rubin1976}. The condition is that the chance of a missing value does not depend on the value itself, given the data that we do have. A stop with no operator breaks the condition in a direct way: the person who would enter the code is not there. The process that makes the data missing is part of the answer. Intervals for shares in this field should use a form that is correct for small counts \citep{wilson1927}.
+Rubin showed that it is safe to ignore missing values only if the reason for the gap has no link to the value \citep{rubin1976}. Manski gave the honest alternative: report the range that the data allows, with no assumption about the gap \citep{manski2003}.
 
-\section{Model}
-The plant has 50 machines with 140 stops each. A stop holds one to three segments, and each segment has one of six causes: no operator, material, setup, repair, quality and other. Segment lengths are lognormal, in blocks of half an hour. The chance that a segment loses its code is
-\begin{equation} \Pr(\text{no code}) = \operatorname{logit}^{-1}\left(-1.5 + 0.9\,\text{night} + 0.05\,\min(\text{length},40) + 1.1\,\text{no operator}\right). \end{equation}
-Some coded segments also have a hole. Each empty block belongs to exactly one class:
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Rule 1.} The nearest codes on both sides are equal. Use that code.
-\item \textbf{Rule 2.} The nearest code is at most one hour away. Use that code.
-\item \textbf{Rule 3.} A code exists in the same stop, but farther away. Use that code.
-\item \textbf{No rule.} The stop has no code at all.
-\end{itemize}
-Each rule has two scores. The apparent accuracy comes from the usual test: hide random runs of coded blocks and predict them. The true accuracy comes from the real gaps, which only a synthetic plant can show.
+\section{Data}
+The police department publishes one row for each reported crash, with one contributing factor for each vehicle \citep{nypdcrashes}. The study groups the factors of the first two vehicles by month. It compares two full years: April 2024 to March 2025 (\val{n_old} crashes) and May 2025 to April 2026 (\val{n_new} crashes).
+
+\section{Method}
+A factor is empty if it is blank, ``Unspecified'' or ``Does Not Apply''. For the first column, the lowest possible share of a cause is its count, and the highest is its count plus all empty records. The usual report drops the empty records. A second test uses both columns: a crash counts if either of the first two vehicles has the cause, and it is empty only if both are.
 
 \section{Results}
-\tab{Fill rules. The apparent accuracy comes from hidden codes and the true accuracy from the real gaps.}{lccc}{
-Class of empty block & Share (\%) & Apparent accuracy (\%) & True accuracy (\%)\\\midrule
-Rule 1, same code on both sides & \val{share1} & \val{app1} & \val{true1}\\
-Rule 2, code within one hour & \val{share2} & \val{app2} & \val{true2}\\
-Rule 3, code farther away & \val{share3} & \val{app3} & \val{true3}\\
-No rule applies & \val{share4} & -- & --}
+\tab{The first two vehicles, in the year before and the year after the change (\% of crashes).}{lcc}{
+ & Year before & Year after\\\midrule
+``Unspecified'' or blank, first vehicle & \val{blank_old} & \val{blank_new}\\
+``Does Not Apply'', first vehicle & \val{na_old} & \val{na_new}\\
+Driver inattention, first vehicle & \val{dist_old} & \val{dist_new}\\
+\quad with the empty records dropped & \val{drop_old} & \val{drop_new}\\
+\quad possible range & \val{lo_old} to \val{hi_old} & \val{lo_new} to \val{hi_new}\\
+Driver inattention, first or second vehicle & \val{ei_old} & \val{ei_new}\\
+\quad plus crashes with no reason at all & \val{eh_old} & \val{eh_new}}
 
-\subsection{The gaps are not random}
-On nights \val{missnight}\% of the blocks have no code, against \val{missday}\% on days. Table~\ref{tab} shows the result for the rules. Rule 1 is safe but covers only \val{share1}\% of the empty blocks. Rules 2 and 3 fail on the real gaps, because the gap starts where the cause changes. The test on hidden codes cannot see this, since it only hides blocks that somebody did code.
+\subsection{The break}
+Between March and May 2025 the first column changed completely (Figure~\ref{fig}). A chart of that column alone shows that driver inattention halved in one month.
 
-\subsection{The effect on the list of causes}
-The true share of stop time with no operator is \val{sh_true}\%. An analyst who deletes the empty blocks reports \val{sh_drop}\%. The safe rule alone does not repair the bias and also gives \val{sh_fill}\%. With no assumption at all, the data permit any value from \val{sh_low}\% to \val{sh_high}\%. That range is honest, and it is too wide for a decision.
+\subsection{The second column}
+The share of crashes with inattention for the first or the second vehicle hardly moved, from \val{ei_old} to \val{ei_new}\%. The share with no reason in either column moved from \val{both_old} to \val{both_new}\%. This pattern fits a form that records the reason for one vehicle and marks the other one as ``Does Not Apply''.
 
-\subsection{A short card}
-The stop time that stays open after rule 1 is concentrated. In each group of 20 stops, the five longest open stops hold \val{card5}\% of the open blocks, and the three longest hold \val{card3}\%. A card that lists five stops and asks for the cause of each gives an estimate of \val{sh_card}\%, close to the truth.
+\subsection{The gap has a pattern}
+From 2021 to 2024 the first column was empty in \val{one}\% of the crashes with no factor for a second vehicle, and in \val{two}\% of the others. It was empty in \val{inj}\% of the crashes with an injury and in \val{noinj}\% of the crashes without one. It was empty in \val{bmin}\% of the crashes in \val{bminn} and in \val{bmax}\% in \val{bmaxn}. Records with a gap differ from records without one, so a report that drops them can have a bias.
 
-\fig{Left: the accuracy that the usual test shows, and the true accuracy on the real gaps. Right: the no-operator share under each method.}
+\fig{Left: codes for the first vehicle by month. Right: crashes with driver inattention. The dot uses the first column. The bar uses both columns and adds the crashes with no reason.}
 
 \section{Discussion}
-The order of work is important. Apply only the rule that is safe. Show the remaining empty share next to the list of causes, because it is the largest item on the list. Then ask people about a few long stops while they still remember them. Do not fill the rest with a model and then report the filled list as a measurement. Rule 3 would fill a third of the gaps and be wrong two times in three.
-
-A test for a fill rule must use gaps like the real ones. If only a hidden-code test is available, treat its result as an upper limit.
+Three rules follow. Put the empty share on the same chart as the causes. Give a range when the empty share is large. When a code moves in one month, look at the form before the world. A new code such as ``Does Not Apply'' needs its own line in the report from the first day.
 
 \section{Limits}
-The missing-data process is an assumption. A different process gives different numbers, and the direction of the bias follows from the assumption that no-operator stops lose their codes most often. The card assumes a correct answer for each listed stop. Real answers have errors, and the accuracy decreases with the time since the stop. A field test should compare the answers with an independent observation on a sample of stops.
+The files show the change and do not give the reason for it, and this study did not find a public note about it. The police officer chooses the code after the event, so a filled code can also be wrong. The tests use the first two vehicles only.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the public crash table of the New York City Police Department, dataset h9gi-nx95 \citep{nypdcrashes}, under the terms of use of NYC Open Data. The files hold counts for groups and no person.}
 \end{document}

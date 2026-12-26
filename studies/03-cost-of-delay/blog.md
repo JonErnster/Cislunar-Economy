@@ -1,35 +1,38 @@
 # Oldest first is an expensive habit
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-You've got a pile of stuff waiting on an answer. Which one do you pick up first?
+When there's a pile of late stuff, most of us grab the oldest thing. It feels fair. It feels responsible. I do it too.
 
-![Left: weekly delay cost for five ways to rank the same jobs. Right: the break-even line between a feeder job and a costly job.](figure.png)
+![Left: the share of dollar-days of delay against the share of projects on the list, for three orders. Right: the first 10 percent of the list holds 69 percent by budget and 16 percent by age.](figure.png)
 
-Most of us grab the oldest. It feels fair. I wanted to know what fair costs, so I built a pretend queue with about 140 jobs in it and enough people to handle twelve a week. Then I ran the same jobs through in different orders.
+So I checked it on something real: 1488 construction projects run by New York City, worth about $72.1 billion. Over one year, 61% of them slipped.
 
-## Oldest first did about as well as a dartboard
+## A quick way to price a delay
 
-Oldest first cost $12.7 thousand a week in delay. Picking at random cost $12.5 thousand. Once I saw it, it made sense. How long something has been sitting tells you nothing about what it costs to let it sit one more day.
+Take the budget and multiply it by the days it slipped. A $10 million project that's 10 days late costs 100 million "dollar-days." It's crude, and it's a lot better than nothing.
 
-## Two costs, one number
+Then I asked: what if I only had time to look at one project in ten?
 
-Waiting costs you in two ways. There's money tied up in the part, which is small per day. And there's the chance that this job is the one that starves your bottleneck, which is rare and huge.
+- Start with the **oldest**: you'd catch 16% of the cost.
+- Start with the **biggest budget**: you'd catch 69%.
 
-Add those together, rank by the sum, and the same twelve slots a week cost $3.5 thousand. That's 72% less, and nobody worked harder.
+I ran the year before too. 7% against 85%.
 
-## You can get most of it with a highlighter
+## Old doesn't mean in trouble
 
-The fancy version needs a probability for every job. The cheap version is one question: *does this feed the bottleneck?* Do the yes pile first. That alone got 64% of the savings.
+This part surprised me. Age told me nothing about who'd slip next. The oldest projects slipped 218 days on average. Everybody else slipped 217.
 
-I also tried ruining the inputs. I made every probability guess off by a factor of about three. The savings only slipped from 72% to 69%. You don't need good numbers here. You need roughly the right number of zeros.
+Meanwhile the money's incredibly lopsided. A tenth of the projects hold 76% of the budget, so sorting by dollars gets you most of the way with one column and zero math.
 
-## Try it
+## The fair part
 
-Next time you open the queue, sort it twice: bottleneck feeders on top, then by dollar value. Keep a maximum age if you've promised people an answer. Just call that what it is, a promise.
+If you only ever chase the big ones, somebody's little job sits at the bottom forever. So save a slot. Four big ones, then one old one.
+
+Next time you've got a late list, add a dollar column and sort by it once. If the top of the page doesn't change, great, you've lost two minutes.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [NYC Open Data, Capital Projects Dashboard](https://data.cityofnewyork.us/d/fb86-vt7u), Mayor's Office of Operations. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

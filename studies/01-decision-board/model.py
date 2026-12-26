@@ -1,87 +1,42 @@
-"""Alarm rules for a weekly metric: false alarms, delay and regret. All data here is synthetic."""
+"""Alarm rules on real weekly metrics: on-time rates of 15 US airlines in 2024. Source: Bureau of Transportation Statistics."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+from flights import flights
 
-rng = np.random.default_rng(101)
-S = Study(__file__)
-RHO, BASE, WEEKS, RUNS = 0.30, 26, 52, 6000
-
-
-def noise(runs, n):
-    e = rng.normal(size=(runs, n)) * np.sqrt(1 - RHO ** 2)
-    x = np.empty((runs, n)); x[:, 0] = rng.normal(size=runs)
-    for t in range(1, n):
-        x[:, t] = RHO * x[:, t - 1] + e[:, t]
-    return x
+S = Study(__file__); F = flights(); air = F["Reporting_Airline"]; names = np.unique(air); wk = ((F["day"] - np.datetime64("2024-01-01")).astype(int) // 7); W = 52; use = wk < W
+bad = np.where((F["Cancelled"] == 1) | (F["Diverted"] == 1), 1.0, (F["ArrDelay"] >= 15).astype(float))      # late 15 minutes or more, canceled or diverted
+i = np.searchsorted(names, air); N = np.zeros((len(names), W)); B = N.copy(); np.add.at(N, (i[use], wk[use]), 1); np.add.at(B, (i[use], wk[use]), bad[use]); X = 100 * B / N; T = 100 * B.sum(0) / N.sum(0)
+S.put("n", int(use.sum()), ",d"); S.put("air", len(names)); S.put("tot", T.mean(), ".0f"); S.put("tmin", T.min(), ".0f"); S.put("tmax", T.max(), ".0f")
+M = 12                                                     # limits come from the 12 weeks before
 
 
-def alarms(x):
-    """Each rule sees 26 baseline weeks, then the live weeks. Returns a boolean array per rule."""
-    b, y = x[:, :BASE], x[:, BASE:]
-    c = b.mean(1, keepdims=True)
-    sig = np.abs(np.diff(b, axis=1)).mean(1, keepdims=True) / 1.128
-    sd = b.std(1, ddof=1, keepdims=True)
-    hi3, hi2 = y > c + 3 * sig, y > c + 2 * sig
-    z = np.zeros_like(hi3[:, :1])
-    two = hi2 & np.c_[z, hi2[:, :-1]]
-    # AR(1) variance of a 4-week mean
-    f = 1 + 2 * sum((1 - j / 4) * RHO ** j for j in range(1, 4))
-    k = np.cumsum(np.c_[np.zeros((len(y), 1)), y], axis=1)
-    m4 = np.full(y.shape, -np.inf); m4[:, 3:] = (k[:, 4:] - k[:, :-4]) / 4
-    mean4 = m4 > c + 2 * sd * np.sqrt(f / 4)
-    up = y > c
-    run8 = np.zeros_like(up); n = np.zeros(len(y), int)
-    for t in range(y.shape[1]):
-        n = np.where(up[:, t], n + 1, 0); run8[:, t] = n >= 8
-    return {"limit": hi3, "two": two, "mean4": mean4, "run8": hi3 | run8}
+def alarms(x, rule):
+    """Weeks in which the rule fires. mr = natural limits from the mean moving range; mean4 = mean of four weeks; chg = moved more than 3 points."""
+    out = np.zeros(W, bool)
+    for t in range(M + 4, W):
+        if rule == "chg": out[t] = abs(x[t] - x[t - 1]) > 3; continue
+        h = x[t - M:t] if rule == "mr" else x[t - M - 4:t - 4]; s = np.abs(np.diff(h)).mean() / 1.128; m = h.mean()
+        out[t] = abs(x[t] - m) > 3 * s if rule == "mr" else abs(x[t - 3:t + 1].mean() - m) > 3 * s / 2
+    return out
 
 
-def fresh(a):
-    """A false alarm is a new alarm after a week with no alarm."""
-    return (a & ~np.c_[np.zeros((len(a), 1), bool), a[:, :-1]]).sum(1)
-
-
-quiet = noise(RUNS, BASE + WEEKS)
-fa = {k: fresh(a).mean() for k, a in alarms(quiet).items()}
-delay = {}
-for step in (1.0, 2.0):
-    x = noise(RUNS, BASE + WEEKS); x[:, BASE:] += step
-    for k, a in alarms(x).items():
-        d = np.where(a.any(1), a.argmax(1) + 1, WEEKS)
-        delay[k, step] = (np.median(d), d.mean())
-for k in fa:
-    S.put(k + "_fa", fa[k], ".1f")
-    S.put(k + "_d1", delay[k, 1.0][0], ".0f"); S.put(k + "_d2", delay[k, 2.0][0], ".0f")
-    S.put(k + "_m2", delay[k, 2.0][1], ".1f"); S.put(k + "_m1", delay[k, 1.0][1], ".1f")
-# Cost ratio at which the mean rule and the limit rule have the same regret, one step a year
-num = delay["limit", 1.0][1] - delay["mean4", 1.0][1]
-S.put("ratio1", num / (fa["mean4"] - fa["limit"]), ".1f")
-num = delay["limit", 2.0][1] - delay["mean4", 2.0][1]
-S.put("ratio2", num / (fa["mean4"] - fa["limit"]), ".1f")
-# Many metrics on one page
-p = alarms(quiet)["limit"].mean()
-for n in (4, 30):
-    S.put(f"any{n}", 100 * (1 - (1 - p) ** n), ".0f")
-S.put("pweek", 100 * p, ".1f")
-# A pair of metrics that cancel: the total is stable, the split moves
-R = 4000
-tot = 100 + 6 * noise(R, BASE + 12)
-share = 0.55 + 0.03 * noise(R, BASE + 12); share[:, BASE:] += 0.12
-rest = tot * (1 - share)
-S.put("pair_part", 100 * alarms(tot * share)["mean4"][:, :12].any(1).mean(), ".0f")
-S.put("pair_sum", 100 * alarms(tot)["mean4"][:, :12].any(1).mean(), ".0f")
-S.put("pair_drop", 100 * (1 - rest[:, BASE:].mean() / rest[:, :BASE].mean()), ".0f")
-S.put("pair_tot", 100 * (tot[:, BASE:].mean() / tot[:, :BASE].mean() - 1), ".1f")
-
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.7))
-r = np.linspace(0, 8, 100)
-for k, lab, c in (("limit", "3-sigma limit", GRAY), ("two", "2 of 2 above 2 sigma", AQUA), ("mean4", "4-week mean", BLUE)):
-    ax[0].plot(r, fa[k] + r * delay[k, 1.0][1], color=c, label=lab)
-ax[0].set(xlabel="Cost of one late week / cost of one false alarm", ylabel="Regret (false alarm units)",
-          title="One 1-sigma step a year"); ax[0].legend(fontsize=7.5)
-i = 7
-ax[1].plot(rest[i], color=ORANGE, label="Hours with a code"); ax[1].plot((tot * share)[i], color=AQUA, label="Hours with no code")
-ax[1].plot(tot[i], color=BLUE, label="Total"); ax[1].axvline(BASE - .5, color=GRAY, lw=1, ls=":")
-ax[1].set(xlabel="Week", ylabel="Hours", title="The pair cancels", ylim=(0, 150)); ax[1].legend(fontsize=7.5, ncol=2, loc="upper left")
-fig.tight_layout(); S.save(fig)
+K = W - M - 4; R = {r: np.array([alarms(x, r) for x in X])[:, M + 4:] for r in ("mr", "mean4", "chg")}; S.put("weeks", K)
+for r in R: S.put(r, 100 * R[r].mean(), ".0f"); S.put(r + "_yr", 52 * R[r].mean(), ".0f")
+g_ = np.random.default_rng(5); S.put("mix", 100 * np.mean([alarms(g_.permutation(x), "mr")[M + 4:].mean() for x in X for _ in range(200)]), ".0f")        # the same real weeks in a random order: only the short history can cause extra alarms
+S.put("theory", .27, ".2f"); S.put("xth", R["mr"].mean() / .0027, ".0f")
+rng = np.random.default_rng(1); ks = (1, 2, 4, 8, 15); any_ = {}
+for r in R:
+    any_[r] = []
+    for k in ks: any_[r].append(100 * np.mean([R[r][rng.choice(15, k, False)].any(0).mean() for _ in range(400)]))
+for k, v in zip(ks, any_["mr"]): S.put(f"any{k}", v, ".0f"); S.put(f"ind{k}", 100 * (1 - (1 - .0027) ** k), ".1f")
+for k, v in zip(ks, any_["chg"]): S.put(f"chg{k}", v, ".0f")
+ac = [np.corrcoef(x[:-1], x[1:])[0, 1] for x in X]; S.put("ac", np.mean(ac), ".2f")
+# Weeks when the total hardly moves and the parts do
+d, dT = np.diff(X, axis=1), np.diff(T); q = np.abs(dT) < 1; S.put("flat", int(q.sum())); big = (np.abs(d) > 5).sum(0); S.put("flat_big", int((big[q] > 0).sum())); S.put("flat_n", big[q].mean(), ".1f"); both = ((d > 3).any(0) & (d < -3).any(0)); S.put("both", int(both[q].sum()))
+t = int(np.argmax(np.where(q, d.max(0) - d.min(0), 0))); S.put("exT", dT[t], "+.1f"); S.put("exU", d[:, t].max(), "+.0f"); S.put("exD", d[:, t].min(), "+.0f"); S.put("exW", str(np.datetime64("2024-01-01") + np.timedelta64(7 * (t + 1), "D")))
+j = int(np.argmax(T)); S.put("worst", str(np.datetime64("2024-01-01") + np.timedelta64(7 * j, "D")))
+S.data(["week_start", "all"] + list(names), [[str(np.datetime64("2024-01-01") + np.timedelta64(7 * w, "D")), T[w]] + list(X[:, w]) for w in range(W)])
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.8)); ax[0].plot(ks, any_["chg"], "o-", color=ORANGE); ax[0].plot(ks, any_["mr"], "o-", color=BLUE); ax[0].plot(ks, [100 * (1 - (1 - .0027) ** k) for k in ks], "o-", color=GRAY)
+ax[0].legend(["Moved 3 points in a week", "Outside 3-sigma limits", "3-sigma in theory"], fontsize=7.5, loc="upper left"); ax[0].set(xlabel="Metrics on the page", ylabel="Weeks with an alarm (%)", ylim=(0, 140), yticks=(0, 25, 50, 75, 100), title="More metrics, more alarm weeks")
+o = np.argsort(d[:, t]); ax[1].barh(range(15), d[o, t], color=[ORANGE if v > 0 else BLUE for v in d[o, t]], height=.7); ax[1].axvline(dT[t], color=INK, lw=1.2); ax[1].set_yticks([]); ax[1].grid(axis="y", visible=False); ax[1].text(dT[t] - .6, 13, f"total {dT[t]:+.1f}", fontsize=8, va="center", ha="right"); ax[1].set(xlabel="Change in one week (points)", ylabel="15 airlines", title="The total hides both directions"); fig.tight_layout(); S.save(fig)

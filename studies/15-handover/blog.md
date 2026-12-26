@@ -1,43 +1,37 @@
 # Will your tool outlive you?
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-You built a thing. A spreadsheet, a little report, a script that runs on Mondays. People use it. Then you get a new job.
+Somewhere at your work there's a spreadsheet, or a script, or a little app that one person built. Everybody leans on it. What happens when they leave?
 
-![Left: survival of a tool over 24 months after its builder leaves, for four designs. Right: loss in survival when one property is removed.](figure.png)
+![Left: 74 percent of packages with no users survived five years, 99 percent with more than 20. Right: use by others and a recent release have the largest link with survival.](figure.png)
 
-How long does it last?
+I wanted to know which tools actually make it. R, the stats language, has a public library with thousands of small tools, mostly built by a few people each. If one breaks and nobody fixes it, it gets pulled. So you can see who lived.
 
-I put together a small model of that, because I build a lot of little things and I'd like them to stick around. With a typical homemade tool, six pieces tied to me personally and one other person who knows it, the odds it's still running two years later came out at 1%.
+I took all 17,120 from January 2021 and checked five years later. 79% were still there.
 
-## Training somebody doesn't save it
+## What the survivors had
 
-I added a second trained person. 2%.
+**Somebody else was using it.** That was the big one. If no other tool in the library used it, 74% made it. With just one user, 85%. With more than 20, 99%.
 
-I had to look at that twice. But it makes sense. Training doesn't move the file that lives in *your* folder under *your* login. And it doesn't make anybody miss the report when it stops.
+**It had been touched lately.** A release in the past year was worth about +13 points.
 
-## What does save it
+Had both? 94% survived. Had neither? 68%.
 
-I went in this order:
+## What didn't help much
 
-1. **Get yourself out of it.** Shared folder, shared account, no steps that live in your head. That got it to 19%.
-2. **Add an alarm and a second person.** 38%.
-3. **Have a meeting that uses it.** 79%.
+A place to report bugs: +3 points. More than one author: +4. Automated tests: nothing I could see.
 
-That last one doubled it. When a regular meeting looks at the thing and says "hey, where's the report?", it gets fixed. When nobody asks, it's already gone. Take the meeting away and you lose about as much as you would by putting three of those personal pieces back.
+I like tests. I'll keep writing them. They just don't make anyone care that the thing broke.
 
-You can't code that part. You have to go find people who want it.
+## If you built the thing
 
-## The vacation test
+You'd think the answer's a big handover document. I'd do this first: get a second person using it every week, for their own work. Then have them change something in it while you're still around to laugh with them about it.
 
-Take two weeks off and don't touch it. Whatever breaks is your to-do list.
-
-And if you can't find a single meeting that would miss it, turn it off yourself. That's a kind thing to do. It saves the next person from babysitting something nobody reads.
-
-These are made-up odds, so don't quote me on the exact percentages. The order is what I'd bet on.
+A tool stays alive because somebody would miss it. Go find that somebody.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [crandb, the release history of CRAN](https://crandb.r-pkg.org/), METACRAN project. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

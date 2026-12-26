@@ -1,40 +1,41 @@
-# 78% of the time, nobody's touching it. So what?
+# The job was waiting. So was the machine.
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-You've seen this slide. "Our parts spend three quarters of their time just sitting there!" Gasps. Then somebody proposes a fix they read about.
+You've seen the slide. "Our parts spend most of their life waiting!" Everyone nods. Then somebody says, "Yep, we need another machine."
 
-![Left: four shops with different causes show the same idle share. Right: a table of true causes against the cause that the card names.](figure.png)
+![Left: 52 percent of the waiting time passed while the next station was free. Right: lapping and quality check hold the most waiting time.](figure.png)
 
-Here's my problem with it. I made four pretend shops, each with a completely different reason for the waiting. All four came out 78% idle.
+Do we, though?
 
-Same number. Four different diseases.
+I found a public log from a real machine shop. 225 real orders, every start and stop. And yep, those orders sat 89% of the time.
 
-## Four reasons work sits
+But I got to ask the next question. While the job was sitting there, what was the machine doing?
 
-1. **Other work's in the way.** Different kinds of jobs are fighting over the same machine.
-2. **It got here too early.** Somebody released it long before anyone could start.
-3. **It's waiting on someone else.** A vendor, a lab, another building.
-4. **Plain old line.** It's queued up behind more of the same.
+## Mostly nothing
 
-Each one has its own fix, and the fixes don't swap. Holding jobs at the door is great for number two. It does nothing for a part sitting at a vendor.
+- **Busy with another job:** 17% of the waiting time.
+- **Free, with the shop running:** 52%.
+- The rest was between runs on the same machine, or the shop was closed.
 
-## A card with five lines
+So for every hour a job waited on a busy machine, it waited three on one that was just... there.
 
-So I made a little scorecard you can fill in from finished jobs: how long before the first step, how much longer the jobs with an outside step take, that kind of thing. Whichever score is highest is your main suspect.
+The busiest machine in the place was behind less than one percent of the waiting!
 
-With 20 jobs it got the answer right 76% of the time. With 50 jobs, 88%.
+## So what was missing?
 
-It's my card on my fake shops, so of course it looks good. Yours will be messier.
+The log doesn't say. That's kind of the point. Nobody was writing it down. I'd bet on a person, a tool, a program, the rest of the batch, or just nobody knowing that job was next.
 
-## Is it worth the trouble?
+What I do know is where to look. The longest tenth of the waits held 72% of the time. You don't have to fix every little gap. You've got to go find the job that's been sitting since last Tuesday.
 
-Fix the right cause and lead time dropped 33%. Put the same effort into a cause picked at random and it dropped 12%.
+## Do the math before you buy
 
-So before you kick off the big program, pull fifty finished jobs and fill in the card. Then go stand next to five jobs that are sitting right now and ask somebody why. If they tell you something different, believe them.
+Make every machine 30% faster in that shop and jobs get done about 3% sooner. Cut the "machine's free and nothing's happening" time by 30% and it's 14%.
+
+Tomorrow, find one job that's waiting on a machine that isn't running. Ask why. Write it down. Do that twenty times and you'll know more than the slide does.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Production Analysis with Process Mining Technology, 4TU.ResearchData](https://doi.org/10.4121/uuid:68726926-5ac5-4fab-b873-ee76ea412399), Dafna Levy, 2014. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

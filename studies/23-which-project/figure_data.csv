@@ -1,0 +1,6 @@
+rule,coverage_percent,correct_percent_of_links
+Always the same project,100,37.5488
+Folder of the first file,98.7584,91.6354
+Vote of the files,97.8873,94.957
+Vote with past shares,99.3892,94.2777
+"Same, only if 90% sure",68.3188,98.8715

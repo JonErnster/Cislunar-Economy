@@ -1,44 +1,39 @@
-# A quarter of the jobs were late before we started
+# A third of the late flights were late before they started
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Suppose a job lands on your floor today and it was due last Tuesday. How fast do you have to be?
+You're on time. Your gate's ready. Your crew's ready. The plane's in another state.
 
-![Left: share of late jobs for six cases. Right: share that finishes late against slack at entry, with jobs that enter late in orange.](figure.png)
+![Left: 33 percent of late flights were late because of the late aircraft alone. Right: the chance that the next flight is late falls from 94 to 19 percent with more planned time between flights.](figure.png)
 
-There's no right answer. It's late. It was late when it got there. And it's going to count against your on-time number anyway.
+I've felt this at work, where the job shows up late and you own the late. So I went looking for a place that keeps careful records of it, and airlines do. Every late flight in the US gets its minutes split by cause.
 
-I got curious about how much of a bad on-time score can come from that alone, so I simulated a shop.
+## A third of it was already baked in
 
-## The perfect shop still misses
+Out of nearly 7 million flights in 2024, 20.8% landed at least 15 minutes late. For 33% of those late ones, the late airplane alone did it. Take those minutes away and they'd have been on time.
 
-I set it up so a quarter of the jobs show up already past due. With normal queues, 41.4% of jobs finished late. Then I gave the shop superpowers. No queues, no waiting, every job starts the second it arrives.
+It snowballs through the day, too. A plane's first flight is late 14% of the time. By its sixth, 28%.
 
-It still ran 25.2% late.
+So yeah, book the morning flight.
 
-That's the floor. No schedule on earth beats it.
+## Slack is the thing that stops it
 
-## What helps
+Say a plane rolls in 30 to 60 minutes late. Is the next flight late?
 
-- **Capping how many jobs are open:** nothing. They just wait at the door instead.
-- **Running 20% faster:** about eleven points better. Real, and expensive.
-- **Getting every job in ten days before it's due:** about eight points.
-- **Getting every job in thirty days early:** down to 10.0% late.
+- 30 to 45 minutes planned between flights: 94% of the time
+- An hour to an hour and a quarter: 72%
+- An hour and a half to two hours: 26%
 
-The biggest lever isn't even in the building. It's the calendar of whoever sends the work.
+If the plane came in on time, that extra slack did nothing at all. It's insurance. You only want to buy it where stuff really does show up late.
 
-I was worried the early jobs would clog things up for everyone else. They didn't. Jobs that were already on time did about the same.
+## For your own shop
 
-## Split the score
+Split your late jobs into two piles: late when they got here, and late because of us. You'll fix those with completely different tools.
 
-If I ran this shop, I'd stop reporting one number. I'd report two: how many jobs *arrived* with no chance, and how many of the rest we let slip. The first goes to the people who release the work. The second one's ours.
-
-Then each side has something it can fix, and you can retire the argument you've been having every month.
-
-Your quarter will be a different number, of course. It takes about ten minutes to count: entry date, due date, subtract. Go look. I'd want to know.
+Working faster only helps the second pile. The first one needs a phone call upstream, or a little air in the schedule.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Bureau of Transportation Statistics, airline on-time data for 2024](https://www.transtats.bts.gov/). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

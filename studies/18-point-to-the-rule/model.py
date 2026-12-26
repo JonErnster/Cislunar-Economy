@@ -1,36 +1,34 @@
-"""How fast do copied rules go stale, and how much review keeps them current? All data here is synthetic."""
+"""How fast does a copied rule go stale? Every version of eight parts of US federal rules. Source: Electronic Code of Federal Regulations."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+import collections
 
-rng = np.random.default_rng(1818); S = Study(__file__); LAM = 1 / 14          # a source rule changes every 14 months on average
-stale = lambda T, l=LAM: 1 - (1 - np.exp(-l * T)) / (l * T)
-for T in (3, 6, 12, 24): S.put(f"st{T}", 100 * stale(T), ".0f")
-# Simulation of one library: 40 files, each with rules. A file holds copies or pointers.
-def lib(copies, T, months=120, files=40, R=300, link=.004):
-    s = np.zeros((R, files), bool); out = np.zeros((R, files), bool); ph = rng.integers(0, max(T, 1), (R, files)); tot = 0
-    for m in range(months):
-        ch = rng.random((R, files, copies)) < 1 - np.exp(-LAM) if copies else np.zeros((R, files, 1), bool); s |= ch.any(2); rv = (m + ph) % T == 0
-        if m >= 24: tot += s.mean()
-        s &= ~rv
-    return 100 * tot / (months - 24)
-for c in (1, 3, 5): S.put(f"file{c}", lib(c, 12), ".0f"); S.put(f"fq{c}", lib(c, 3), ".0f")
-# Pointers fail too: a link breaks. The reader sees a broken link; the reader does not see a stale copy.
-S.put("broken", 100 * stale(12, .004 * 3), ".0f")
-# Review work: files x reviews a year x minutes, plus reviews of changes
-def hours(files, T, mins=10, changes=0): return files * 12 / T * mins / 60 + changes * mins / 60
-S.put("h12", hours(40, 12), ".0f"); S.put("h3", hours(40, 3), ".0f")
-def queue(arr, cap, days=250, R=4000):
-    q = np.zeros(R); h = []
-    for d in range(days): q = np.maximum(0, q + rng.poisson(arr, R) * 10 - cap); h.append(q.mean() / 10)
-    return h
-for a, k in ((2.0, "lo"), (2.8, "mid"), (3.5, "hi")): h = queue(a, 30); S.put("q_" + k, h[-1], ".0f"); S.put("u_" + k, 100 * a * 10 / 30, ".0f")
-# Months to review for a stale share of 10% or less, for files with n copies
-T = np.arange(.25, 36, .05); 
-for c in (1, 3, 5): S.put(f"need{c}", T[(stale(T, c * LAM) <= .10)].max(), ".1f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6)); T = np.linspace(.5, 24, 60)
-for c, col in ((5, ORANGE), (3, AQUA), (1, BLUE)): ax[0].plot(T, 100 * stale(T, c * LAM), color=col, label=f"{c} copied rule" + ("s" if c > 1 else ""))
-ax[0].axhline(10, color=GRAY, lw=1, ls=":"); ax[0].set(xlabel="Months between reviews", ylabel="Files with a stale rule (%)", title="Copies go stale", ylim=(0, 100)); ax[0].legend(fontsize=7.5)
-for a, col, l in ((3.5, ORANGE, "3.5 changes a day"), (2.8, AQUA, "2.8 changes a day"), (2.0, BLUE, "2.0 changes a day")): ax[1].plot(queue(a, 30), color=col, label=l)
-ax[1].set(xlabel="Work day", ylabel="Changes that wait", title="One reviewer, 30 minutes a day"); ax[1].legend(fontsize=7.5)
-fig.tight_layout(); S.save(fig)
+S = Study(__file__); N = {"14_21": "14 CFR 21 Certification", "14_23": "14 CFR 23 Small airplanes", "14_25": "14 CFR 25 Large airplanes", "14_43": "14 CFR 43 Maintenance", "14_91": "14 CFR 91 Operations", "14_121": "14 CFR 121 Airlines", "29_1910": "29 CFR 1910 Worker safety", "21_820": "21 CFR 820 Device quality"}
+T0 = np.datetime64("2018-01-01"); allv = 0; sec = []
+for k in N:
+    d = json.load(open(os.path.join(RAW, "ecfr", k + ".json"))); v = collections.defaultdict(list)
+    for x in d["content_versions"]:
+        if x["type"] == "section": v[x["identifier"]].append((np.datetime64(x["date"]), x["substantive"], x["removed"])); allv += 1
+    for i, h in v.items():
+        h.sort()
+        if h[0][0] > T0 or any(r and a <= T0 for a, s, r in h): continue          # only sections in force on the day of the copy
+        sec.append((k, i, [a for a, s, r in h[1:] if (s or r) and a > T0], [a for a, s, r in h if r and a > T0]))
+S.put("sec", len(sec), ",d"); S.put("ver", allv, ",d"); S.put("parts", len(N)); Y = np.arange(1, 9); yr = [T0 + np.timedelta64(int(365.25 * y), "D") for y in Y]
+st = np.array([[any(c <= y for c in s[2]) for y in yr] for s in sec]); rm = np.array([[any(c <= y for c in s[3]) for y in yr] for s in sec])
+for y, v, r in zip(Y, 100 * st.mean(0), 100 * rm.mean(0)): S.put(f"s{y}", v, ".0f"); S.put(f"r{y}", r, ".1f")
+rng = np.random.default_rng(3); byp = collections.defaultdict(list)
+for s, x in zip(sec, st): byp[s[0]].append(x)
+# A document that quotes k sections of one part: draw real sections and look if any changed. Sections of one part often change on one day.
+w = np.array([len(byp[k]) for k in N], float); w /= w.sum(); ks = (1, 3, 5, 10); D = {}; nm = list(N)
+for k in ks:
+    D[k] = 100 * np.mean([np.array(byp[nm[i]])[rng.choice(len(byp[nm[i]]), k, False)].any(0) for i in rng.choice(len(N), 6000, p=w) if len(byp[nm[i]]) >= k], 0)
+    for y in (1, 3, 5): S.put(f"d{k}_{y}", D[k][y - 1], ".0f")
+bp = sorted(((N[k], 100 * np.mean([x[4] for x in byp[k]]), len(byp[k])) for k in byp), key=lambda r: r[1]); S.put("pmax", bp[-1][1], ".0f"); S.put("pmaxn", bp[-1][0]); S.put("pmin", bp[0][1], ".0f"); S.put("pminn", bp[0][0])
+for n_, v, c in bp: print(n_, round(v), c)
+days = collections.Counter((s[0], c) for s in sec for c in s[2]); n = sum(days.values()); S.put("chg", n, ",d"); S.put("days", len(days)); S.put("top10d", 100 * sum(v for _, v in days.most_common(len(days) // 10)) / n, ".0f"); S.put("never", 100 - 100 * st.mean(0)[-1], ".0f")
+late = [x for x in json.load(open(os.path.join(RAW, "ecfr", "21_820.json")))["content_versions"] if x["date"] == "2026-02-04"]; S.put("q_rm", sum(x["removed"] for x in late)); S.put("q_n", len(byp["21_820"]))        # the exception, five weeks after the eight years
+S.data(["years_after_copy"] + [f"stale_pct_{k}_sections" for k in ks] + ["section_removed_pct"], [[y] + [D[k][i] for k in ks] + [100 * rm[:, i].mean()] for i, y in enumerate(Y)])
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.9), gridspec_kw={"width_ratios": [1, 1.1]})
+for k, c in zip((10, 5, 3, 1), (ORANGE, AQUA, BLUE, GRAY)): ax[0].plot(np.r_[0, Y], np.r_[0, D[k]], color=c, label=f"{k} section" + "s" * (k > 1))
+ax[0].plot(np.r_[0, Y], np.r_[0, 100 * rm.mean(0)], color=INK2, lw=1.2, ls=":", label="Section removed"); ax[0].legend(fontsize=7.5, ncol=2, loc="upper left", columnspacing=1); ax[0].set(xlabel="Years after the copy", ylabel="Documents with a stale rule (%)", ylim=(0, 138), yticks=range(0, 101, 20), title="Copies made on January 1, 2018"); b = ax[1].barh([r[0] for r in bp], [r[1] for r in bp], color=BLUE, height=.62); ax[1].bar_label(b, fmt=" %.0f%%", fontsize=7.5); ax[1].tick_params(axis="y", labelsize=7.5); ax[1].grid(axis="y", visible=False); ax[1].set(xlabel="Sections changed within five years (%)", xlim=(0, 118), title="The speed depends on the rule"); fig.tight_layout(); S.save(fig)

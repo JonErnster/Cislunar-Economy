@@ -2,54 +2,47 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{06}{How Many Kinds of Work?}{Cluster the jobs, test the clusters, and drop a label that explains nothing}{clustering, cluster stability, job classification, lead time}
+\studyhead{06}{How Many Kinds of Work?}{What explains the lead time of 225 real shop orders?}{job shop, lead time, cluster analysis, part families}
 \begin{abstract}
-Shops divide work with labels such as planned and unplanned. A label is useful if jobs with the same label behave alike. This paper gives a procedure to test a label and to find a better division, and applies it to 2,000 synthetic jobs with four true kinds of work. The planned label explains \val{eta_label}\% of the variance of the logarithm of lead time. Four groups from the route data explain \val{eta4}\%. A rule with three thresholds, short enough for a card, explains \val{eta_rule}\%. Two controls support the procedure. A label that does drive lead time gets a score of \val{eta_ctl}\% in the same test, and data with no groups get a bootstrap agreement of at most \val{nullmax} against \val{stab4} for the four groups.
+Shops sort work into families and expect that a family behaves in one way. This study tests that idea on the log of a real machine shop with \val{n} orders and \val{rows} work records. The part name explains \val{lab}\% of the variance of lead time after a correction for the number of names. Without the correction it seems to explain \val{lab_raw}\%, but shuffled names give \val{lab_sh}\%. Three groups found from the routes explain \val{eta3}\%. Three bands of the number of steps explain \val{rule}\%. The simplest label is the best one.
 \end{abstract}
-\keywords{clustering, cluster stability, job classification, lead time}
+\keywords{job shop, lead time, cluster analysis, part families}
 
 \section{Question}
-A label that was made for accounting often becomes the label for flow. People then set targets, meetings and dashboards by that label. This paper asks a simple question of any such label: does it separate jobs that behave differently? If not, how many kinds of work do the data show, and can a person assign a job to its kind without a computer?
+Which label tells a planner the most about the lead time of an order: the part name, the quantity, a group from a cluster method, or the number of steps?
 
 \section{Related work}
-The adjusted Rand index measures the agreement of two partitions and corrects for chance \citep{hubert1985}. It is 1 for equal partitions and near 0 for unrelated ones. Classification of work before control is an old idea in production. Reviews of order release name the diversity of routes as a main reason why a method succeeds in one shop and fails in another \citep{bergamaschi1997}.
+Cluster methods always return groups, also from data with no groups. A test of stability helps: groups from two samples of the same data must agree. The adjusted Rand index measures this agreement and is near zero for chance \citep{hubert1985}. Factory physics links lead time to the queues on the route \citep{hopp2011}.
+
+\section{Data}
+The log covers three months of one manufacturer of machined parts in 2012 \citep{levy2014}. Each record has an order, a machine, a start, an end and a quantity. After removal of exact copies and records with no duration, \val{rows} records remain for \val{n} orders with \val{parts} part names. \val{single} names appear on one order only.
 
 \section{Method}
-Each job has five features from its route: the logarithm of the number of steps, the share of machine steps, the share of inspection steps, the share of vendor steps, and how often the part number repeats. The procedure has five steps.
-\begin{enumerate}\setlength{\itemsep}{0pt}
-\item Standardize the features and group the jobs with $k$-means for $k=2,\dots,8$.
-\item Draw a random 80\% of the jobs, group them again, and assign all the jobs. Compute the adjusted Rand index with the first result. Repeat 12 times.
-\item Do the same on data with no groups. This is the null.
-\item For each partition $g$, compute the share of variance of log lead time $y$ that it explains,
-\begin{equation} \eta^2 = \frac{\sum_g n_g(\bar y_g-\bar y)^2}{\sum_i (y_i-\bar y)^2}. \end{equation}
-\item Write a rule with a few thresholds that copies the groups.
-\end{enumerate}
-Lead time is not an input to the groups. If it were, step 4 would prove nothing.
+Lead time runs from the first start to the last end of an order. A step is a visit to a machine; a new step begins when the machine changes. Five features describe each route: the number of steps, the shares of turning, grinding and inspection, and the quantity. The k-means method makes two to seven groups. For stability, the script repeats the method on 80\% of the orders and compares the groups. The comparison set has the same columns, each in a random order. This keeps the values and removes the groups. The explained share uses the logarithm of lead time and omega squared, which corrects for the number of groups.
 
 \section{Results}
-\tab{Stability and explained variance for each number of groups.}{lccccccc}{
-Groups $k$ & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
-Bootstrap agreement & \val{stab2} & \val{stab3} & \val{stab4} & \val{stab5} & \val{stab6} & \val{stab7} & \val{stab8}\\
-$\eta^2$ of log lead time (\%) & \val{eta2} & \val{eta3} & \val{eta4} & \val{eta5} & \val{eta6} & \val{eta7} & \val{eta8}}
+\tab{Orders in three bands of the number of steps.}{lcc}{
+Steps on the route & Orders & Median lead time (days)\\\midrule
+Fewer than \val{q1} & \val{n_s} & \val{med_s}\\
+\val{q1} to 10 & \val{n_m} & \val{med_m}\\
+\val{q2} or more & \val{n_l} & \val{med_l}}
 
-\subsection{Number of groups}
-Three and four groups are both stable (Table~\ref{tab}). The explained variance rises from \val{eta3} to \val{eta4}\% with the fourth group and hardly rises after that. Four groups match the true kinds with an adjusted Rand index of \val{ari_truth}.
+\subsection{The part name}
+With \val{parts} names for \val{n} orders, a large part of the apparent effect is chance. The shuffled names give \val{lab_sh}\%, almost the same as the real ones.
 
-\subsection{The planned label}
-The planned label explains \val{eta_label}\% of the variance and has no agreement with the route data. In this synthetic shop that is true by design, since the label was made almost at random. The point is that the test finds it. The control label, which marks two of the four true kinds, gets \val{eta_ctl}\%. The test can therefore give a high score when a label earns it.
+\subsection{The groups}
+The groups are more stable than the comparison for each number of groups (Figure~\ref{fig}). Two groups have an agreement of \val{stab2} against \val{null2}. Three groups explain \val{eta3}\% of the variance and seven explain \val{eta7}\%. The groups are real, but no number of groups stands out as the correct one.
 
-\subsection{The card}
-The hand rule asks three questions in order. Does more than 12\% of the route go to a vendor? Is the route longer than about 19 steps? Did the part repeat often? It agrees with the true kinds at \val{ari_rule} and explains \val{eta_rule}\% of the variance.
+\subsection{The number of steps}
+The correlation between the logarithms of steps and lead time is \val{cor}. Three bands explain \val{rule}\%. Orders with \val{q2} steps or more take a median of \val{med_l} days, against \val{med_s} days for those with fewer than \val{q1}. The quantity explains \val{qtyr}\%.
 
-\fig{Left: agreement between groups from different samples. The gray line has no groups. Right: the share of lead time variance that each division explains.}
+\fig{Left: the agreement between groups from two samples. Right: the share of the variance of lead time that each label explains.}
 
 \section{Discussion}
-A division is useful for a manager if it is stable, if it predicts something that was not used to make it, and if a person can apply it. The first two conditions are easy to test. The third is the reason for the card. A partition that only a computer can assign will not change how a team talks about work.
-
-Different kinds need different control. Repeat work supports a level schedule. A long route needs a date for each part of the route. A vendor route needs a person who calls the vendor. A rare job needs an early answer to questions. A single average lead time for all four describes none of them.
+A step is a new chance to wait, so the count of steps is close to the count of queues. A planner can count the planned steps before the order starts and needs no model for it. The part name is still necessary for the work itself. It is just a poor way to quote a date.
 
 \section{Limits}
-The synthetic groups are compact and suit $k$-means. Real features are skewed and the groups overlap, so expect lower stability. The null in this paper is one round cloud. A null with the same marginal distributions as the real features is a stricter test. The label may still be useful for money or for customers, even if it does not predict flow.
+The log is from one shop and three months. Some steps are rework, which nobody knows at the start, so the result for planned steps can be lower. Orders that started before or ended after the log are cut. A part name can say more in a shop with long runs of a few parts.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the event log Production Analysis with Process Mining Technology by D. Levy \citep{levy2014}, under the 4TU General Terms of Use. This study leaves out the codes of the workers.}
 \end{document}

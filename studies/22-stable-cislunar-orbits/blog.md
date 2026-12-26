@@ -1,39 +1,31 @@
 # Where can you park near the Moon?
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Say you want to leave something near the Moon. A little relay satellite, a tank of propellant. You'd like it to still be there next month without burning fuel to hold it in place.
+Say you've got something to leave near the Moon. A fuel depot, a relay, a box of spare parts. Where do you put it so it's still there next month?
 
-![Left: four orbit families in the rotating Earth-Moon frame. Right: stability index against period, where one is stable.](figure.png)
+![Left: the paths of CAPSTONE and Artemis I around the Moon. Right: the stability index of four orbit families against their period.](figure.png)
 
-Turns out some spots are like the bottom of a bowl and some are like the top of a hill. I wrote a small program to tell which is which.
+NASA's Jet Propulsion Laboratory keeps a public catalog of orbits that repeat themselves around the Earth and Moon. I went through 52,228 of them with one question: if you're a tiny bit off, does it stay a tiny bit, or does it blow up?
 
-## The tops of hills
+## Three kinds of parking
 
-The famous spots are L1 and L2, where the Earth's pull and the Moon's pull and the spin of it all balance out. They sound like perfect parking. They're the worst of the bunch. Around L1, a small mistake doubles about every 1.1 to 2.1 days. You'd be steering constantly.
+**The garage.** Big loops around the Moon, going backward. They're called distant retrograde orbits, and every single one in the catalog is stable. Artemis I rode one for about 5.9 days in 2022.
 
-## The gentle slope
+**The metered spot.** The long, skinny halo orbit that nearly brushes the Moon. A small error doubles in about 6 days, so you give it a nudge now and then. That's the one NASA's little CAPSTONE spacecraft tried out.
 
-Then there's a long, skinny loop called a near-rectilinear halo orbit. It dips close to the Moon and swings way back out, about once a week. The one I computed takes 6.70 days. Mistakes still grow, but it takes about 4.9 days or more for one to double. A small nudge each lap does it.
+**The highway shoulder.** Orbits around L1, the balance point between here and there. An error can double in a day. Great for passing through. Don't leave your stuff there.
 
-NASA flew a small spacecraft called CAPSTONE there to try it out.
+## The part that got me
 
-## The bowl
+The catalog uses a cartoon version of space. The Moon goes in a perfect circle and there's no Sun.
 
-The last family circles the Moon backwards, far out. In my run, mistakes on those orbits didn't snowball at all. Artemis I used one in 2022.
+So I pulled CAPSTONE's real track and timed its laps. The catalog says 6.56 days. The real spacecraft averaged 6.56.
 
-If you've got something that needs to sit for a long time, that's your spot. The catch: a place that's easy to stay in is also harder to get in and out of.
-
-## Try it yourself
-
-The whole thing is one Python file, using nothing but numpy and public constants. Each orbit closes back on itself to within a few meters after a trip of days or weeks, which never stops being satisfying.
-
-It's a simplified solar system, with no Sun pulling on things and a perfectly round orbit for the Moon. Great for learning. Please don't fly on it.
-
-If you like pictures better than eigenvalues, go play with the [Earth, Moon and Mars atlas](https://jonernster.github.io/Cislunar-Economy/) in this same repo.
+Some laps ran a few hours long or short, because the real Moon isn't on a perfect circle. But the average was dead on. The team was steering to hold it there, sure. Still, the cartoon told them where to aim. I sat there grinning at that for a while.
 
 ---
 
-*This one uses real physics and public constants only. It describes no company, vehicle or program. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: NASA/JPL [Three-Body Periodic Orbits](https://ssd.jpl.nasa.gov/tools/periodic_orbits.html) and [Horizons](https://ssd.jpl.nasa.gov/horizons/). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

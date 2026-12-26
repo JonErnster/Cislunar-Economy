@@ -1,40 +1,40 @@
-# Be late on purpose (to one job)
+# The perfect scheduling rule beat a dumb one by a point
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Your queue's too long. You can't get everything out on time. You've got two choices: be a little late to almost everyone, or pick a few jobs and be properly late to those.
+There's a scheduling rule from 1968 that's proven to give you the fewest late jobs on one machine. Proven! With math! I've been a little in love with it for years.
 
-![Left: share of late jobs under four queue rules in a full shop. Right: mean days late of the late jobs under the same rules.](figure.png)
+![Left: the share of late tasks for four rules at six work speeds; the lines are close. Right: mean days late is 43 for two rules and 21 for the other two.](figure.png)
 
-Most shops do the first one by accident. There's a rule from 1968 that does the second one on purpose, and it fits on an index card.
+So I finally tried it on real work.
 
-## The rule
+## Real tasks, real due dates
 
-1. Line the jobs up by due date.
-2. Walk down the line, adding up the hours.
-3. The moment something's going to be late, pull out the *longest* job so far and send it to the back.
-4. Keep going.
+The Apache Software Foundation keeps its to-do lists out in the open. I found 802 finished tasks with both a due date and logged hours. In real life, 64% of them finished late. (Hi. Same.)
 
-That's it. For one machine it's provably the best you can do. I checked mine against every possible order on 200 small puzzles, and it went 200 for 200.
+I took the real queues and ran them through one worker, one hour of work a day, with four different rules for what to grab next:
 
-## In a full shop
+- First come, first served: 32% late
+- Earliest due date: 34% late
+- Shortest one first: 30% late
+- The famous proven rule: 30% late
 
-One machine is easy mode. So I ran it in a pretend shop with six work centers. First come, first served left 54.9% of jobs late. This rule left 27.1%.
+The genius rule beat "do the short one first" by about one point.
 
-What about earliest due date, the one everyone recommends? 57.9%. It keeps feeding the machine jobs that are already lost, while the ones you could still save go late waiting behind them.
+## Well, that's humbling
 
-## Somebody pays
+The rule isn't broken. Real queues just don't give it much to work with. Most tasks took about an hour. New stuff kept showing up after the plan was made.
 
-I don't want to oversell it. The jobs you send to the back stay back there. With first come, first served, a late job was 28 days late on average. With this rule, 57.
+What did move the needle was time. Give the worker four hours a day and every rule lands around one in ten late.
 
-So I wouldn't let it run the floor by itself. I'd run it every morning and look at the jobs it gave up on. That's your phone call list. Those are the customers who need to hear from you today, or the jobs where a Saturday shift would really pay off.
+There's a catch with both of the good rules, too. They win by letting the big ugly task wait. In one queue it ended up 300 days late.
 
-And put a cap on it. Nothing sits forever.
+## So here's my new rule
 
-Your time estimates don't need to be great, by the way. I scrambled mine by about a factor of two and the late jobs went from 27.1% to 28.9%.
+Knock out the short ones. Put the big one on the calendar with its own block, because no rule's ever going to pick it for you. And if most of your list is late, the order isn't your problem. You've promised too much.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Apache Software Foundation, public issue tracker](https://issues.apache.org/jira/). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

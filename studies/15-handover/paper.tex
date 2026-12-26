@@ -2,51 +2,50 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{15}{What Survives the Handover}{Which properties keep a management tool alive after its builder leaves}{handover, continuous improvement, internal tools, survival, ownership}
+\studyhead{15}{What Survives the Handover}{Which tools were still alive after five years? 17,120 packages of the R library}{software maintenance, survival, open source, knowledge transfer}
 \begin{abstract}
-One person builds a report, a spreadsheet or a small application, and a team starts to use it. Then the person leaves. This paper models what happens next. A tool stops when it breaks and no person sees the break and can repair it, or when no person misses it. In the model, a tool with six parts tied to its builder has a \val{asis}\% chance to be in use after 24 months. Documentation in the form of a second trained operator changes that to \val{doc}\%. A tool with no personal parts, an alarm and two operators has a \val{clean2}\% chance. If a regular meeting also reads its output and will ask when it is missing, the chance is \val{full}\%. The removal of personal parts has the largest effect, and the meeting is second. No engineer can add the meeting alone.
+Many teams depend on a small tool that one person wrote. This study asks which tools stay alive, with the full history of CRAN, the library of packages for the R language. On January 1, 2021 it had \val{n} packages that this study can follow. Five years later \val{surv}\% were still there. Of the packages that no other package used, \val{r0}\% survived. Of those with more than 20 users in the library, \val{r4}\% did. With other properties equal, use by others adds \val{a_d} points and a release in the last year adds \val{b_d}. An address for bug reports adds \val{d_d} points. Automatic tests show no gain (\val{c_d}).
 \end{abstract}
-\keywords{handover, continuous improvement, internal tools, survival, ownership}
+\keywords{software maintenance, survival, open source, knowledge transfer}
 
 \section{Question}
-Handover plans usually ask for documentation and training. Both add knowledge. This paper asks which properties of a tool decide its survival, and in which order a builder should add them before leaving.
+Which properties of a tool, visible today, go together with its survival in five years?
 
 \section{Related work}
-Repenning and Sterman described why improvements disappear when no person has time for their maintenance \citep{repenning2001}. Szulanski found that a transfer of practice fails less from bad will than from missing knowledge at the receiver and unclear causes \citep{szulanski1996}. Argote and Ingram place organizational knowledge in people, tools and routines, and note that the three must move together \citep{argote2000}. The model here gives each of the three one simple term.
+Valiev and others studied the packages of the Python library and found that their place in the network of other projects has an effect on their survival \citep{valiev2018}. Decan and others compare the growth of such networks in seven libraries \citep{decan2019}. Inside companies, Szulanski found that practices are hard to move between people \citep{szulanski1996}.
 
-\section{Model}
-Time runs in months from the day the builder leaves. A tool has six normal parts, each with a 1\% chance to break in a month, and $k$ personal parts, each with a 2\% chance. A personal part is a file in a private folder, an account of the builder, or a step that only the builder knows. Each personal part also has a 4\% chance to stop the tool on the first day. If a break occurs, the tool lives only if a person sees it and an operator can repair it:
-\begin{equation} \Pr(\text{stop}) = \Pr(\text{break})\,\bigl[1-\Pr(\text{seen})\Pr(\text{repaired})\,\mathbf{1}\{\text{operator present}\}\bigr] + \delta. \end{equation}
-A repair works with a chance of 0.95, less 0.05 for each personal part. The chance that a person sees the break is 0.95 with an alarm, 0.75 with only a meeting that reads the output, and 0.5 with neither. An operator leaves with a chance of 3\% a month. A meeting replaces a lost operator in about two months, if one operator remains. The last term $\delta$ is the chance that people stop the use of the tool: 3\% a month with no meeting and 0.3\% with one. Each design has 40,000 runs.
+\section{Data}
+CRAN tests its packages again and again. If a package fails and nobody repairs it, CRAN moves it to an archive. This makes CRAN a good place for the question, since a tool with no owner does not stay by accident. The service crandb gives every release of \val{all} packages with its date, maintainer and links to other packages \citep{crandb}. The study takes the packages in the library on January 1, 2021. It leaves out \val{nodate} archived packages with no archive date.
+
+\section{Method}
+A package survives if CRAN did not archive it before January 1, 2026. Six properties come from the last release before 2021 and the history before it. A logistic model with the six properties gives the difference for each one with the others fixed. The intervals come from 200 resamples of the packages.
 
 \section{Results}
-\tab{Survival of the tool after the builder leaves.}{lccc}{
-Design & Median months & 12 months (\%) & 24 months (\%)\\\midrule
-As built, one operator & \val{asis_med} & \val{asis_y1} & \val{asis}\\
-As built, two operators & \val{doc_med} & \val{doc_y1} & \val{doc}\\
-As built, two operators, alarm, meeting & \val{forum9_med} & \val{forum9_y1} & \val{forum9}\\
-No personal parts, one operator & \val{clean_med} & \val{clean_y1} & \val{clean}\\
-No personal parts, two operators, alarm & \val{clean2_med} & \val{clean2_y1} & \val{clean2}\\
-The same, and a meeting & 24+ & \val{full_y1} & \val{full}}
+\tab{Survival after five years with and without each property (\%), and the difference with the others equal (points).}{lcccc}{
+Property in January 2021 & Has it & With & Without & Difference\\\midrule
+Another package uses it & \val{a_n} & \val{a_y} & \val{a_o} & \val{a_d} (\val{a_lo} to \val{a_hi})\\
+Release in the last year & \val{b_n} & \val{b_y} & \val{b_o} & \val{b_d} (\val{b_lo} to \val{b_hi})\\
+Two or more authors & \val{e_n} & \val{e_y} & \val{e_o} & \val{e_d} (\val{e_lo} to \val{e_hi})\\
+Address for bugs & \val{d_n} & \val{d_y} & \val{d_o} & \val{d_d} (\val{d_lo} to \val{d_hi})\\
+New maintainer before & \val{f_n} & \val{f_y} & \val{f_o} & \val{f_d} (\val{f_lo} to \val{f_hi})\\
+Automatic tests & \val{c_n} & \val{c_y} & \val{c_o} & \val{c_d} (\val{c_lo} to \val{c_hi})}
 
-\subsection{A second operator alone does almost nothing}
-A second person does not remove the personal parts and does not make anyone miss the tool (Table~\ref{tab}). The survival at 24 months moves from \val{asis} to \val{doc}\%. This is the usual handover: a session, a document and a new name on the list.
+\subsection{Users keep a tool alive}
+Survival rises with the number of packages that use the tool (Figure~\ref{fig}). One user is a large step: from \val{r0} to \val{r1}\%.
 
-\subsection{Personal parts first, then use}
-No personal parts and one operator give \val{clean}\%. An alarm and a second operator double that. The meeting doubles it again. If one property is removed from the full design, the loss is $\val{no_forum}$ points for the meeting, $\val{no_own}$ for three personal parts that stay, $\val{no_ops}$ for the second operator and $\val{no_alarm}$ for the alarm. If all six personal parts stay, the full design falls to \val{forum9}\%, so the personal parts come first.
+\subsection{Two properties together}
+With both a user and a recent release, \val{both}\% survived. With neither, \val{none}\% did.
 
-\subsection{Size}
-A tool with half of the parts has a survival of \val{size_small}\%, and a tool with two times the parts has \val{size_big}\%. A smaller tool lives longer, but size has less effect than each of the four properties.
+\subsection{Documents and tests}
+The properties that a checklist usually asks for have small differences. The model is far from perfect, with an AUC of \val{auc}.
 
-\fig{Left: survival after the builder leaves. Right: the loss when one property is removed from the full design.}
+\fig{Left: survival against the number of other packages that use the tool. Right: the difference for each property with the others equal, with 95\% intervals.}
 
 \section{Discussion}
-The order of work for a builder follows from the table. First, move each personal part to a shared place: accounts, folders, schedules and passwords. Second, name one meeting that will ask for the output, and let that meeting run without the builder at least two times. If no meeting wants the output, stop the tool now. That is a good result, because it costs nothing later. Third, add an alarm that goes to the operators and not to the builder. Fourth, train the second operator on a real break.
-
-The test of a handover is an absence. The builder takes two weeks away and changes nothing. What breaks in that time is the list of the work that remains.
+A tool with real users has people who notice when it breaks and who have a reason to repair it. For a team tool, the best plan for a handover is a second user now, before the builder leaves. A change in the last year shows that somebody still knows how to change it.
 
 \section{Limits}
-Each rate in the model is a judgment. The study did not vary the rates, so the order of the properties is a result for these rates, and the levels are not a forecast for a real tool. The properties are independent in the model. In practice a tool that a meeting reads also gets more operators and better repairs. An empirical study would need a list of tools with the date of the last use, and the tools that stopped are the hard ones to find.
+These are differences between packages and not effects of an action. Good packages get users because they are good. A package in the library is not the same as a package that is useful. CRAN is a public library with strict rules, and a company tool has neither. CRAN also contacts packages that depend on a broken one, so a used package gets more attention by design. The script finds authors and tests from text fields, with some errors.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the release history of CRAN from the public service crandb of the METACRAN project \citep{crandb}. The study turns each maintainer into a code and reports no person.}
 \end{document}

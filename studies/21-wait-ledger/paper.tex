@@ -2,53 +2,45 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{21}{A Ledger for Waiting}{Two timestamps turn idle time into a list of queues}{waiting time, Little's Law, queue records, CONWIP, lead time}
+\studyhead{21}{A Ledger for Waiting}{Two timestamps on 3.46 million New York City service requests}{waiting time, Little's Law, data quality, public service}
 \begin{abstract}
-Most shops record when a job starts and stops at a machine. Almost none record when it joins the queue. Idle time is then a remainder: lead time minus work. This paper adds one timestamp, the time a job enters each queue, to a synthetic line of four stations. The mean lead time is \val{lead} days and \val{idle}\% of it is idle. With the ledger, the idle time splits into four queues and the moves with no remainder. The mill holds \val{q2}\% of it. Ten jobs are sufficient to find the longest queue in \val{find10}\% of the samples. The ledger also permits a check of its own quality with Little's Law. A last experiment shows that a limit on open jobs makes the line look faster and can make the customer wait longer.
+Two times for each job, the arrival and the finish, are sufficient for a ledger of waiting. This study builds one from all \val{n} million service requests that New York City received in 2024. The mean request waited \val{mean} days. The ledger shows that the count of requests points to the wrong place: the five most common kinds are \val{vol_r}\% of the requests and \val{vol_d}\% of the waiting days. Ten of \val{ntypes} kinds hold \val{d10}\% of the days. The same two times also give a test of the ledger. By Little's Law, the open requests of an agency must equal its arrivals for each day multiplied by the mean wait. For \val{okn} of \val{ag} agencies the two agree within 15\%.
 \end{abstract}
-\keywords{waiting time, Little's Law, queue records, CONWIP, lead time}
+\keywords{waiting time, Little's Law, data quality, public service}
 
 \section{Question}
-A remainder has no owner. When a report says that a job was idle for eleven days, each station can say that the other stations did it. This paper asks what one more timestamp gives: which questions can a shop answer with it, how many jobs are necessary, and how can the shop know that the records are complete?
+What do two timestamps show that a count of jobs does not, and how can a team know if the timestamps are correct?
 
 \section{Related work}
-Little proved that the mean number in a system equals the arrival rate multiplied by the mean time in the system \citep{little1961}. The law has almost no conditions, so it can test a record as well as predict a queue. CONWIP sets a constant number of open jobs \citep{spearman1990}. Research on workload control warned early that such a limit can move the wait to a place before the release \citep{land1998}.
+Little's Law says that the number in a system is the arrival rate multiplied by the mean time in it \citep{little1961}. It needs no assumption about the kind of queue. It does need a period in which the start and the end are about the same.
 
-\section{Model}
-The line has a saw, a mill, an inspection with two places and a finish station. The loads are \val{u1}, \val{u2}, \val{u3} and \val{u4}\%. Jobs arrive at random. A move between stations takes 0.3 days on average. For job $i$ at station $k$ the ledger holds the enqueue time $e_{ik}$ and the start time $s_{ik}$. The wait is $w_{ik}=s_{ik}-e_{ik}$ and the balance is
-\begin{equation} \text{lead}_i = \sum_k\left(w_{ik}+p_{ik}+m_{ik}\right), \end{equation}
-with work $p$ and move time $m$. If records are complete, the balance closes to zero. For each station, the mean queue length from a count over time must equal $\lambda\bar w_k$.
+\section{Data}
+New York City publishes each request with the agency, the kind, the time of creation and the time of closure \citep{nyc311}. Of the requests from 2024, \val{noclose}\% have no closing time. A closing time before the creation appears in \val{bad}\% of them.
+
+\section{Method}
+The waiting days of a kind of request are the sum of all its times from creation to closure. The study uses the \val{ntypes} kinds with 100 or more closed requests. For the test, the script counts the open requests of each agency at each day of 2024. It starts with the requests that were open on January 1 and adds the arrivals and removes the closures of each day. The mean of this count is compared with the arrivals for each day multiplied by the mean wait of the requests from 2024. Requests with no closing time are out of both numbers.
 
 \section{Results}
-\tab{The ledger of the line.}{lccc}{
-Queue & Load (\%) & Mean wait (days) & Share of idle time (\%)\\\midrule
-Saw & \val{u1} & \val{d1} & \val{q1}\\
-Mill & \val{u2} & \val{d2} & \val{q2}\\
-Inspection & \val{u3} & \val{d3} & \val{q3}\\
-Finish & \val{u4} & \val{d4} & \val{q4}\\
-Moves & -- & -- & \val{move}}
+\begin{table}[tbp]\centering\small\caption{Open requests by agency: counted, and from Little's Law.}\label{tab}\begin{tabular}{lcccccc}\toprule
+Agency & Requests & Mean days & Open Jan 1 & Open Dec 31 & Mean count & Little's Law\\\midrule
+\rows{rowsT}\\\bottomrule\end{tabular}\end{table}
 
-\subsection{One place holds half of the wait}
-The mill has more than half of the idle time (Table~\ref{tab}). The idle share of \val{idle}\% cannot show that. The finish station is a surprise in the table: its load is lower than that of the saw, and its wait is longer, because the work reaches it in irregular groups.
+\subsection{Days are not where the requests are}
+Illegal parking and noise fill the count, and the police close them in hours. The first kind by waiting days is \val{top1}: it holds \val{top1d}\% of all days, with a mean of \val{top1w} days for each request. Three kinds hold \val{d3}\% of the days with \val{r3}\% of the requests, and five hold \val{d5}\% (Figure~\ref{fig}).
 
-\subsection{Few jobs are sufficient}
-A random sample of 10 jobs finds the longest queue in \val{find10}\% of the cases, and 30 jobs find it always. A shop can therefore start with one part family and a paper sheet.
+\subsection{The test}
+Where the count and the law agree, the two timestamps describe the queue well. The largest gaps are at Parks, Health and the development corporation. At Parks the count is \val{pL} and the law gives \val{pE}, a gap of \val{pP}\%.
 
-\subsection{Two tests of the record}
-At the mill, the count over time gives a mean of \val{L} jobs in the queue and Little's Law gives \val{lw}. If the two numbers are different, some entries are missing. Missing entries add up quickly. If each scan is missed with a chance of 10\%, only \val{miss10}\% of the jobs have a full record over four stations. At 30\%, \val{miss30}\% do.
+\subsection{What a gap means}
+All three agencies started the year with a large stock of old requests, and two of them closed most or many of these in 2024. The mean wait of the new requests does not contain those old ones. A gap in the test thus points to an old pile that the mean for new work hides.
 
-\subsection{A cap moves the wait}
-With no limit, a job takes \val{un} days from order to finish. A limit of 12 open jobs decreases the time in the line to \val{in12} days and increases the time from the order to \val{tot12} days. A limit of 10 gives \val{in10} days in the line and \val{tot10} from the order. A report that starts at the release shows an improvement in each case.
-
-\fig{Left: the mean wait for each queue and for the moves. Right: the lead time against the limit on open jobs. The dashed line has no limit.}
+\fig{Left: the eight kinds of request with the most waiting days. Right: the open requests of each agency, counted and from Little's Law, with logarithmic scales.}
 
 \section{Discussion}
-Start with one scan: when the job comes to the station, a person scans it. The start time exists in most systems. Do this for one part family and for a few weeks. Then show the list of queues at the weekly review, with an owner for each queue.
-
-Keep the order date in the report of any project that limits open jobs. A limit has real benefits, such as less damage, less money in process and earlier detection of errors. A shorter time for the customer is not one of them, unless the limit also changes how the shop works.
+A team can start this ledger with one new field: the time at which the job got in line. The sum of the days for each kind of work gives the order of attention. The test with Little's Law then costs one more line. If the two numbers agree, trust the mean. If the count is much larger, look for old jobs that nobody closed or that somebody closed in bulk.
 
 \section{Limits}
-The line has one route, no rework and no priority. Real queues have jobs that wait for a tool or a decision while they are in line, and the ledger books all of it as a queue. A reason code for the wait would separate these cases and needs more effort at each scan. The very long times with a limit of 10 come from a line that has almost no spare capacity at this limit. A shop with a lower load would see a smaller effect.
+A long wait is not always a problem: a tree has a season. A closed request can be a decision and not a repair. The law needs a steady period, and one year is short for agencies with waits of several months. The kinds are as the city names them, and some agencies split their work into more kinds than others.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the table of 311 Service Requests of New York City, dataset erm2-nwe9 \citep{nyc311}, under the terms of use of NYC Open Data. The files hold counts and sums and no person.}
 \end{document}

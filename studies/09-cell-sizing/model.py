@@ -1,58 +1,50 @@
-"""Size a small machine cell with a queue formula, then test the formula with a simulation. All data here is synthetic."""
+"""Does a queue formula predict the waits of a real machine shop? Source: 4TU.ResearchData, 10.4121/uuid:68726926-5ac5-4fab-b873-ee76ea412399."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+from shoplog import rows, cases, union, overlap, total
 
-import heapq
-rng = np.random.default_rng(909)
-S = Study(__file__)
-HOURS = 110.0; LAM = 6.0 / HOURS                              # staffed hours a week, jobs an hour
-TE = np.array([14.0, 9.0, 22.0]); CS2 = np.array([.6, .8, .5])  # mean hours and squared CV: turn, mill, inspect and finish
+S = Study(__file__); raw, R = rows(); C = cases(R); F = union([(r["s"], r["e"]) for r in R]); H = total(F)
+edge = np.array([[a, b] for a, b in F]); cum = np.r_[0, np.cumsum(edge[:, 1] - edge[:, 0])]
 
 
-def wait(lam, te, m, ca2, cs2):
-    u = lam * te / m
-    return np.inf if u >= 1 else (ca2 + cs2) / 2 * u ** (np.sqrt(2 * (m + 1)) - 1) / (m * (1 - u)) * te
+def work(t):
+    """Shop time: the number of active shop hours before clock time t."""
+    i = np.searchsorted(edge[:, 0], t, "right") - 1; return cum[i] + min(t, edge[i, 1]) - edge[i, 0]
 
 
-def formula(m, ca2):
-    tot = 0; c = ca2
-    for te, cs2, k in zip(TE, CS2, m):
-        u = LAM * te / k; tot += wait(LAM, te, k, c, cs2) + te
-        c = 1 + (1 - u ** 2) * (c - 1) + u ** 2 / np.sqrt(k) * (cs2 - 1)     # departures feed the next station
-    return tot
-
-
-def sim(m, ca2, n=20000, warm=2000):
-    k = 1 / ca2; at = np.cumsum(rng.gamma(k, ca2 / LAM, n)); t = at.copy()
-    for te, cs2, c in zip(TE, CS2, m):
-        s = rng.gamma(1 / cs2, te * cs2, n); free = [0.0] * c; out = np.empty(n)
-        for i in np.argsort(t, kind="stable"):
-            b = max(t[i], heapq.heappop(free)); out[i] = b + s[i]; heapq.heappush(free, out[i])
-        t = out
-    f = (t - at)[warm:]; return f.mean(), np.quantile(f, .9)
-
-
-def size(ca2, cap=None, goal=2.0):
-    """Add one machine at a time where it removes the most time, until the mean is at most goal x work content."""
-    m = [int(np.floor(LAM * te)) + 1 for te in TE]
-    while formula(m, ca2) > goal * TE.sum():
-        m = min(([m[j] + (i == j) for j in range(3)] for i in range(3)), key=lambda x: formula(x, ca2))
-    return m
-
-
-W = lambda h: h / HOURS
-S.put("work", TE.sum(), ".0f"); S.put("workw", W(TE.sum()), ".2f"); S.put("load", " / ".join(f"{LAM*te:.2f}" for te in TE))
-lo, hi = size(.25), size(4.0); S.put("m_lo", "+".join(map(str, lo))); S.put("m_hi", "+".join(map(str, hi))); S.put("n_lo", sum(lo)); S.put("n_hi", sum(hi))
-rows = []
-for name, ca2 in (("lo", .25), ("mid", 1.0), ("hi", 4.0)):
-    f = formula(lo, ca2); r = np.array([sim(lo, ca2) for _ in range(5)]); rows.append((ca2, f, *r.mean(0)))
-    S.put(f"f_{name}", W(f), ".2f"); S.put(f"s_{name}", W(r[:, 0].mean()), ".2f"); S.put(f"p_{name}", W(r[:, 1].mean()), ".2f"); S.put(f"gap_{name}", 100 * (f / r[:, 0].mean() - 1), "+.0f")
-S.put("p90x", 100 * (rows[2][3] / rows[0][3] - 1), ".0f"); S.put("wip_lo", LAM * rows[0][2], ".1f"); S.put("wip_hi", LAM * rows[2][2], ".1f")
-a = sim(hi, 4.0); S.put("s_buy", W(a[0]), ".2f"); S.put("util", " / ".join(f"{100*LAM*te/k:.0f}%" for te, k in zip(TE, lo)))
-base = sum(int(np.floor(LAM * te)) + 1 for te in TE); S.put("n_min", base); S.put("f_min", W(formula([int(np.floor(LAM * te)) + 1 for te in TE], .25)), ".2f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6)); c = np.linspace(.25, 4, 30)
-ax[0].plot(c, [W(formula(lo, x)) for x in c], color=BLUE, label="Formula, mean"); r = np.array(rows); ax[0].plot(r[:, 0], W(r[:, 2]), "o", color=BLUE, ms=6, label="Simulation, mean"); ax[0].plot(r[:, 0], W(r[:, 3]), "s", color=ORANGE, ms=6, label="Simulation, 90th percentile")
-ax[0].axhline(W(TE.sum()), color=GRAY, lw=1, ls="--"); ax[0].text(1.9, W(TE.sum()) - .27, "work content", fontsize=7.5, color=INK2); ax[0].set(xlabel="Release variability $c_a^2$", ylabel="Lead time (weeks)", title="Same cell, rougher release", ylim=(0, None)); ax[0].legend(fontsize=7.5)
-g = np.linspace(1.3, 4, 28); ax[1].step(g, [sum(size(.25, goal=x)) for x in g], color=BLUE, where="mid", label="Level release"); ax[1].step(g, [sum(size(4.0, goal=x)) for x in g], color=ORANGE, where="mid", label="Lumpy release"); ax[1].set(xlabel="Lead time goal / work content", ylabel="Machines", title="Machines for a goal", ylim=(0, None)); ax[1].legend(fontsize=7.5)
-fig.tight_layout(); S.save(fig)
+V, first = {}, {}
+for v in C.values():
+    vis = []
+    for r in v:                                     # one visit = consecutive records on one station
+        if vis and vis[-1]["m"] == r["m"]: vis[-1]["iv"].append((r["s"], r["e"]))
+        else: vis.append({"m": r["m"], "iv": [(r["s"], r["e"])]})
+    end = None
+    for x in vis:
+        s, e = min(a for a, b in x["iv"]), max(b for a, b in x["iv"])
+        if end is None: first[x["m"]] = first.get(x["m"], 0) + 1          # release time is not in the log
+        else: V.setdefault(x["m"], []).append((work(max(min(end, s), 0)), work(s), total(union(x["iv"]))))
+        end = max(end or 0, e)
+B = {m: union([(r["s"], r["e"]) for r in R if r["m"] == m]) for m in V}
+rows_, names = [], []
+for m, v in V.items():
+    if len(v) < 40 or len(v) < .8 * (len(v) + first.get(m, 0)): continue      # 4 of 5 visits must have a known arrival
+    a = np.array(v); arr = np.sort(a[:, 0]); d = np.diff(arr); ca = d.var() / d.mean() ** 2; te = a[:, 2].mean(); cs = a[:, 2].var() / te ** 2
+    u = total(B[m]) / H; w = (a[:, 1] - a[:, 0]).mean(); f = (ca + cs) / 2 * u / (1 - u) * te; lo, hi = boot(a[:, 1] - a[:, 0], np.mean)
+    rows_.append((len(v), u, ca, cs, te, f, w, lo, hi)); names.append(m)
+A = np.array(rows_); o = np.argsort(-A[:, 1]); A = A[o]; names = [names[i] for i in o]; ratio = A[:, 6] / A[:, 5]
+S.put("st", len(A)); S.put("visits", int(A[:, 0].sum()), ",d"); S.put("hours", H, ",.0f"); S.put("rows", len(R), ",d"); S.put("above", int((A[:, 7] > A[:, 5]).sum())); S.put("ratio_med", np.median(ratio), ".1f"); S.put("ratio_lo", ratio.min(), ".1f"); S.put("ratio_hi", ratio.max(), ".0f")
+wt = A[:, 0]; S.put("form_share", 100 * (wt * np.minimum(A[:, 5], A[:, 6])).sum() / (wt * A[:, 6]).sum(), ".0f"); S.put("umax", 100 * A[:, 1].max(), ".0f"); S.put("rho", np.corrcoef(np.argsort(np.argsort(A[:, 1])), np.argsort(np.argsort(A[:, 6])))[0, 1], ".2f"); S.put("rhof", np.corrcoef(np.argsort(np.argsort(A[:, 5])), np.argsort(np.argsort(A[:, 6])))[0, 1], ".2f")
+S.put("ca_med", np.median(A[:, 2]), ".1f"); S.put("cs_med", np.median(A[:, 3]), ".1f"); S.put("half_u", 100 * np.median(A[:, 1]), ".0f")
+# One more machine at the busiest station: the formula wait with two machines (Sakasegawa)
+sak = lambda u, m, te, v: v * u ** (np.sqrt(2 * (m + 1)) - 1) / (m * (1 - u)) * te
+i = 0; f2 = sak(A[i, 1] / 2, 2, A[i, 4], (A[i, 2] + A[i, 3]) / 2); S.put("m1_f", A[i, 5], ".1f"); S.put("m1_w", A[i, 6], ".0f"); S.put("m1_f2", f2, ".1f"); S.put("m1_save", 100 * (A[i, 5] - f2) / A[i, 6], ".0f"); S.put("m1_u", 100 * A[i, 1], ".0f"); S.put("m1", names[0].split(" - ")[0])
+j = int(np.argmax(A[:, 0] * A[:, 6])); S.put("big", names[j].split(" - ")[-1].strip().lower()); S.put("big_u", 100 * A[j, 1], ".0f"); S.put("big_f", A[j, 5], ".1f"); S.put("big_w", A[j, 6], ".0f")
+sh = lambda m: m.replace("Machine ", "M").replace(" - ", " ").replace("- ", " ").replace("Quality Check 1", "Quality check").replace(" & Milling", "")
+S.data(["station", "visits", "utilization", "scv_arrivals", "scv_service", "mean_run_hours", "formula_wait_hours", "measured_wait_hours", "lo95", "hi95"], [[n] + list(r) for n, r in zip(names, A)])
+tab = " \\\\ ".join(f"{sh(n).replace('M1 Lapping', 'M1 Lapping')} & {int(r[0])} & {100*r[1]:.0f} & {r[5]:.1f} & {r[6]:.0f}" for n, r in zip(names, A)); S.put("rowsT", tab)
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 3.0)); ax[0].plot([.01, 200], [.01, 200], color=GRAY, lw=1); ax[0].scatter(A[:, 5], A[:, 6], color=BLUE, s=34, zorder=3); ax[0].set(xscale="log", yscale="log", xlim=(.01, 200), ylim=(1, 200), xlabel="Wait from the formula (hours)", ylabel="Measured wait (hours)", title="Jobs wait longer than the queue explains"); ax[0].text(2.2, 1.3, "formula =\nmeasured", fontsize=7.5, color=INK2)
+ax[1].scatter(100 * A[:, 1], A[:, 6], color=BLUE, s=34, zorder=3)
+for n, r in zip(names, A):
+    if n in (names[0], names[j], "Quality Check 1"): ax[1].annotate(sh(n), (100 * r[1], r[6]), xytext=(-6, -3) if "Quality" in n else (6, -3), textcoords="offset points", fontsize=7.5, ha="right" if "Quality" in n else "left")
+ax[1].set(xlabel="Station in use (% of shop hours)", ylabel="Measured wait (hours)", title="Busy stations don't have the long waits", ylim=(0, A[:, 6].max() * 1.15), xlim=(0, 85)); fig.tight_layout(); S.save(fig)

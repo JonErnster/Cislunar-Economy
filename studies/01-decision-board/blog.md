@@ -1,39 +1,37 @@
 # Your weekly board has too many numbers on it
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-I like a good dashboard. But when a page has thirty numbers on it, people stop looking at the page. I wanted to know how much of that is attention span and how much is plain math.
+Every weekly board I've sat through has the same problem. Something's always red. So I wanted to know how much of that red is just the board being a board.
 
-![Left: regret of three alarm rules against the cost of a late week. Right: two halves of a total move in opposite directions while the total stays flat.](figure.png)
+![Left: the share of weeks with an alarm rises with the number of metrics. Right: in one week the total hardly moved while single airlines moved up to 20 points.](figure.png)
 
-It turns out a lot of it is math.
+I pulled every flight the big US airlines reported in 2024. That's about 7 million of them. Then I made one weekly number for each of 15 airlines: what share of flights ran late, got canceled or got diverted.
 
-## The false alarm problem
+## The alarms are mostly built in
 
-Take a metric where nothing is going on. A standard three-sigma limit will still flag it about 1.2% of the time. That's fine for one metric. Put 30 on a page and there's a 30% chance that something is flashing red this week for no reason at all. Put four on the page and it drops to 5%.
+The textbook way to flag a weird week should give you a false alarm about once every seven years. On the real numbers, one airline tripped it in 9% of weeks.
 
-So the first fix is free. Pick four numbers. Put the rest one click away.
+And if your rule is "it moved three points, let's talk about it"? One number trips that in 60% of weeks. Put eight numbers on the page and somebody's explaining something just about every week of the year.
 
-## The slow drift problem
+Real numbers have a memory. A bad week tends to follow a bad week, and the textbook math doesn't know that.
 
-The second thing I tested was how fast a rule catches a real but small change. The usual limit took a median of 12 weeks. A simple rule on the average of the last four weeks took 6. You pay for it with a few more false alarms, 0.9 a year against 0.6. I'd take that trade most days.
+## The total can lie to you
 
-## The one that got me
+My favorite was the week of January 15. The total for all airlines moved -0.8 points. Snooze, right?
 
-The third test is my favorite. Say you track lost hours by reason code. The coded losses drop 27%. Everybody's happy. But the total didn't move at all, because the hours just slid over into "no code entered."
+Under it, one airline got +20 points worse and another moved -17 the other way. They canceled out. Out of 14 weeks where the total sat still, 13 had an airline moving more than five points.
 
-If you only show the total, you see nothing. If you only show the coded hours, you see a win that didn't happen. Show both, side by side, and it's obvious.
+## What I'd do
 
-## What I'd do on Monday
+- Cut the page to about four numbers.
+- Give each one a name and a decision. "If this goes past X, we do Y."
+- Show the pieces right beside the total.
 
-1. Write the alarm rule on the page, right beside the number.
-2. Cut the front page to about four metrics.
-3. If a number has a twin that can hide its losses, show the twin.
-
-None of this takes new software. It takes about an hour and a willingness to delete charts.
+If nobody would do anything different when a number turns red, take it off the board. It's just scaring people.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Bureau of Transportation Statistics, airline on-time data for 2024](https://www.transtats.bts.gov/). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

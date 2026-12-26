@@ -17,16 +17,17 @@
 \emergencystretch=1.5em
 \input{values.tex}
 \newcommand{\val}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else\errmessage{no value #1}\fi}
+\newcommand{\rows}[1]{\csname v@#1\endcsname}
 \newcommand{\studyhead}[4]{% number, title, subtitle, keywords
   \hypersetup{pdftitle={#2},pdfauthor={Jonathan Ernster},pdfkeywords={#4}}
   \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape #2}\fancyhead[R]{\small Applied Study #1}\fancyfoot[C]{\small\thepage}
   \thispagestyle{plain}
   \begin{center}{\small APPLIED STUDY #1}\\[.7em]{\LARGE\bfseries\color{ink} #2\par}\vspace{.45em}{\large #3\par}\vspace{1em}
-  {\large\bfseries Jonathan Ernster}\\[.2em]{\small December 25, 2026}\end{center}\vspace{.3em}}
+  {\large\bfseries Jonathan Ernster}\\[.2em]{\small December 26, 2026}\end{center}\vspace{.3em}}
 \newcommand{\keywords}[1]{\par\smallskip{\small\textbf{Keywords:} #1}\par}
 \newcommand{\fig}[1]{\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{figure.pdf}\caption{#1}\label{fig}\end{figure}}
 \newcommand{\tab}[3]{\begin{table}[tbp]\centering\small\caption{#1}\label{tab}\begin{tabular}{#2}\toprule #3\\\bottomrule\end{tabular}\end{table}}
 \newcommand{\studytail}[1]{%
   \section*{Data, code and tools}
-  #1 The script \texttt{model.py} in the folder of this study makes each number and the figure, with a fixed seed for all random numbers. The paper reads the numbers from the output of the script. An AI coding agent helped to write the code, the text and the figure. The author is responsible for the content.
+  #1 The program \texttt{\_shared/sources.py} downloads the files, and \texttt{\_shared/SOURCES.json} holds the address, the date and the SHA-256 value of each file. The script \texttt{model.py} in the folder of this study makes each number and the figure from those files. No number in this paper comes from synthetic data. Where the script makes a random draw, it splits, shuffles or resamples real records. An AI coding agent helped to write the code, the text and the figure. The author is responsible for the content.
   \bibliographystyle{plainnat}\bibliography{refs}}

@@ -1,35 +1,39 @@
 # The option nobody prices is "do nothing"
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Every capital request I can think of has the same shape. Here's the machine, here's what it costs, here's what we get. What's missing is the line that says what happens if we do nothing. Everyone reads that as zero.
+Machine requests always come with a comparison. Machine A or machine B? I almost never see a third row: keep what we've got.
 
-![Left: uncertain demand against staffed and full capacity. Right: value of three options against the margin on each unit.](figure.png)
+![Left: the output index of US machine shops from 1972 to 2026. Right: the share of start months after which growth passed the spare capacity, by years.](figure.png)
 
-It isn't zero. So I priced it for a made-up shop.
+So I tried to put a number on that third row, using about 55 years of government data on American machine shops.
 
-## Doing nothing has a bill
+## How much room is there?
 
-In my example, orders outgrow the shop after about 12 months. Year one barely hurts, 0.1 units lost. By year six it's 35.0 units a year. Add up the lost margin and doing nothing costs about $35.0 million over six years. The range is huge, from $1.9 to $76.2 million, because nobody knows how demand will go.
+The Census Bureau asks plants how hard they're running. Machine shops say about 81% of what they could realistically make, with around 57 hours of run time a week. That leaves room to grow 24% before you hit the ceiling.
 
-That's a better opening line than "we need a new machine."
+Then I asked the obvious question. Pick any month since 1972. How often did growth eat up that room?
 
-## There's a machine you already own
+- Within 3 years: 16% of the time
+- Within 5 years: 26%
+- Within 10 years: 49%
 
-In this shop the machines sit without a crew 38% of the time. That's a machine you've already paid for. Putting people on those hours came out $4.7 million ahead of doing nothing. Buying a machine came out $1.2 million ahead.
+And more than a third of the time, output was *lower* three years later.
 
-Then I did it in order: staff the idle hours first, *then* buy the machine. The machine lost $2.3 million. All the easy work had already been done by the hours that were sitting empty.
+It's been even quieter lately. Starting from any month since 2000, only 6% ran out of room in three years.
 
-## The argument you can skip
+## Your shop isn't the average shop
 
-People will fight for weeks over what one unit is worth. I'd skip that and show where the answer flips. Here, staffing pays above $0.23 million a unit. A machine on its own pays above $0.40 million. A machine *after* you've staffed the idle hours needs $0.70 million.
+This is a whole industry added together, and totals are calm. One shop can double or lose its biggest customer in a year. So please don't take my 16% to a meeting. Take the question.
 
-Now the question is "are we above or below that line?" That's a much shorter meeting.
+## The row I'd add
 
-And sometimes the answer really is buy the machine. If growth is faster or margins are fatter, the same table will tell you so, and you'll have a much stronger case when you ask.
+"Do nothing" with three things beside it: how much room we have today, how fast we've really been growing, and what breaks first if we're wrong.
+
+Sometimes the new machine still wins. It holds a tolerance the old one can't, or it frees up a person. Those are great reasons. "We're going to need the capacity" should have to show its work.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Federal Reserve G.17](https://www.federalreserve.gov/releases/g17/) and [Census Bureau, Quarterly Survey of Plant Capacity Utilization](https://www.census.gov/programs-surveys/qpc.html). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

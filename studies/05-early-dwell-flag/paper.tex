@@ -2,51 +2,45 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{05}{The Fourth Silent Day}{Survival analysis finds jobs that will stand still for weeks}{survival analysis, censoring, dwell time, work in process}
+\studyhead{05}{The Fourth Quiet Day}{What the age of a request says about its future: 266,200 requests to the New York City parks department}{survival analysis, aging work, early warning, public service}
 \begin{abstract}
-Most jobs in a shop move again within a few days. A few do not move for weeks, and those few hold much of the total delay. This paper uses \val{n} synthetic silent periods to ask how early a simple score can find the long ones. Gaps of 20 days or more are \val{long_n}\% of the gaps and \val{long_d}\% of the silent days. On the fourth silent day, a score built from facts known at the start gives an area under the curve of \val{auc}. The score is modest. It is still useful, because the days are concentrated: the top 10\% of the list holds \val{cap10}\% of the days past day 20, and the top 30\% holds \val{cap30}\%. A points card that a person can add by hand gives the same area as the fitted model.
+A job that nobody closes for some days gets attention only when somebody complains. Can a simple rule find it sooner? This study follows \val{n24} requests to the parks department of New York City in 2024 and uses the \val{n23} requests of 2023 to learn. After four days \val{s4}\% of the requests are still open, and \val{base}\% of those are open after 90 days. The chance to pass day 90 rises smoothly with each open day, with no turning point. A score from the records of the year before has an AUC of \val{auc}. The kind of request alone gives \val{auc1}. The kind of work carries almost all of the warning.
 \end{abstract}
-\keywords{survival analysis, censoring, dwell time, work in process}
+\keywords{survival analysis, aging work, early warning, public service}
 
 \section{Question}
-A job is silent when no person records any work on it. Shops react to silence late, because each silent job looks normal for the first days. This paper asks three questions. How large is the part of the delay that long gaps hold? On which day is a flag useful? How much does a statistical model add over a simple card?
+How early can a team see that a request will wait for months, and which facts help?
 
 \section{Related work}
-A gap that has not ended is censored: the record gives a lower limit of its length and not the length. Kaplan and Meier gave the standard estimate of a survival curve from such data \citep{kaplan1958}, and Cox gave the standard regression \citep{cox1972}. Both methods come from medicine and reliability and apply to waiting jobs without change. A probability forecast must be judged on data that come after the data of the fit \citep{gneiting2007}.
+Kaplan and Meier showed how to describe waiting times when some cases are still open \citep{kaplan1958}. Cox added the effect of the properties of each case \citep{cox1972}. This study uses the simplest version of both ideas.
 
-\section{Model}
-Each gap has a next step of one of five kinds, and three facts that are known on the first day: the step is the first of its kind for this part, the job has a quality hold, and the job had a long gap before. The gap length is lognormal with
-\begin{equation} \ln G = \mu_{\text{kind}} + 0.75\,\text{first} + 0.25\,\text{hold} + 0.30\,\text{prior} + 1.25\,\varepsilon. \end{equation}
-The gaps start at random over 900 days. The fit uses the gaps that start before day 600 and the test uses the later ones, for \val{nte} test cases that reach day four. The outcome is a gap of 20 days or more.
+\section{Data}
+New York City publishes each service request with the time that it was made and the time that it was closed \citep{nyc311}. The study uses all requests for the parks department: \val{n23} in 2023 and \val{n24} in 2024. A request with no closing time counts as open for all days. ``Quiet'' means here that the request is open. The data has no record of the visits in between.
+
+\section{Method}
+The script counts the share of the requests that are open after each number of days. A request that is still open after four days gets a score: the share of similar requests from 2023 that passed day 90. ``Similar'' means the same kind, detail and borough, and small groups move toward the average of the larger group. The learning set has only requests from before October 3, 2023, because their result was known on January 1, 2024. The test measures the AUC and the share of the days after day 90 that the top of the list holds. A wait counts up to one year.
 
 \section{Results}
-\tab{Chance that a job which reaches the fourth silent day stays silent to day 20, by the kind of next step.}{lc}{
-Next step & Chance of a long gap (\%)\\\midrule
-Machine & \val{mach}\\
-Inspection & \val{insp}\\
-Engineering & \val{engr}\\
-Logistics & \val{logi}\\
-Outside vendor & \val{vend}\\\midrule
-All & \val{base}}
+\tab{The chance to pass day 90, after a number of quiet days (\% of the open requests, 2024).}{lcccccc}{
+Quiet days so far & 0 & 1 & 4 & 7 & 14 & 30\\\midrule
+Passes day 90 & \val{c0} & \val{c1} & \val{c4} & \val{c7} & \val{c14} & \val{c30}}
 
-\subsection{Silence is concentrated}
-The median gap is \val{allmed} days. If a report shows only the jobs that are silent today, the median is \val{openmed} days. Both numbers are correct. The second sample contains long gaps with a higher chance, because a long gap is open on more days. A report that mixes the two will make a shop look six times worse or six times better than it is.
+\subsection{No turning point}
+The chance rises from \val{c0}\% at the start to \val{c4}\% after four days and \val{c30}\% after 30 days (Table~\ref{tab}). Each quiet day adds a little. The data gives no reason to choose four days over three or six.
 
-\subsection{The flag}
-At day four, \val{base}\% of the jobs that are still silent will reach day 20. The kind of next step changes that chance from \val{mach}\% to \val{vend}\% (Table~\ref{tab}). The logistic model has an area under the curve of \val{auc} on later data. In the top 10\% of its list, \val{hit10}\% of the jobs become long gaps, against \val{tebase}\% for all.
+\subsection{The kind of request decides}
+After 90 days, \val{k2}\% of the requests for a new tree are open, against \val{k0}\% for a damaged tree, \val{k1}\% for maintenance and \val{k3}\% for a broken park rule (Figure~\ref{fig}).
 
-\subsection{The card}
-A card gives one point for an inspection or engineering step, two for logistics, three for a vendor, two for a first step of its kind, one for a hold and one for a prior long gap. Its area is \val{aucp}, equal to the model. The card is easy to explain, and a person can apply it without a computer.
+\subsection{The list helps only a little}
+Of the first 10\% of the list, \val{p10}\% passed day 90. But the first 10\% holds only \val{cap10}\% of the late days and the first 30\% holds \val{cap30}\%, because long waits are so common here. The score was off by \val{cal_err} points on average.
 
-\fig{Left: survival curves for three kinds of next step. The dotted line is the fourth day. Right: the share of the days past day 20 that a list of a given length holds.}
+\fig{Left: requests that are still open, by kind. Right: the share of the days after day 90 that a list from day four finds. The gray line is chance.}
 
 \section{Discussion}
-A daily list from a flag of this quality will be wrong about most jobs. In the top 10\%, about two of three flagged jobs would move without help. That is acceptable if the action is cheap, for example one question to the owner of the next step. It is not acceptable if the action is a meeting. The cost of the action must set the length of the list.
-
-The day of the flag is a compromise. An earlier flag names many jobs that will move tomorrow. A later flag finds the long gaps with more certainty and leaves fewer days to save.
+A quiet-day alarm on all work would fire for almost every new tree, and a new tree that waits for months can be normal. A better alarm uses a separate limit for each kind of work: flag a request when it is older than, for example, 80\% of the same kind. The records for this limit are already there.
 
 \section{Limits}
-The data come from the same family of models that the fit assumes, so the test is favorable. Real gaps have calendars, shifts and vendors with moods. The study predicts long gaps and does not show that a question makes them shorter. A fair test would ask the question for a random half of the flagged jobs and compare the two halves. Silence is also not idleness: some work leaves no record.
+A closed request does not prove that the work is done. The parks department has its own plan and seasons, which the data does not show. The score uses only facts from the first day. Notes and visits could add more.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the table of 311 Service Requests of New York City, dataset erm2-nwe9 \citep{nyc311}, limited to the Department of Parks and Recreation, under the terms of use of NYC Open Data. The files hold no address and no person.}
 \end{document}

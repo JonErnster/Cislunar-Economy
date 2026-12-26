@@ -1,40 +1,42 @@
 # Don't build a special lane for urgent jobs
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Rush jobs mess up your nice steady work. Your steady work blocks your rush jobs. So somebody says it: let's set aside a couple of machines just for the rush stuff.
+"We need a dedicated machine for hot jobs." I've heard it a hundred times, and I get it. You're tired of urgent work getting stuck behind everything else.
 
-![Mean wait of repeat work on the left and urgent work on the right against utilization, for one queue, a split, and one queue with urgent first.](figure.png)
+![Left: in busy hours the dispatch time grows a little for urgent calls and a lot for low priority calls. Right: in most hours visitors wait longer than citizens in the same hall.](figure.png)
 
-It feels obviously right. I tested it on six pretend machines.
+But look at how New York sends ambulances.
 
-- **Everybody shares one line:** rush jobs wait 0.7 days.
-- **Two machines set aside for rush jobs:** rush jobs wait 8.5 days.
+## One pool, urgent first
 
-The special lane made rush jobs about twelve times slower.
+It's mostly one shared pool, and the scariest call goes first. (Some crews have extra training for the really bad ones.) In 2024 that covered 1.60 million calls.
 
-## Why it backfires
+Here's how long it took to get an ambulance assigned, on average:
 
-Rush jobs are wild. Some take an hour, some take a week. With only two machines, one ugly job ties up half your lane while four machines sit across the aisle, off limits.
+- **Urgent:** 29 seconds in the quiet hours, 46 in the craziest ones.
+- **Low priority:** about 2 minutes when it's quiet, about 16 when it's not.
 
-With six machines, one ugly job barely shows.
+The city gets three times as many calls and the urgent ones wait 17 seconds longer. The less scary calls soak up the rest. That's the deal, and it's a good one.
 
-## One sentence beats a floor move
+## Now look at two lines
 
-I kept the shared line and added a rule: *when a machine opens up, rush jobs go first.*
+Passport control at a big airport: citizens and visitors get counted separately. Same hall, same hour. In 30% of hours, one group waited at least 15 minutes longer than the other. Almost every time, that was the visitors.
 
-Rush jobs dropped to 0.1 days. Steady work went from 0.7 days to 1.0. Nobody moved a machine. Nobody even moved a chair.
+There are real reasons for that. Still, when you split a line, you've decided who waits. You might just not have noticed.
 
-## When I'd think twice
+## In the shop
 
-If your rush jobs are *long*, say three times a normal job, the rule starts to hurt. Steady work went up to 4.0 days in that case. Then I'd promise the steady work a minimum number of machines and let everything else float.
+Before you rope off a machine for hot jobs, try this:
 
-And keep the rush sticker scarce. If half the floor is a rush, none of it is.
+1. Every machine takes everything.
+2. Hot jobs go first.
+3. A regular job that's waited too long becomes a hot job.
 
-A dedicated cell can still be a great idea, for a team that learns together and owns its work. Just don't build it to make rush jobs faster. For that, use the sentence.
+Don't skip number three. Without it, somebody's little bracket is going to be there at Christmas.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [NYC Open Data, EMS Incident Dispatch Data](https://data.cityofnewyork.us/d/76xm-jjuj), and [US Customs and Border Protection, Airport Wait Times](https://awt.cbp.gov/). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

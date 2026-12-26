@@ -1,49 +1,23 @@
-"""How many closures a week clear a review backlog in time? All data here is synthetic."""
+"""How often does a backlog plan built on averages fail? 25 years of device reviews. Source: FDA 510(k) database."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+import zipfile
+from datetime import date
 
-rng = np.random.default_rng(808)
-S = Study(__file__)
-LAM, L0, TARGET, CV, RUNS = 10.0, 80, 40, .45, 40000
-
-
-def clear(c, T, cv=CV, lam=LAM, runs=RUNS):
-    """Share of runs with the open count at or below the target after T weeks."""
-    L = np.full(runs, float(L0)); k = 1 / cv ** 2
-    for _ in range(T):
-        L += rng.poisson(lam, runs); L -= np.minimum(L, c * rng.gamma(k, 1 / k, runs))
-    return (L <= TARGET).mean()
-
-
-S.put("lam", LAM, ".0f"); S.put("L0", L0); S.put("target", TARGET); S.put("W0", 7 * L0 / LAM, ".0f"); S.put("W1", 7 * TARGET / LAM, ".0f")
-grid = np.arange(9, 30, .5); cur = {}
-for T in (6, 12):
-    cur[T] = np.array([clear(c, T) for c in grid]); det = LAM + (L0 - TARGET) / T; S.put(f"det{T}", det, ".1f"); S.put(f"pdet{T}", 100 * clear(det, T), ".0f")
-    for p in (80, 95): S.put(f"c{p}_{T}", np.interp(p / 100, cur[T], grid), ".1f")
-S.put("drift", 100 * clear(LAM, 12), ".0f")
-S.put("c80low", np.interp(.8, [clear(c, 6, .15) for c in grid], grid), ".1f")
-
-
-# Three stages in line: draft, approve, close. A stage works on its own queue only.
-def line(cap, weeks=12, runs=4000, wip=None, q0=(15, 20, 45)):
-    q = np.tile(np.array(q0, float), (runs, 1)); k = 1 / CV ** 2; hist = []
-    for _ in range(weeks):
-        q[:, 0] += rng.poisson(LAM, runs)
-        for s in range(3):
-            d = np.minimum(q[:, s], cap[s] * rng.gamma(k, 1 / k, runs)); q[:, s] -= d
-            if s < 2: q[:, s + 1] += d
-        hist.append(q.sum(1).mean())
-    return q, hist
-
-
-a, ha = line((15, 15, 10)); b, hb = line((15, 20, 10)); c, hc = line((15, 15, 15))
-for n, q in (("base", a), ("appr", b), ("close", c)): S.put(n + "_end", q.sum(1).mean(), ".0f"); S.put(n + "_p", 100 * (q.sum(1) <= TARGET).mean(), ".0f")
-W = np.array([6, 7, 10.]); K = LAM / 7 * W
-for i in range(3): S.put(f"K{i+1}", K[i], ".0f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6))
-for T, col in ((6, ORANGE), (12, BLUE)): ax[0].plot(grid, 100 * cur[T], color=col, label=f"{T} weeks"); ax[0].plot(LAM + (L0 - TARGET) / T, 100 * np.interp(LAM + (L0 - TARGET) / T, grid, cur[T]), "o", color=col, ms=7, mec="white")
-ax[0].axhline(80, color=GRAY, lw=1, ls=":"); ax[0].set(xlabel="Mean closures a week", ylabel="Chance to reach the target (%)", title="Dots: the average-based plan"); ax[0].legend(fontsize=7.5)
-for h, l, col in ((ha, "No change", GRAY), (hb, "+5 a week in approval", ORANGE), (hc, "+5 a week in closure", BLUE)): ax[1].plot(range(13), [L0] + h, color=col, label=l, lw=5 if col == GRAY else 2)
-ax[1].axhline(TARGET, color=INK2, lw=1, ls=":"); ax[1].text(.2, TARGET + 2.5, "Target", fontsize=7.5, color=INK2); ax[1].set(xlabel="Week", ylabel="Mean open items", title="Where the capacity goes", ylim=(0, 100)); ax[1].legend(fontsize=7.5, loc="lower left", bbox_to_anchor=(0, .02))
-fig.tight_layout(); S.save(fig)
+S = Study(__file__); t = zipfile.ZipFile(os.path.join(RAW, "fda_510k.zip")).read("pmn96cur.txt").decode("latin-1").splitlines(); h = t[0].split("|"); i, j = h.index("DATERECEIVED"), h.index("DECISIONDATE")
+P = lambda s: date(int(s[6:]), int(s[:2]), int(s[3:5])).toordinal(); X = np.array([(P(r[i]), P(r[j])) for r in (l.split("|") for l in t[1:])]); S.put("rec", len(X), ",d")
+a0, a1 = date(2001, 1, 1).toordinal(), date(2024, 12, 30).toordinal(); W = (a1 - a0) // 7; edge = a0 + 7 * np.arange(W + 1); I = np.histogram(X[:, 0], edge)[0]; O = np.histogram(X[:, 1], edge)[0]; Lv = np.array([((X[:, 0] < e) & (X[:, 1] >= e)).sum() for e in edge])
+S.put("weeks", W, ",d"); S.put("lam", I.mean(), ".0f"); S.put("sdw", I.std(), ".0f"); S.put("lvl", Lv.mean(), ",.0f"); S.put("lmin", Lv.min(), ",d"); S.put("lmax", Lv.max(), ",d"); S.put("pois", I.mean() ** .5, ".0f")
+win, H = 26, (6, 12, 26); E = {}
+for k in H:
+    e = np.array([I[s:s + k].sum() - k * I[s - win:s].mean() for s in range(52, W - k)]); E[k] = e; ey = np.array([I[s:s + k].sum() - I[s - 52:s - 52 + k].sum() for s in range(52, W - k)])
+    S.put(f"fail{k}", 100 * (e > 0).mean(), ".0f"); S.put(f"q{k}", np.quantile(e, .8) / k, ".1f"); S.put(f"qp{k}", 100 * np.quantile(e, .8) / k / I.mean(), ".0f"); S.put(f"q90{k}", 100 * np.quantile(e, .9) / k / I.mean(), ".0f"); S.put(f"sd{k}", e.std(), ".0f"); S.put(f"th{k}", (k * I.mean() * (1 + k / win)) ** .5, ".0f"); S.put(f"faily{k}", 100 * (ey > 0).mean(), ".0f")
+# Backtest: choose the margin on the years before 2013, test it after
+c = 52 * 12
+for k in H: e = E[k]; q = np.quantile(e[:c - 52 - k], .8); S.put(f"bt{k}", 100 * (e[c - 52:] <= q).mean(), ".0f")
+ex = [Lv[s + 12] - Lv[s] for s in range(52, W - 12)]; S.put("mv12", np.std(ex), ".0f"); S.put("mvp", 100 * np.std(ex) / Lv.mean(), ".0f"); wt = X[:, 1] - X[:, 0]; q = (X[:, 0] >= a0) & (X[:, 0] < a1); S.put("days", wt[q].mean(), ".0f"); S.put("little", I.mean() / 7 * wt[q].mean(), ",.0f")
+m = np.arange(0, 25); cv = {k: [100 * (E[k] <= x / 100 * I.mean() * k).mean() for x in m] for k in H}; S.data(["margin_percent"] + [f"chance_{k}_weeks" for k in H], [[x] + [cv[k][n] for k in H] for n, x in enumerate(m)])
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.8)); yr = 2001 + np.arange(W + 1) * 7 / 365.25; ax[0].plot(yr, Lv, color=BLUE, lw=1.3); ax[0].set(ylabel="Reviews in progress", ylim=(0, None), title="A real review queue never sits still")
+for k, col in zip(H, (GRAY, BLUE, ORANGE)): ax[1].plot(m, cv[k], color=col, label=f"{k} weeks")
+ax[1].axhline(80, color=INK2, lw=.8, ls=":"); ax[1].legend(fontsize=7.5, loc="lower right"); ax[1].set(xlabel="Closures planned above average arrivals (%)", ylabel="Plans that hold (%)", ylim=(30, 102), title="A plan with no margin is a coin toss"); fig.tight_layout(); S.save(fig)

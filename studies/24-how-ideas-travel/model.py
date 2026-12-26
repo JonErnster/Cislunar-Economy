@@ -1,48 +1,28 @@
-"""Install counts and reuse tell different stories. All data here is synthetic."""
+"""Installs do not show reuse. The Homebrew package library, 90 days. Source: formulae.brew.sh."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+import collections
 
-rng = np.random.default_rng(2424); S = Study(__file__); A, K, R = 8, 60, 2000      # authors, tools in a library, simulated libraries
-
-
-def library(conc, cross, refs=100):
-    """conc: how much one author dominates. cross: the chance that a reference goes to another author."""
-    p = np.arange(1, A + 1) ** -float(conc); p /= p.sum(); own = rng.choice(A, K, p=p); src = rng.choice(K, refs); dst = np.empty(refs, int)
-    for i, s in enumerate(src):
-        other = rng.random() < cross; c = np.flatnonzero((own != own[s]) if other else (own == own[s])); c = c if len(c) else np.arange(K); dst[i] = rng.choice(c)
-    x = own[src] != own[dst]; return own, src[x], dst[x]
+S = Study(__file__); L = lambda f: json.load(open(os.path.join(RAW, f), encoding="utf-8")); F = [f for f in L("brew_formulae.json") if not f.get("disabled") and not f.get("deprecated")]; N = {f["name"] for f in F}; I, Q = L("brew_installs.json"), L("brew_requests.json"); S.put("d0", I["start_date"]); S.put("d1", I["end_date"])
 
 
-def reuse(own, s, d): return len(np.unique(d)) / K
-def hhi(v): c = np.bincount(v, minlength=A) / max(1, len(v)); return (c ** 2).sum()
+def add(X):
+    """Installs for each package. Options such as --HEAD add to the package."""
+    c = collections.Counter()
+    for r in X["items"]: c[r["formula"].split()[0]] += int(str(r["count"]).replace(",", ""))
+    return c
 
 
-def drop(own, s, d): return min(reuse(own, s[own[s] != a], d[own[s] != a]) for a in range(A))
-
-
-T = {}
-for k, c, x in (("wide", .0, .45), ("star", 2.0, .45), ("silo", .0, .05)):
-    v = []
-    for _ in range(R): L = library(c, x); v.append((reuse(*L), hhi(L[0][L[1]]), drop(*L)))
-    v = np.array(v); T[k] = v
-    for n, j, m in (("r", 0, 100), ("h", 1, 1), ("d", 2, 100)): S.put(f"{k}_{n}", m * v[:, j].mean(), ".0f" if m > 1 else ".2f")
-# Installs are pushed by default. They do not depend on reuse at all in this model
-inst = lambda: np.minimum(50, np.cumsum(rng.poisson(1.1, 60))); S.put("inst", np.mean([inst()[-1] for _ in range(500)]), ".0f"); S.put("instp", 2 * np.mean([inst()[-1] for _ in range(500)]), ".0f")
-# Forecast trap: fit a logistic curve to an early part of an S curve and extrapolate
-t = np.arange(40); true = 50 / (1 + np.exp(-(t - 20) / 4)); err = []
-for _ in range(400):
-    y = true[:15] + rng.normal(size=15) * .8; best = (np.inf, 0)
-    for m in (10, 20, 30, 50, 80, 120, 200):
-        for b in (2, 3, 4, 5, 6, 8):
-            z = 1 / (1 + np.exp(-(t[:15, None] - np.arange(8, 45)) / b)); e = ((y[:, None] - m * z) ** 2).sum(0); j = e.argmin()
-            if e[j] < best[0]: best = (e[j], m / (1 + np.exp(-(39 - (8 + j)) / b)))
-    err.append(100 * (best[1] / true[39] - 1))
-S.put("f10", np.quantile(err, .1), "+.0f"); S.put("f90", np.quantile(err, .9), "+.0f"); S.put("f20", 100 * np.mean(np.abs(err) <= 20), ".0f")
-def arm(a, b): m = (a + b) / 2; return np.ceil((1.96 * np.sqrt(2 * m * (1 - m)) + .8416 * np.sqrt(a * (1 - a) + b * (1 - b))) ** 2 / (a - b) ** 2)
-S.put("n5080", arm(.5, .8), ".0f"); S.put("n5060", arm(.5, .6), ".0f"); S.put("wk", 2 * arm(.5, .8) / 10, ".0f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6)); x = np.arange(3); k = ["wide", "star", "silo"]; a = [100 * T[i][:, 0].mean() for i in k]; b = [100 * T[i][:, 2].mean() for i in k]
-p = ax[0].bar(x - .19, a, .36, color=BLUE, label="All authors"); q = ax[0].bar(x + .19, b, .36, color=ORANGE, label="Without the top referrer")
-for z in (p, q): ax[0].bar_label(z, fmt="%.0f", fontsize=8)
-ax[0].set_xticks(x, ["Many authors\nshare", "One author\ndominates", "Everyone\nalone"]); ax[0].set(ylabel="Tools reused by others (%)", title="Same installs, three stories"); ax[0].set_ylim(0, 75); ax[0].legend(fontsize=7.5)
-e = np.linspace(.55, .95, 60); ax[1].semilogy(100 * e, [arm(.5, i) for i in e], color=BLUE); ax[1].axhline(10, color=GRAY, lw=1, ls=":"); ax[1].text(56, 11, "10 handoffs", fontsize=8, color=INK2); ax[1].set(xlabel="Reuse rate after the change (%), from 50%", ylabel="Handoffs in each arm", title="Size of an honest pilot"); fig.tight_layout(); S.save(fig)
+inst, req = add(I), add(Q); dep = collections.Counter(d for f in F for d in set(f["dependencies"]) if d in N); n = sorted(N); a = np.array([inst[k] for k in n], float); b = np.minimum(np.array([req[k] for k in n], float), a); d = np.array([dep[k] for k in n], float)
+S.put("n", len(n), ",d"); S.put("inst", a.sum() / 1e6, ".0f"); S.put("req", b.sum() / 1e6, ".0f"); S.put("reqp", 100 * b.sum() / a.sum(), ".0f"); S.put("zero", 100 * (d == 0).mean(), ".0f"); q = a > 0
+rk = lambda x: np.array([np.searchsorted(np.sort(x), v, "left") + np.searchsorted(np.sort(x), v, "right") for v in x]) / 2; S.put("c_id", np.corrcoef(rk(a[q]), rk(d[q]))[0, 1], ".2f"); S.put("c_rd", np.corrcoef(rk(b[q]), rk(d[q]))[0, 1], ".2f")
+t = np.argsort(-a)[:100]; S.put("t_z", int((d[t] == 0).sum())); S.put("t_low", int((b[t] / a[t] < .1).sum())); S.put("t_hi", int((b[t] / a[t] > .9).sum())); od = np.argsort(-d); S.put("over", len(set(t) & set(od[:100]))); S.put("overb", len(set(np.argsort(-b)[:100]) & set(od[:100]))); S.put("d1pct", 100 * np.sort(d)[::-1][:len(d) // 100].sum() / d.sum(), ".0f"); S.put("i1pct", 100 * np.sort(a)[::-1][:len(a) // 100].sum() / a.sum(), ".0f")
+ex = [i for i in t if d[i] == 0][0]; m = [i for i in range(len(n)) if .7 * a[ex] < a[i] < 1.4 * a[ex] and d[i] > 0]; j = max(m, key=lambda i: d[i]); k = od[0]
+for z, i in (("A", ex), ("B", j), ("C", k)): S.put(f"ex{z}", n[i]); S.put(f"ex{z}i", a[i], ",.0f"); S.put(f"ex{z}d", d[i], ",.0f"); S.put(f"ex{z}r", 100 * b[i] / a[i], ".0f")
+g = []; e = [0, 100, 1000, 10000, 100000, 1e9]
+for i, (lo, hi) in enumerate(zip(e, e[1:])): z = (a >= lo) & (a < hi); g.append((lo, hi, int(z.sum()), 100 * (d[z] > 0).mean(), 100 * b[z].sum() / max(a[z].sum(), 1))); S.put(f"b{i}", g[-1][3], ".0f"); S.put(f"bn{i}", g[-1][2], ",d")
+S.data(["installs_from", "installs_to", "packages", "used_by_another_package_percent", "installs_on_request_percent"], g)
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.9)); ax[0].scatter(a[q], np.where(d[q] == 0, .5, d[q]), s=5, color=BLUE, alpha=.35, linewidths=0); ax[0].set(xscale="log", yscale="log", xlabel="Installs in 90 days", ylabel="Other packages that use it", title="Installs against reuse"); ax[0].set_yticks([.5, 1, 10, 100, 1000], ["0", "1", "10", "100", "1,000"])
+for i, dy in ((ex, 5), (j, 5)): ax[0].plot(a[i], max(d[i], .5), "o", color=ORANGE, ms=6); ax[0].annotate(n[i], (a[i], max(d[i], .5)), xytext=(-4, dy), textcoords="offset points", fontsize=8, ha="right")
+ax[1].hist(b[t] / a[t] * 100, np.arange(0, 101, 10), color=BLUE, edgecolor="white"); ax[1].set(xlabel="Installs that a person asked for (%)", ylabel="Packages", title="The 100 most installed packages"); ax[1].grid(axis="x", visible=False); fig.tight_layout(); S.save(fig)

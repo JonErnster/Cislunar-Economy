@@ -1,43 +1,39 @@
-# "Planned" and "unplanned" might be telling you nothing
+# The part name told us almost nothing
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Lots of shops sort their work into planned and unplanned. It sounds so reasonable that I'd never think to check it. So let's check it.
+Ask a shop how long a job takes and you'll hear, "Well, depends on the part." Seems obvious. So I checked it on a real one.
 
-![Left: bootstrap agreement for two to eight groups against a null with no groups. Right: share of lead time variance that each split explains.](figure.png)
+![Left: groups of orders are more stable than groups from shuffled columns. Right: the number of steps explains 50 percent of the variance of lead time, the part name 3 percent.](figure.png)
 
-A label earns its keep if jobs with the same label act alike. That's something you can measure.
+There's a public log from a machine shop with 225 real orders in it. Every start, every stop, every machine. It's a gold mine if you're a nerd about this, and I am.
 
-## The test
+## Part name: almost nothing
 
-I made up 2,000 jobs with four real kinds of work hiding inside: repeat jobs, long complicated routes, jobs that go out to vendors, and one-off rare jobs. I also gave each one a planned or unplanned tag that had almost nothing to do with any of that.
+The part name explained 3% of why some orders took longer than others.
 
-Then I asked how much of the lead time each split explains.
+At first it looked like 21%. Then I shuffled the names, just scattered them randomly across the orders, and got 19%. When you've got 43 names and 225 orders, random labels look smart too. That one's worth remembering.
 
-- Planned or unplanned: 0.0%.
-- Four groups found by a computer: 56%.
-- Three questions on an index card: 54%.
+## The boring number won
 
-Yes, I built the tag to be useless. That's the point of a practice run: you want to see the test catch it. I also fed it a tag that *does* drive lead time and it scored 49%, so the test plays fair both ways.
+What did explain it? How many steps the job had.
 
-## The card
+- Fewer than 6 steps: about 2.3 days
+- 6 to 10 steps: about 12.7 days
+- 11 or more: about 31.8 days
 
-The computer found four groups on its own. Then I squeezed that down to three questions anyone could ask:
+That one count explained half of the whole spread. I also tried a fancy grouping method on the routes. It got to 24%. The count of steps beat it by a mile.
 
-1. Does a good chunk of the route go to a vendor?
-2. Is it more than about 19 steps?
-3. Do we make this one a lot?
+I think I know why. Every step is another line to stand in. More steps, more lines.
 
-The card nearly matched the computer. And a person will use a card.
+## Use it Monday
 
-## Don't fool yourself
+Pull your last fifty finished jobs. Two columns: how many steps, how many days. Sort them.
 
-Clustering software will always hand you groups, even from pure noise. So run it on noise too. In my run, the noise groups fell apart when I reshuffled the data (0.58 at best). The real ones held together (1.00).
-
-If you want to try it at your place, grab a year of jobs, your favorite label, and the lead times. One afternoon will tell you if that label is pulling its weight. If it isn't, you've been steering with it anyway.
+If your shop looks like this one, you've got a quoting rule that fits on a sticky note. And before you trust any label, shuffle it and see if it still looks smart.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Production Analysis with Process Mining Technology, 4TU.ResearchData](https://doi.org/10.4121/uuid:68726926-5ac5-4fab-b873-ee76ea412399), Dafna Levy, 2014. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

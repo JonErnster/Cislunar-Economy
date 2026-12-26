@@ -1,43 +1,41 @@
 # Write down when it got in line
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Your system knows when a job started and when it stopped. Ask it when the job got in line and you'll get a blank look.
+If you want to know what's really slow, you need two numbers per job. When it got in line, and when it was done. That's it. That's the system.
 
-![Left: mean wait of a job in each queue and in moves. Right: lead time against the number of open jobs allowed, from order and from release.](figure.png)
+![Left: new tree requests hold 14 percent of all waiting days. Right: for most agencies the count of open requests agrees with Little's Law, and for three it is far off.](figure.png)
 
-That one missing timestamp is why nobody can answer "where does the time go?" All you can say is that it wasn't being worked on. It's a leftover. And nobody owns a leftover.
+I tried it on the biggest line I could find: every request New Yorkers sent the city in 2024. All 3.46 million of them.
 
-## One scan
+## The count points you the wrong way
 
-So I simulated a little shop with four stations, and added a single scan: *I'm here now, waiting.*
+What do people ask for the most? Parking and noise, mostly. The top five kinds are 44% of all requests.
 
-Before the scan: jobs take 14.7 days, 74% of that is waiting. Interesting, and useless.
+They're about 1.3% of the waiting.
 
-After the scan: 53% of the waiting happens in front of the mill.
+The waiting lives somewhere else. "Please plant a tree" alone is 14% of all the days anybody waited. Ten kinds of request, out of 143, hold 53%.
 
-Oh. Okay. Let's go talk about the mill.
+If you'd built your chart from counts, you'd have spent the year on parking.
 
-## You don't need a year of data
+## It can check itself
 
-I pulled random samples to see how few jobs you'd need. Ten jobs found the worst line 97% of the time. Thirty found it every time. That's a clipboard and a couple of weeks.
+This is the part I love. There's an old rule: the number of things in line equals how many show up per day times how long each one waits. As long as things are fairly steady, it works anywhere. Coffee shop, machine shop, city hall.
 
-It even checks itself. Count the jobs in line, then multiply how fast they arrive by how long they wait. The two should match. In my shop both came out to 5.0. If yours don't match, somebody's skipping scans.
+So if you've got the two timestamps, you can work out how many should be open and then go count.
 
-## Careful with the victory lap
+For 7 of the 12 agencies I checked, it matched within 15%. For Parks, the math said about 41,000 and the count said about 95,000.
 
-Then I tried the popular fix: only let so many jobs onto the floor. With a cap of 12, time on the floor dropped from 15.7 days to 12.0. Party time!
+So where'd the other 54,000 come from? Old stuff. A big pile from before 2024 that the new averages never see.
 
-But from the day the *customer ordered*, it went from 15.7 to 21.5.
+## Start small
 
-The waiting didn't leave. It moved to the parking lot. If you measure from the day you release the job, you'd never see it.
+Add one column: "got in line." Fill it in for a month. Then add up the days by type and look at the top three.
 
-Caps are good for other reasons. Just keep the order date on the chart.
-
-If you try one thing this week, tape a sheet to your busiest machine and have people write down when each job shows up. Come back in ten jobs.
+And count your pile once. If it's twice what the math says, there's something old at the bottom. There's always something old at the bottom.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [NYC Open Data, 311 Service Requests](https://data.cityofnewyork.us/d/erm2-nwe9). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

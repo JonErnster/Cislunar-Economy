@@ -2,53 +2,46 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{19}{Split the Shop or Share It?}{Repeat work and urgent work on the same machines}{queueing, resource pooling, priority, urgent work, variability}
+\studyhead{19}{Split the Shop or Share It?}{One ambulance pool with priorities, and two passport lines in one hall}{priority queues, pooling, emergency services, service design}
 \begin{abstract}
-A shop that makes repeat parts and urgent parts can give each its own machines. The idea looks clean. This paper compares a split with a shared shop on synthetic work with equal machines. At 85\% utilization, one shared queue gives each class a mean wait of \val{share_rep} days. A split of six machines into four and two gives the repeat work \val{split_rep} days and the urgent work \val{split_urg} days. The split hurts the class that it was made to protect. One shared queue in which urgent work goes first gives the urgent work \val{prio_urg} days and the repeat work \val{prio_rep} days. The exception is long urgent jobs: when they take three times the time of a repeat job, the priority makes repeat work wait \val{lg_prio_rep} days, and a split is worth a study.
+A shop with urgent and normal work can keep some machines for the urgent work, or use one pool in which urgent work goes first. This study looks at both choices in public services. New York City sends ambulances from a shared pool by priority. In 2024 it had \val{calls} million calls with a valid record. From the quietest to the busiest hours, the time to send an ambulance for an urgent call rises from \val{urgent_q} to \val{urgent_b} seconds. For a low priority call it rises from \val{low_q} to \val{low_b} seconds. At six airport terminals the passport hall has separate results for citizens and visitors. Their waits differ by 15 minutes or more in \val{gap15}\% of the hours.
 \end{abstract}
-\keywords{queueing, resource pooling, priority, urgent work, variability}
+\keywords{priority queues, pooling, emergency services, service design}
 
 \section{Question}
-Repeat production wants a steady rhythm. Urgent work, such as development parts and repairs, arrives without a plan. When both use the same machines, each side has a complaint. This paper asks which of three arrangements gives the lowest wait: one queue, separate machines, or one queue with a priority.
+How well does one pool protect the urgent work when it gets busy, who pays for it, and how unequal do two separate lines become?
 
 \section{Related work}
-Smith and Whitt proved that two service systems with equal service times never lose when they join their servers, and showed that they can lose when the service times are different \citep{smith1981}. Cobham gave the wait of each class under a priority order \citep{cobham1954}. Jordan and Graves showed that a small quantity of flexibility gives most of the benefit of full flexibility \citep{jordan1995}. The case of mixed work in a small shop lies between the proofs, so this paper uses simulation.
+Cobham gave the waiting time for a queue with priorities in 1954 \citep{cobham1954}. Smith and Whitt showed that a shared pool is more efficient than separate ones, if the work is similar \citep{smith1981}. Jordan and Graves found that a little flexibility gives most of the gain \citep{jordan1995}. Larson describes why a line that others pass feels unfair \citep{larson1987}.
 
-\section{Model}
-There are six equal machines. Jobs arrive at random and 65\% are repeat jobs. Repeat jobs have a mean of one day and a squared coefficient of variation of 0.25. Urgent jobs have a mean of one day and a squared coefficient of variation of 3. The split gives four machines to the repeat work and two to the urgent work, which is close to their shares of the load. The three arrangements are:
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Share.} One queue in order of arrival.
-\item \textbf{Split.} Two queues with their own machines.
-\item \textbf{Urgent first.} One queue. A free machine takes the oldest urgent job, and a job that runs is never stopped.
-\end{itemize}
-Each result is the mean of five runs with 30,000 jobs. For pooled servers with $m$ machines the wait falls roughly as
-\begin{equation} W_q \approx \frac{c_a^2+c_s^2}{2}\cdot\frac{u^{\sqrt{2(m+1)}-1}}{m(1-u)}\,t_e, \end{equation}
-so a pool of two at the same utilization has a longer wait than a pool of six \citep{sakasegawa1977}.
+\section{Data}
+The first source counts the emergency medical calls of New York City for each hour of 2024 and each priority from 1 (life in danger) to 7 \citep{nycems}. It gives the mean time from the call record to the assignment of an ambulance. The study groups the priorities: urgent (1 to 3), middle (4 and 5) and low (6 and 7). The second source is the wait at passport control at six US terminals in 2024, for citizens and for visitors, in \val{bh} hours with 30 or more of each \citep{cbpawt}.
+
+\section{Method}
+For the pool, the script sorts all \val{hours} hours by the number of calls and makes ten equal groups. For the lines, it compares the two waits in the same hour. The wait of ``one line'' is the mean of the two waits, weighted by the number of people. This keeps the total waiting time and shares it equally.
 
 \section{Results}
-\tab{Wait in days at 85\% utilization, equal mean job times.}{lccccc}{
-& \multicolumn{2}{c}{Repeat work} & \multicolumn{2}{c}{Urgent work} & All\\
-Arrangement & Mean & 90th pct. & Mean & 90th pct. & Mean\\\midrule
-Share & \val{share_rep} & \val{share_rep90} & \val{share_urg} & \val{share_urg90} & \val{share_all}\\
-Split 4 + 2 & \val{split_rep} & \val{split_rep90} & \val{split_urg} & \val{split_urg90} & \val{split_all}\\
-Urgent first & \val{prio_rep} & \val{prio_rep90} & \val{prio_urg} & \val{prio_urg90} & \val{prio_all}}
+\tab{Mean time to send an ambulance (seconds).}{lcccc}{
+Priority & Share of calls (\%) & Quietest hours & Busiest hours & Ratio\\\midrule
+Urgent (1 to 3) & \val{urgent_n} & \val{urgent_q} & \val{urgent_b} & \val{urgent_x}\\
+Middle (4 and 5) & \val{middle_n} & \val{middle_q} & \val{middle_b} & \val{middle_x}\\
+Low (6 and 7) & \val{low_n} & \val{low_q} & \val{low_b} & \val{low_x}}
 
-\subsection{The split fails for urgent work}
-The two urgent machines have the most variable work and the smallest pool (Table~\ref{tab}). One long job blocks half of the capacity. The 90th percentile of the wait is \val{split_urg90} days. The repeat work gains a tenth of a day.
+\subsection{The pool protects the urgent calls}
+The quietest hours have \val{x0} calls and the busiest have \val{x9}. Urgent calls wait \val{urgent_x} times as long, a difference of 17 seconds. Low priority calls wait \val{low_x} times as long (Table~\ref{tab}). The low priority work carries almost all of the load.
 
-\subsection{A rule does what the split was meant to do}
-Urgent first gives a mean wait of \val{prio_urg} days for urgent work and adds approximately a third of a day to repeat work. The mean over all jobs does not change. The figure shows the same order at each utilization from 60 to 90\%.
+\subsection{Two lines drift apart}
+On average citizens wait \val{wu} minutes and visitors \val{wv}. Visitors wait longer in \val{vis}\% of the hours. The difference is 15 minutes or more in \val{gap15}\% of the hours and 30 minutes or more in \val{gap30}\% (Figure~\ref{fig}). With one equal wait, everybody would wait \val{wm} minutes, and the share of visitors with more than 30 minutes would fall from \val{p30v} to \val{p30m}\%.
 
-\subsection{Short and long urgent jobs}
-If urgent jobs take half a day, the result is the same: \val{shu_prio} days with priority, \val{shu_split} with a split of five and one. If they take three days, the picture changes. One shared queue gives a wait of \val{lg_share_rep} days for both classes. Urgent first gives \val{lg_prio_urg} days for urgent work and \val{lg_prio_rep} for repeat work. A split of three and three gives the repeat work \val{lg_split_rep} days and the urgent work \val{lg_split_urg}. No arrangement is good for both.
-
-\fig{Mean wait of each class for three arrangements. The two panels have the same scale.}
+\fig{Left: the mean time to send an ambulance against the calls in the hour. Right: the difference between the waits of visitors and citizens in the same hour.}
 
 \section{Discussion}
-Before a manager moves machines, three facts are useful: the share of urgent work, its mean time compared with repeat work, and its variation. If the mean times are similar, share the machines and write the priority on one line. Limit the priority to a fixed share of the work, since a priority for everyone is a priority for no one. If the urgent jobs are much longer, protect the repeat work with a minimum number of machines and let the other machines take either class. That is the small flexibility of Jordan and Graves.
+A shared pool with priorities keeps the promise to the urgent work. Its price is a long wait for the lowest class in busy hours, so the lowest class must have a limit. A shop can use the same design: all machines take all work, urgent work goes first, and a normal job that waited too long becomes urgent.
+
+A fixed split is a decision about who waits. It can be correct, for example when the work or the law is different. It should be a decision and not a surprise.
 
 \section{Limits}
-The machines are equal and the setups are inside the job times. If a change between classes needs a long setup, the split gains. A separate cell has other benefits that a queue model does not show, such as a team that learns, a short path and a clear owner. Those can justify a cell. A shorter wait for urgent work cannot. The priority does not stop a job that runs. The model assumes that the priority mark is honest.
+The study compares two services and not two designs for one service. Nobody ran the ambulances with a split pool, so the study cannot give the saving. The pool is not fully shared: some crews have advanced training, and serious calls can go to them. Citizens and visitors have different checks, and visitors take more time at the booth. Officers can move between the lines, and one equal wait is a calculation. The dispatch time is only the first part of the response; the drive is not in it. The median can differ from the mean.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is EMS Incident Dispatch Data of the Fire Department of New York City, dataset 76xm-jjuj \citep{nycems}, under the terms of use of NYC Open Data, and the Airport Wait Times record of US Customs and Border Protection \citep{cbpawt}. The files hold counts and means for each hour and no person.}
 \end{document}

@@ -1,55 +1,27 @@
-"""Score late risk, then choose which jobs to expedite. All data here is synthetic."""
+"""Who should get the letter: the person at risk or the person who will react? A real field experiment. Source: Gerber, Green and Larimer (2008)."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
-
-rng = np.random.default_rng(1313); S = Study(__file__)
-SPEED = .55       # an expedited job takes this share of its normal time
-
-
-def make(n, g):
-    work = g.gamma(1.6, 6, n); slack = g.gamma(2.2, 16, n) + 2; ops = g.integers(2, 12, n); new = g.random(n) < .2; busy = g.normal(size=n)
-    mu = np.log(work * 1.3 + 1.1 * ops) + .30 * new + .22 * busy; flow = np.exp(mu + .5 * g.normal(size=n))
-    return dict(X=np.c_[np.log(work / slack), np.log(slack), np.log(work), ops, new, busy], cr=work / slack, slack=slack, work=work, flow=flow, late=(flow > slack).astype(float), saved=(flow > slack) & (flow * SPEED <= slack))
+S = Study(__file__); R = list(csv.DictReader(open(os.path.join(RAW, "social.csv")))); T = np.array([{"Control": 0, "Neighbors": 1}.get(r["messages"], -1) for r in R]); S.put("all", len(R), ",d")
+Y = np.array([float(r["primary2006"]) for r in R]); X = np.array([[r["sex"] == "female", 2006 - int(r["yearofbirth"]), (2006 - int(r["yearofbirth"])) ** 2 / 100, int(r["primary2004"]), min(int(r["hhsize"]), 5)] for r in R], float)
+q = T >= 0; X, Y, T = X[q], Y[q], T[q]; S.put("n", len(Y), ",d"); S.put("nt", int(T.sum()), ",d"); S.put("nc", int((T == 0).sum()), ",d")
+S.put("yc", 100 * Y[T == 0].mean(), ".1f"); S.put("yt", 100 * Y[T == 1].mean(), ".1f"); S.put("ate", 100 * (Y[T == 1].mean() - Y[T == 0].mean()), ".1f"); fr = np.arange(.05, 1.01, .05); G = {k: [] for k in ("risk", "uplift", "sure")}; A = []; dec = []
+Z = np.c_[X, X[:, 1] * X[:, 3], X[:, 0] * X[:, 3]]
 
 
-tr, te = make(1200, rng), make(6000, rng); f = logit_fit(tr["X"], tr["late"]); g1 = logit_fit(tr["X"][:, :1], tr["late"]); p, p1 = f(te["X"]), g1(te["X"][:, :1]); y = te["late"]
-S.put("base", 100 * y.mean(), ".0f"); S.put("auc", auc(p, y), ".2f"); S.put("auc1", auc(p1, y), ".2f"); S.put("brier", ((p - y) ** 2).mean(), ".3f"); S.put("brier1", ((p1 - y) ** 2).mean(), ".3f")
-q = np.quantile(te["cr"], [.2, .8]); S.put("lowq", 100 * y[te["cr"] <= q[0]].mean(), ".0f"); S.put("highq", 100 * y[te["cr"] >= q[1]].mean(), ".0f")
-o = np.argsort(-p); S.put("top20", 100 * y[o[:1200]].sum() / y.sum(), ".0f")
-# The chance that an expedite saves the job: fit it on a randomized trial, where we see the result of both choices only once
-tl = make(1200, rng); treat = rng.random(1200) < .5; miss = np.where(treat, tl["flow"] * SPEED > tl["slack"], tl["late"]).astype(float)
-h1, h0 = logit_fit(tl["X"][treat], miss[treat]), logit_fit(tl["X"][~treat], miss[~treat]); up = np.maximum(h0(te["X"]) - h1(te["X"]), 0)
-WK, B = 40, .15; idx = np.arange(6000).reshape(-1, WK); res = {}
+def eff(o, T, Y): t = T[o] == 1; return 100 * (Y[o][t].mean() - Y[o][~t].mean())
 
 
-def knap(v, w, cap):
-    u = np.maximum(1, np.round(w)).astype(int); C = int(cap); t = np.zeros((len(v) + 1, C + 1))
-    for i in range(len(v)): t[i + 1] = t[i]; t[i + 1, u[i]:] = np.maximum(t[i, u[i]:], t[i, :C + 1 - u[i]] + v[i]) if u[i] <= C else t[i, u[i]:]
-    c, s = C, []
-    for i in range(len(v), 0, -1):
-        if t[i, c] != t[i - 1, c]: s.append(i - 1); c -= u[i - 1]
-    return s
-
-
-def pick(score, w, cap):
-    s, c = [], cap
-    for i in np.argsort(-score, kind="stable"):
-        if max(1, round(w[i])) <= c: s.append(i); c -= max(1, round(w[i]))
-    return s
-
-
-for name in ("random", "risk", "riskhr", "knap", "uplift", "oracle"):
-    n = 0; k = 0
-    for w in idx:
-        h = te["work"][w]; cap = int(B * h.sum())
-        s = {"random": lambda: pick(rng.random(WK), h, cap), "risk": lambda: pick(p[w], h, cap), "riskhr": lambda: pick(p[w] / h, h, cap), "knap": lambda: knap(p[w], h, cap), "uplift": lambda: knap(up[w], h, cap), "oracle": lambda: knap(te["saved"][w] + 0., h, cap)}[name]()
-        n += te["saved"][w][s].sum(); k += len(s)
-    res[name] = n; S.put(name, 100 * n / y.sum(), ".0f"); S.put(name + "_n", k / len(idx), ".1f")
-S.put("auto", 100 * te["saved"].sum() / y.sum(), ".0f")
-for e, k in ((.5, "50"), (.3, "30")):
-    a, b = .5, .5 * (1 - e); S.put("arm" + k, np.ceil((1.96 + .8416) ** 2 * (a * (1 - a) + b * (1 - b)) / (a - b) ** 2), ".0f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6)); e = np.quantile(te["cr"], np.linspace(0, 1, 11)); m = [100 * y[(te["cr"] >= a) & (te["cr"] <= b)].mean() for a, b in zip(e[:-1], e[1:])]
-ax[0].bar(range(1, 11), m, .7, color=BLUE); ax[0].set(xlabel="Tenth of jobs, by work / slack", ylabel="Finish late (%)", title="One ratio carries most of the signal")
-lab = {"random": "Random", "risk": "Highest risk first", "riskhr": "Risk per hour", "knap": "Knapsack on risk", "uplift": "Knapsack on uplift", "oracle": "Perfect foresight"}; k = list(lab); b = ax[1].barh([lab[i] for i in k][::-1], [100 * res[i] / y.sum() for i in k][::-1], color=[GRAY, BLUE, BLUE, BLUE, BLUE, GRAY], height=.55); ax[1].bar_label(b, fmt=" %.0f%%", fontsize=8); ax[1].set(xlabel="Late jobs that the list saves (%)", title="Same hours, different list"); ax[1].margins(x=.15)
-fig.tight_layout(); S.save(fig)
+for s in range(20):
+    g = np.random.default_rng(s); b = np.arange(len(Y)) // 200; tr = g.random(b.max() + 1)[b] < .5; te = ~tr      # blocks of 200 rows keep each household together
+    f0 = logit_fit(Z[tr & (T == 0)], Y[tr & (T == 0)]); f1 = logit_fit(Z[tr & (T == 1)], Y[tr & (T == 1)]); p0, p1 = f0(Z[te]), f1(Z[te]); y, t = Y[te], T[te]; A.append(auc(p0[t == 0], y[t == 0])); j = g.random(te.sum()) * 1e-9
+    for k, sc in (("risk", -p0), ("uplift", p1 - p0), ("sure", p0)): o = np.argsort(-(sc + j)); G[k].append([eff(o[:int(f * len(o))], t, y) for f in fr])
+    d = np.clip((np.argsort(np.argsort(p0 + j)) * 5) // len(p0), 0, 4); dec.append([eff(np.where(d == z)[0], t, y) for z in range(5)])
+M = {k: np.mean(v, 0) for k, v in G.items()}; sd = {k: np.std(v, 0) for k, v in G.items()}; S.put("auc", np.mean(A), ".2f"); i = 3; ate = float(S.v["ate"])
+for k in G: S.put(k + "20", M[k][i], ".1f"); S.put(k + "s", sd[k][i], ".1f"); S.put(k + "w", 10 * M[k][i], ".0f")
+S.put("rnd", 10 * ate, ".0f"); S.put("rat", M["uplift"][i] / M["risk"][i], ".1f"); S.put("win", sum(a[i] > b[i] for a, b in zip(G["uplift"], G["risk"]))); dm = np.mean(dec, 0); ds = np.std(dec, 0)
+for z in range(5): S.put(f"d{z+1}", dm[z], ".1f")
+S.data(["share_contacted", "effect_risk_first", "effect_uplift_first", "effect_surest_first"], [[f, M["risk"][z], M["uplift"][z], M["sure"][z]] for z, f in enumerate(fr)])
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.8)); ax[0].bar(range(1, 6), dm, color=[ORANGE] + [GRAY] * 4, width=.62); ax[0].axhline(ate, color=INK2, lw=.8, ls=":"); ax[0].set(xlabel="Fifth of people, least likely to vote first", ylabel="Effect of the letter (points)", title="The highest risk reacts least" if dm[0] == dm.min() else "Effect of the letter by risk"); ax[0].grid(axis="x", visible=False)
+for k, c, l in (("uplift", BLUE, "Largest expected effect"), ("risk", ORANGE, "Highest risk")): ax[1].plot(100 * fr, fr * M[k] * 10, color=c, label=l)
+ax[1].plot(100 * fr, fr * ate * 10, color=GRAY, lw=1.2, label="Random"); ax[1].legend(fontsize=7.5); ax[1].set(xlabel="People who get the letter (%)", ylabel="Extra voters per 1,000 people", title="Same letters, other lists"); fig.tight_layout(); S.save(fig)

@@ -2,48 +2,45 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{10}{Where to Put the Next Operator}{One crew budget, four shifts, and a service curve that saturates}{staffing, shift planning, marginal analysis, machine tending}
+\studyhead{10}{Where to Put the Next Operator}{The same passport booth hours at other times of the day, at six US airport terminals}{staffing, time-varying demand, resource allocation, airports}
 \begin{abstract}
-A plant has one crew budget and four shifts. Most of the crew works days, but machines wait for a person on each shift. This paper splits a synthetic crew of \val{tot} people so that the unmet machine hours are lowest. One more operator removes \val{mv_day} unmet hours a day on the day shift and \val{mv_nig} on the night shift, so the current split of \val{now} is not balanced. The best split is \val{best}. It removes \val{cut}\% of the unmet hours with the same people. A split in proportion to demand gives almost the same result. The practical message is modest: the split is easy to correct, the gain is small, and the larger part of the unmet hours is a question of total crew or of work that needs no operator.
+A manager with a fixed number of staff hours must choose the hours of the day. This study asks what a better choice could save, with the public records of passport control at six large US terminals in 2024: \val{n} hours and \val{pax} million passengers. A model learns the wait as a function of passengers for each open booth. An exact search then moves the same booth hours to the times with the lowest total wait. On days that were not used to fit the model, the estimated wait falls from \val{now} to \val{new} minutes, or \val{cut}\%. A plain rule, booths in proportion to passengers, does as well. The staff hours were already near the best place that this model can find.
 \end{abstract}
-\keywords{staffing, shift planning, marginal analysis, machine tending}
+\keywords{staffing, time-varying demand, resource allocation, airports}
 
 \section{Question}
-Shift crews grow by history. People prefer days, and the office works days, so new operators go to the day shift. This paper asks where one more operator removes the most unmet work, how much the best split gains over the present one, and how precise the estimate of the service curve must be.
+If the number of staff hours is fixed, how much shorter can the lines be with a better schedule?
 
 \section{Related work}
-Staffing with demand that changes over the day is a standard problem for service systems \citep{green2007}. When each added unit has a smaller gain than the unit before, the greedy method that adds one unit at the place of the largest gain is optimal \citep{fox1966}. The effect of one operator who tends several machines is a form of shared resource. Sharing gives most of its benefit early and then saturates \citep{smith1981}.
+Staffing for demand that changes with the hour has a large literature \citep{green2007}. For a service curve that flattens, a marginal rule is optimal: put the next unit of staff where it saves the most \citep{fox1966}.
 
-\section{Model}
-Shift $s$ has a demand of $D_s$ machine hours a day. A part $\phi_s$ of the demand runs without an operator. With crew $n$, the covered share is
-\begin{equation} S_s(n) = 1-(1-\phi_s)\exp\left(-\theta\,\frac{h\,n}{D_s}\right), \end{equation}
-where $h=7$ productive hours for each operator and $\theta=1.4$. The unmet hours are $U_s(n)=\mathbb{E}\,[D_s(1-S_s(n))]$ with a standard deviation of demand of 25\%. The mean demand is 230, 190, 130 and 90 hours for day, evening, night and weekend. The problem is
-\begin{equation} \min_{n_1,\dots,n_4}\sum_s U_s(n_s)\quad\text{subject to}\quad\sum_s n_s=\val{tot},\; n_s\ge 2. \end{equation}
-Each $U_s$ is convex in $n$, so the greedy method is exact. A complete search gives the same split.
+\section{Data}
+US Customs and Border Protection publishes the passengers, the booths in use and the average wait for each hour \citep{cbpawt}. The study uses one large terminal at each of six airports. The mean wait over all passengers is \val{wait} minutes.
+
+\section{Method}
+For each terminal, the script fits a rising step function from passengers for each booth to the average wait. The fit uses the odd days of the month and the test uses the even days. The schedule gives one number of booths for each hour of the day. An exact dynamic program finds the schedule with the lowest total wait for the booth hours used in 2024. No hour can have more booths than the 95th percentile of the busiest hour. The third schedule gives booths in proportion to the mean passengers.
 
 \section{Results}
-\tab{Four splits of one crew of \val{tot}. Order: day, evening, night, weekend.}{lcc}{
-Split & Crew & Unmet machine hours a day\\\midrule
-Today & \val{now} & \val{u0}\\
-In proportion to demand & \val{prop} & \val{uprop}\\
-Best & \val{best} & \val{u1}}
+\tab{Observed wait, load, and estimated wait on the test days (minutes).}{lccccc}{
+Terminal & Observed & Passengers per booth & As used & Moved & Saved (\%)\\\midrule
+\rows{rowsT}}
 
-\subsection{Marginal value}
-The value of one more operator is \val{mv_day} hours a day on days, \val{mv_eve} on evenings, \val{mv_nig} on nights and \val{mv_wkd} on weekends. Any split with unequal marginal values can be improved: move a person from the lowest to the highest. The next hire belongs to the night shift, if the present split stays.
+\subsection{A small gain}
+The moved schedule saves \val{cut}\% of the wait on the test days, about \val{sec} seconds for each passenger. On the days that were used to fit, it saves \val{in_cut}\%. Between the terminals the saving is from \val{cmin} to \val{cmax}\% (Table~\ref{tab}).
 
-\subsection{Size of the gain}
-The best split decreases the unmet hours from \val{u0} to \val{u1} (Table~\ref{tab}). The curve is flat near the optimum, so the split in proportion to demand is as good in practice. This is useful. A plant can explain a proportional rule on a card and can apply it without this model.
+\subsection{The simple rule is as good}
+Booths in proportion to passengers give \val{pro} minutes, also a saving of \val{cutp}\%. The best schedule for one terminal jumps from hour to hour (Figure~\ref{fig}), and no manager could run it.
 
-\subsection{Weak data are sufficient}
-The parameter $\theta$ must come from records, and a crew that hardly changes gives little information. With 25 days for each shift, the 90\% range of the estimate is \val{lo_s} to \val{hi_s} for a true value of 1.4. The plan from these weak estimates still gives a mean of \val{ul_s} unmet hours, equal to the best. The estimate is poor and the decision is good. A plan for the total crew would not have this property, because it needs the level of the curve and not only its shape.
+\subsection{Why the gain is small}
+The booths already move with the passengers: the correlation is \val{corb} on average. The load for each booth explains only a part of the wait, with a correlation of \val{cor}. The remainder comes from facts that the hourly schedule cannot see, such as several flights that land together.
 
-\fig{Left: unmet machine hours against crew. The dots are the present crews. Right: the present split and the best split.}
+\fig{Left: booths by hour at the first terminal. Right: the estimated wait with the hours used in 2024 (gray) and with the moved hours (blue).}
 
 \section{Discussion}
-The first step is to stop the drift: send the next hires to the shift with the largest marginal value. No person must change shift for this. The second step is to look at what remains. After the best split, \val{u1} hours a day are still unmet. More crew, more machines for each operator, or more work that runs without a person can remove them. The split cannot.
+This is a negative result, and a useful one. The first idea for a long line is a better roster. Here the roster was already good, and the search for a better one paid almost nothing. A test like this takes a day and can save a long project. The next place to look is the variation inside the hour and from day to day: a small group that moves when a flight is early or late.
 
 \section{Limits}
-The service curve is an assumption about form. Real crews have different skills, and one certificate can decide which machine runs. The model leaves out overtime, shift premiums, fatigue and the wish of people to work days. Those can be larger than a gain of \val{cut}\%. The demand of a shift is also not fixed, because planners send work to the shift that has the crew. A plant should test the marginal value with one move and measure the shift before and after it.
+The estimate comes from a model and not from a trial. The booths in the record are the ones in use, so the staff on duty can be more. An hour with a long line can lead to more open booths, which hides a part of the effect of the booths. The model uses the average hour of the year and ignores the line that one hour leaves to the next.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the Airport Wait Times record of US Customs and Border Protection for 2024 \citep{cbpawt}. It is a work of the US government.}
 \end{document}

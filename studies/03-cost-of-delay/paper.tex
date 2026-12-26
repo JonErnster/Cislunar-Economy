@@ -2,49 +2,50 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{03}{What a Day of Waiting Costs}{Rank blocked jobs by the cost of delay and compare that rank with age}{cost of delay, constraint, work in process, priority rules}
+\studyhead{03}{What a Day of Waiting Costs}{Rank late projects by money or by age: 1,488 New York City capital projects}{cost of delay, priority rules, capital projects}
 \begin{abstract}
-Jobs that wait for an answer are often served in order of age. This paper prices one more day of waiting for each job and ranks the jobs by that price. The price has two parts: the cost to hold the inventory, and the expected cost if the job starves the constraint of the plant. In a synthetic queue with \val{wip} waiting jobs and twelve service slots a week, the oldest-first rank costs \$\val{age_tot} thousand a week. A rank by the full cost of delay costs \$\val{full_tot} thousand, which is \val{gain}\% less with the same slots. A simple two-tier rule, constraint feeders first, gets \val{tierkeep}\% of that gain. The result stays when the estimated risk is wrong by a factor of about three: the gain is still \val{gainerr}\%.
+Teams with more late jobs than hours often start with the oldest one. This study compares that habit with a list ordered by money, on \val{n} active capital projects of New York City. Between September 2024 and September 2025 the forecast completion date of \val{slip_any}\% of them moved later. The cost of a delay is measured in dollar-days: budget times days of slip. The first 10\% of a list ordered by budget holds \val{money10}\% of all dollar-days. The first 10\% of a list ordered by age holds \val{age10}\%. Age had no link to the slip that followed.
 \end{abstract}
-\keywords{cost of delay, constraint, work in process, priority rules}
+\keywords{cost of delay, priority rules, capital projects}
 
 \section{Question}
-A support group answers questions, approves changes and releases holds. Its queue is longer than its capacity. Which job must go first? Age is fair and easy to see. The value of the part is easy to find. Neither is the cost of one more day. This paper asks how much the choice of rank costs, and how good the input data must be before a better rank is worth the effort.
+If a team can look at one project in ten this month, which list finds the delays that cost the most?
 
 \section{Related work}
-The survey of Panwalkar and Iskander lists more than one hundred dispatch rules, and many of them use time and not money \citep{panwalkar1977}. Cobham showed that a priority order changes the wait of each class and that the total depends on the order \citep{cobham1954}. The idea that a lost hour at the constraint has the value of the whole plant, while a lost hour elsewhere has almost none, is standard in factory physics \citep{hopp2011}.
+Priority rules have a long history in scheduling, and no rule wins on every goal \citep{panwalkar1977}. First come, first served is fair to the jobs and blind to their cost. A rule that ranks by the value of the next hour is optimal in several allocation problems \citep{fox1966}.
 
-\section{Model}
-Forty jobs a week arrive. A job of value $V$ has a carrying cost for each day of
-\begin{equation} c = \frac{V r}{365} + p\,T, \end{equation}
-where $r=20\%$ is the holding rate for a year, $p$ is the chance that one more day of wait stops the constraint for a day, and $T=\$150{,}000$ is the margin that a constraint day earns. Thirty-five percent of the jobs feed the constraint. For those, $p$ is lognormal with a median of $4\times10^{-5}$. For the others, $p=0$. Job values are lognormal with a median of \$6,000. A job can also resolve without service, after a random number of weeks. The group serves twelve jobs a week. The simulation runs for 130 weeks, removes the first 26, and repeats with twelve seeds.
+\section{Data}
+The dashboard lists each large city project with its budget, phase and forecast dates, in several reports a year \citep{nyccapital}. The study takes the projects that were in design, procurement or construction in the report of September 2024 and that also appear in September 2025. There are \val{n} of them, with a total budget of \$\val{bud} billion and a median of \$\val{med} million. The median age since the start of design or construction is \val{age} years.
+
+\section{Method}
+The slip is the number of days that the forecast completion date moved later in the 12 months. An earlier date counts as zero. The cost of delay for a project is its budget multiplied by its slip. The lists by age and by budget use only facts from September 2024. Two more lists use facts that nobody knew until a year later, and show the best possible result. The intervals come from 2,000 resamples of the projects.
 
 \section{Results}
-\tab{Cost of delay in \$ thousand a week, for the same arrivals and the same twelve slots.}{lccc}{
-Rank & Carrying & Constraint & Total\\\midrule
-Oldest first & \val{age_carry} & \val{age_stop} & \val{age_tot}\\
-Random & \val{random_carry} & \val{random_stop} & \val{random_tot}\\
-Carrying cost & \val{carry_carry} & \val{carry_stop} & \val{carry_tot}\\
-Constraint feeders first, then carrying cost & \val{tier_carry} & \val{tier_stop} & \val{tier_tot}\\
-Full cost of delay & \val{full_carry} & \val{full_stop} & \val{full_tot}}
+\tab{Share of all dollar-days on the first part of each list (\%).}{lcc}{
+Order of the list & First 10\% & First 20\%\\\midrule
+Oldest first & \val{age10} & \val{age20}\\
+Largest budget first & \val{money10} & \val{money20}\\
+Longest slip first (known after the year) & \val{slip10} & \val{slip20}\\
+Highest cost first (known after the year) & \val{best10} & \val{best20}}
 
-Oldest first is no better than a random order (Table~\ref{tab}). Age has no relation to cost in this queue, so it cannot help. A rank by carrying cost removes \val{gaincarry}\% of the total and leaves the constraint part almost unchanged. The two-tier rule does the opposite. The full rank reduces both parts. Across the twelve seeds, its gain over oldest first is between \val{gmin} and \val{gmax}\%.
+\subsection{Money finds the cost}
+The first tenth of the budget list holds \val{money10}\% of the dollar-days, with an interval of \val{money_lo} to \val{money_hi}\%. For the age list it is \val{age10}\%, with an interval of \val{age_lo} to \val{age_hi}\%. A random order gives 10\% on average.
 
-\subsection{Break-even}
-A feeder job must go before another job of value $V$ when $p > V r/(365\,T)$. For a job of median value the threshold is 1 in \val{be_med}. For a job of \$100,000 it is 1 in \val{be_big}. A very small daily risk at the constraint outweighs most inventory. This is why a crude tier works well.
+\subsection{Age says nothing about the next slip}
+The rank correlation between age and slip is \val{cor_age}. The oldest tenth slipped by \val{old_slip} days on average and the others by \val{rest_slip} days.
 
-\subsection{Bad inputs}
-Nobody knows $p$ precisely. The last test multiplies each $p$ by a lognormal error with a scale of $\ln 3$ and ranks on the wrong values. The cost uses the true values. The gain falls from \val{gain} to \val{gainerr}\%. The rank needs only the correct order of magnitude.
+\subsection{The year before}
+The same test from September 2023 to September 2024 has \val{n2} projects. It gives \val{money2}\% for the budget list and \val{age2}\% for the age list.
 
-\fig{Left: the same slots with a different order. Right: the daily stop probability at which a feeder job goes before a job of the given value.}
+\fig{Left: the share of dollar-days that each list finds. Right: the first 10\% of each list.}
 
 \section{Discussion}
-A group can apply this in steps. First, mark each waiting job that feeds the constraint within the next few weeks. Second, sort within each tier by value times holding rate. Third, replace the tier with a rough probability of three levels when the data permit it. Report the total as one number: at the start of a week, how much does this queue cost each day? In the example, the inventory alone is \$\val{wipv} million and costs \$\val{wipday} a day.
+The result has a simple cause. Budgets are very unequal: the largest tenth of the projects holds \val{m10}\% of the money. A list by budget finds large costs even with no skill in the forecast of delays. This is good news for a team with no model. One column is sufficient.
 
-Age still has a use. A maximum age prevents a job of low cost that waits forever. That is a promise to a customer and not a cost argument, and it is better to state it as such.
+A list by money leaves the small old jobs at the bottom for a long time. A second rule can protect them, for example one place in five for the oldest job.
 
 \section{Limits}
-The value of a constraint day and the holding rate are inputs that a finance group must supply. The model treats each stop risk as independent and constant in time. In practice the risk rises when the buffer at the constraint becomes small, so a rank with the buffer as an input would do better. A job also has a promise date, and the model does not price a late delivery. The service time is equal for all jobs. If service times are different, divide the cost of delay by the service time.
+Dollar-days are a rough price. A school and a storage building with the same budget do not cost the public the same for each day of delay, and the measure gives large budgets an advantage by its definition. The slip compares two forecasts and not the real completion. Projects that finished or left the report in the year are not in the test. A large project can also be harder to help than a small one.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the Capital Projects Dashboard of the New York City Mayor's Office of Operations, dataset fb86-vt7u \citep{nyccapital}, under the terms of use of NYC Open Data.}
 \end{document}

@@ -2,68 +2,58 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{20}{Why Work Waits}{A short card that finds the cause of idle time}{lead time, waiting time, diagnosis, workload control, job shop}
+\studyhead{20}{Why Work Waits}{225 real shop orders, and what the next machine did while they waited}{lead time, waiting time, job shop, process mining}
 \begin{abstract}
-A job in a shop waits for most of its lead time. The share is easy to compute and often appears on a slide. This paper shows that it does not help to choose a remedy. Four synthetic shops with four different main causes of waiting all have an idle share of \val{idle1}\%. A card with five simple measures from completed jobs separates them. With 20 jobs the card names the correct cause in \val{acc20}\% of the cases, with 50 jobs in \val{acc50}\% and with 200 jobs in \val{acc200}\%. The choice has value: a remedy for the correct cause cuts the lead time by \val{right}\%, and the same effort on a random cause cuts it by \val{rand}\%.
+An order in a shop waits for most of its lead time, and the usual explanation is a busy machine. This study tests that explanation on the log of a real machine shop with \val{cases} orders and \val{rows} work records. Nobody worked on the orders during \val{idle}\% of their lead time. The next station was busy during only \val{busy}\% of that wait. It was free, in a running shop, during \val{free}\%. The rest passed between two runs on the same machine (\val{same}\%) or when no machine in the shop ran (\val{closed}\%). The most used machine, in use \val{busiest}\% of the time, holds \val{busiest_w}\% of the wait.
 \end{abstract}
-\keywords{lead time, waiting time, diagnosis, workload control, job shop}
+\keywords{lead time, waiting time, job shop, process mining}
 
 \section{Question}
-A team learns that its jobs are idle for three quarters of the time. The usual next step is a program that somebody liked at another plant: smaller batches, a limit on open jobs, a vendor meeting or a new schedule. Each of these acts on one cause of waiting. This paper asks if the causes can be separated with data that a shop already has, and how many jobs are necessary.
+What did the next station do while an order waited for it?
 
 \section{Related work}
-Kingman's formula explains why a busy and variable resource has a queue \citep{kingman1961}. Workload control explains the wait of jobs that were released too early \citep{land1998}. Factory physics gives the full list of the parts of lead time \citep{hopp2011}. The literature is rich in remedies for each cause and poor in short tests that choose between them.
+Queue theory explains the wait at a busy machine \citep{kingman1961}. Workload control explains the wait of orders that a shop releases too early \citep{land1998}. Factory physics lists the other parts of lead time: batches, moves and parts that wait for each other \citep{hopp2011}. Few public studies measure the parts on real orders.
 
-\section{The four causes}
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Interference.} The job waits because other types of jobs use the same machines.
-\item \textbf{Early release.} The job was sent to the floor before a machine could take it.
-\item \textbf{Hand-off.} The job waits before or after a step outside the shop.
-\item \textbf{Inside queue.} The job waits in the normal queue of its own type of work.
-\end{itemize}
+\section{Data}
+The log comes from a manufacturer of machined parts and covers \val{days} days from January 2012 \citep{levy2014}. It has \val{raw} records of \val{machines} stations. After removal of exact copies and records with no duration, \val{rows} remain.
 
 \section{Method}
-Each synthetic shop has one dominant cause that holds 50 to 70\% of the wait. The other three share the remainder at random. The wait of a job is a sum of four gamma variables. For a sample of $n$ completed jobs, the card has five lines:
-\begin{enumerate}\setlength{\itemsep}{0pt}
-\item idle time divided by lead time;
-\item the share of the wait during which another job type used the machine;
-\item the median wait before the first step, divided by the median lead time;
-\item one minus the mean lead time of jobs with no hand-off, divided by that of jobs with one;
-\item the idle share of the jobs with no hand-off.
-\end{enumerate}
-Lines 2, 3 and 4 are scores for the first three causes. The score of the inside queue is
-\begin{equation} s_4 = \max\{0,\;1-s_1-s_2-s_3\}. \end{equation}
-The card names the cause with the highest score. The test uses 2,000 shops for each sample size.
+A gap is a period in which no station works on an order between its first start and its last end. The script finds \val{gaps} gaps. For each hour of a gap it looks at the station of the next step and puts the hour in one of four groups:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Busy:} the next station works on another order.
+\item \textbf{Free:} the next station does nothing, and another station in the shop runs.
+\item \textbf{Between runs:} the next step is on the same station as the last one.
+\item \textbf{Closed:} no station in the shop runs.
+\end{itemize}
+The 95\% intervals come from 2,000 resamples of the orders.
 
 \section{Results}
-\tab{The idle share and the hit rate of the card for each true cause, with 200 jobs.}{lcc}{
-True main cause & Idle share of lead time (\%) & Card names it (\%)\\\midrule
-Interference & \val{idle1} & \val{rec1}\\
-Early release & \val{idle2} & \val{rec2}\\
-Hand-off & \val{idle3} & \val{rec3}\\
-Inside queue & \val{idle4} & \val{rec4}}
+\tab{Where the waiting time went.}{lcc}{
+While the order waited & Share of the wait (\%) & 95\% interval\\\midrule
+The next station was free & \val{free} & \val{free_lo} to \val{free_hi}\\
+The next station was busy & \val{busy} & \val{busy_lo} to \val{busy_hi}\\
+Between two runs on one station & \val{same} & \val{same_lo} to \val{same_hi}\\
+The shop was closed & \val{closed} & \val{closed_lo} to \val{closed_hi}}
 
-\subsection{The idle share is not a diagnosis}
-The idle share is the same for all four causes (Table~\ref{tab}), because the model gives each cause the same range of total wait. A real shop has no rule that prevents this. From shop to shop it moves between \val{idmin} and \val{idmax}\%, and this movement says nothing about the cause.
+\subsection{A free station is the usual case}
+For each hour of wait at a busy station there are three hours at a free one (Table~\ref{tab}).
 
-\subsection{Fifty jobs are a good start}
-With 20 jobs the card is correct in three of four cases. With 50 jobs it is correct in \val{acc50}\%. Most shops can collect 50 completed jobs from their records in one afternoon.
+\subsection{A few long gaps hold the wait}
+The longest tenth of the gaps holds \val{top10}\% of the waiting time. The \val{over24} gaps longer than a day hold \val{over24_t}\%. The median gap is \val{gap_med} minutes.
 
-\subsection{Faster machines}
-At an idle share of \val{idle}\%, a cut of 30\% in the machine time gives \val{cut_touch}\% less lead time. A cut of 30\% in the wait gives \val{cut_wait}\%. The ratio is about \val{ratio} to 1. This part of the slide is correct: the wait is the larger target.
+\subsection{Four stations hold half}
+Four stations hold \val{four}\% of the wait, with lapping (\val{lap}\%) and the quality check (\val{qc}\%) at the top (Figure~\ref{fig}). They are in use \val{lap_u} and \val{qc_u}\% of the active hours.
 
-\subsection{Value of the correct cause}
-A remedy that removes 60\% of the wait of one cause gives \val{right}\% less lead time if it fits the main cause, and \val{rand}\% if the cause is chosen at random.
+\subsection{The size of the prize}
+The median lead time is \val{lead_med} days. If all runs were 30\% faster, the lead time would fall by about \val{cut_touch}\%. If the wait at free stations were 30\% shorter, it would fall by about \val{cut_free}\%.
 
-\fig{Left: the idle share of four shops with four causes. Right: the true cause and the cause that the card names, with 200 jobs.}
+\fig{Left: the waiting time by what the next station did. Right: the eight stations with the most waiting time, by the state of the station.}
 
 \section{Discussion}
-Each cause has its own remedy. For interference, use a priority or reserved hours. For early release, hold the job until a machine can take it. For a hand-off, agree on a time with the other party and give the request before the job is ready. For an inside queue, add hours at the longest queue or make the arrivals more level. A remedy for one cause can make another one worse. A hold at the release, for example, does not help a job that waits for a vendor.
-
-The card is a first look. After it, walk to five of the waiting jobs and ask the people there why each one waits. If the answers do not fit the card, trust the answers.
+A faster machine or a second one acts on the busy part, about one sixth of the wait. The larger part needs a different question: what else was missing? It can be a person, a tool, a program, a complete batch, or a decision on what to do next. The log does not record it, and most shops do not record it either. One new field, the reason that a free station does not start a waiting order, would show more than a new dashboard.
 
 \section{Limits}
-The high hit rate has a simple reason: the card was made for the same family of shops that tests it. Real shops have two main causes at a time, records with gaps, and hand-offs that do not appear as a step. Expect a lower rate. The line for interference is the most difficult to measure, since it needs the job type on each machine at each hour. The next test should compare the card with the judgment of experienced supervisors on real jobs.
+One shop and three months cannot stand for all shops. A free station is free in the log only: a setup, a repair or an operator at another machine is not visible, so the share is an upper limit. The log can miss orders that used the same stations. An order that nobody wanted soon can wait for a good reason. The last two results assume that the other times stay the same.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the event log Production Analysis with Process Mining Technology by D. Levy \citep{levy2014}, under the 4TU General Terms of Use. This study leaves out the codes of the workers.}
 \end{document}

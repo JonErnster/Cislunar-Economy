@@ -1,10 +1,11 @@
 """Shared helpers for the study scripts. numpy and matplotlib only."""
-import json, os
+import csv, json, os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+RAW = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_data")
 BLUE, ORANGE, AQUA, GRAY = "#2a78d6", "#eb6834", "#1baf7a", "#8a8984"
 INK, INK2 = "#0b0b0b", "#52514e"
 plt.rcParams.update({
@@ -24,6 +25,11 @@ class Study:
 
     def put(self, key, value, fmt=None):
         self.v[key] = format(value, fmt) if fmt else str(value)
+
+    def data(self, header, rows):
+        """Save the small table behind the figure, so a reader can use it without the raw files."""
+        with open(os.path.join(self.dir, "figure_data.csv"), "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows([header] + [[f"{x:.6g}" if isinstance(x, (float, np.floating)) else x for x in r] for r in rows])
 
     def save(self, fig=None):
         with open(os.path.join(self.dir, "values.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -69,3 +75,9 @@ def auc(score, y):
         r[o[i:j + 1]] = (i + j) / 2 + 1; i = j + 1
     n1 = y.sum(); n0 = len(y) - n1
     return (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
+
+
+def boot(x, f, n=2000, seed=1):
+    """95% interval of f from resamples of the real records in x (rows)."""
+    g = np.random.default_rng(seed); x = np.asarray(x)
+    return np.quantile([f(x[g.integers(0, len(x), len(x))]) for _ in range(n)], [.025, .975])

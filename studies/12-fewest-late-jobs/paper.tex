@@ -2,56 +2,48 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{12}{Fewest Late Jobs}{The Moore--Hodgson rule from one machine to a full shop, and its price}{scheduling, late jobs, Moore--Hodgson algorithm, dispatch rules, tardiness}
+\studyhead{12}{Fewest Late Jobs}{The Moore--Hodgson rule on 475 real tasks with real due dates}{scheduling, due dates, Moore--Hodgson, software tasks}
 \begin{abstract}
-If a queue cannot finish each job on time, which jobs must be late? For one machine the Moore--Hodgson algorithm gives the smallest possible number of late jobs. This paper checks an implementation against a complete search, applies the rule to each queue of a simulated job shop, and measures the price. The algorithm is optimal in \val{opt} of 200 small problems. On one queue of 25 jobs it leaves \val{one_mh} jobs late against \val{one_fifo} for first in, first out. In a full shop it decreases the late share from \val{fifo} to \val{mh}\%. The price falls on the jobs that it gives up: their mean lateness is \val{tard_mh} days against \val{tard_fifo}. A rule that counts late jobs must have a limit that protects the last one.
+The Moore--Hodgson rule gives the smallest possible number of late jobs on one machine when all jobs are known at the start. This study asks what the rule is worth on real tasks. The data is \val{n} tasks from the public issue tracker of the Apache Software Foundation with a due date and logged hours. In reality \val{real_late}\% of them finished after the due date. The study replays \val{queues} real queues with \val{inq} tasks through one worker. At one hour of logged work a day, first come, first served makes \val{fifo}\% of the tasks late, earliest due date \val{edd}\%, shortest first \val{spt}\% and Moore--Hodgson \val{mh}\%. The gain over shortest first is about one point.
 \end{abstract}
-\keywords{scheduling, late jobs, Moore--Hodgson algorithm, dispatch rules, tardiness}
+\keywords{scheduling, due dates, Moore--Hodgson, software tasks}
 
 \section{Question}
-Shops use the order of arrival, the earliest due date, or the voice of the person who calls most often. When the load is too high, each of these spreads the lateness over many jobs. This paper asks how many late jobs a better order can prevent, if the result for one machine survives in a shop with many machines, and who pays.
+How many late tasks can a better order prevent, and what is the price?
 
 \section{Related work}
-Moore published the algorithm in 1968 and credited a simpler form to Hodgson \citep{moore1968}. It is exact for one machine with all jobs present. For a job shop, no simple rule is optimal, and the survey literature compares rules by simulation \citep{panwalkar1977}. Baker showed that the best rule depends on how due dates are set and how tight they are \citep{baker1984}.
+Moore published the rule in 1968 and gives credit to Hodgson for the short form \citep{moore1968}. It takes tasks in order of due date and drops the longest one each time the plan becomes late. Baker compared simple rules in a shop and found that the best one depends on the pressure of the due dates \citep{baker1984}.
+
+\section{Data}
+The tracker is public, and a small part of its issues has a due date and logged work \citep{apachejira}. The study uses the \val{n} finished tasks with a due date on or after the day of creation, from \val{projects} projects. The median task has \val{h_med} hour of logged work and the largest tenth holds \val{h10}\% of all hours. The median time from creation to due date is \val{slack} days.
 
 \section{Method}
-\subsection{One machine}
-Sort the jobs by due date. Add them to the plan one by one. When the last job added is late, remove the longest job in the plan and put it at the end. With processing times $p_j$ and due dates $d_j$, the result minimizes
-\begin{equation} \sum_j U_j,\qquad U_j=\begin{cases}1 & C_j>d_j\\ 0 & \text{otherwise.}\end{cases} \end{equation}
-The first test compares it with all orders of seven jobs in 200 random problems. The second test uses 3,000 queues of 25 jobs in which the due dates cover 1.3 times the total work.
-
-\subsection{Full shop}
-The shop has six work centers and jobs that visit two to five of them. The mean load is 83\%, and \val{entry}\% of the jobs enter after their need date. Each time a machine becomes free, the rule runs on the queue at that machine. The due date of a step is the due date of the job minus the work that remains after the step. Four rules use the same 16 sets of jobs.
+A queue holds the tasks of one project that were due in the same 13 weeks, if there are five or more. This gives \val{queues} queues, the largest with \val{biggest} tasks. Each task enters on its real date of creation, with its real hours and real due date. One worker does a fixed number of logged hours each calendar day. Each time the worker is free, the rule chooses from the tasks that are present. All rules know the hours, which favors the two rules that use them. The intervals come from resamples of the queues.
 
 \section{Results}
-\tab{Four queue rules. The last three columns are for the full shop.}{lcccc}{
-Rule & Late, one queue of 25 & Late (\%) & Mean days late & 98th percentile (days)\\\midrule
-First in, first out & \val{one_fifo} & \val{fifo} & \val{tard_fifo} & \val{p98_fifo}\\
-Earliest due date & \val{one_edd} & \val{edd} & \val{tard_edd} & \val{p98_edd}\\
-Shortest step & \val{one_spt} & \val{spt} & \val{tard_spt} & \val{p98_spt}\\
-Moore--Hodgson & \val{one_mh} & \val{mh} & \val{tard_mh} & \val{p98_mh}}
+\tab{Results at one hour of logged work a day.}{lccc}{
+Rule & Late (\%) & Mean days late & Longest delay (days)\\\midrule
+First come, first served & \val{fifo} & \val{d_fifo} & \val{x_fifo}\\
+Earliest due date & \val{edd} & \val{d_edd} & \val{x_edd}\\
+Shortest first & \val{spt} & \val{d_spt} & \val{x_spt}\\
+Moore--Hodgson & \val{mh} & \val{d_mh} & \val{x_mh}}
 
-\subsection{Fewer late jobs}
-On one machine the rule removes \val{one_gain}\% of the late jobs of the arrival order. In the full shop it removes \val{gain}\% (Table~\ref{tab}). The paired difference is \val{d_fifo} points against arrival order (95\% interval \val{lo_fifo} to \val{hi_fifo}) and \val{d_spt} points against the shortest step (\val{lo_spt} to \val{hi_spt}). Since \val{entry}\% of the jobs were late at entry, the rule is close to the lowest value that is possible.
+\subsection{A small gain}
+Moore--Hodgson saves \val{g_fifo} points against first come (\val{gl_fifo} to \val{gh_fifo}), \val{g_edd} points against earliest due date (\val{gl_edd} to \val{gh_edd}) and \val{g_spt} point against shortest first (\val{gl_spt} to \val{gh_spt}). The order of the rules is similar at each work speed (Figure~\ref{fig}).
 
-\subsection{Earliest due date fails here}
-Earliest due date is the most common advice, and in this shop it is no better than arrival order. It gives the machine to the job with the oldest date. That job is already lost, and the next job becomes late while it runs. The rule is good at another goal: it has the lowest 98th percentile, \val{p98_edd} days.
+\subsection{Speed has more effect than order}
+At a quarter of an hour a day, all rules make more than half of the tasks late. At four hours a day, all of them make about one in ten late. A change of the rule is small against this.
 
 \subsection{The price}
-The jobs that Moore--Hodgson gives up wait for a long time. Their mean lateness is \val{tard_mh} days and the 98th percentile is \val{p98_mh}. The count of late jobs improves and the worst promises become worse.
+The rule reduces the mean delay of the late tasks from \val{d_fifo} to \val{d_mh} days, because large tasks wait and small ones finish. The longest delay rises from \val{x_fifo} to \val{x_mh} days. One large task pays for the others.
 
-\subsection{Bad estimates}
-With an error of a factor of about two in each estimated time, the late share rises from \val{mh} to \val{mh_err}\%. The rule needs the order of the times and not their exact values.
-
-\fig{Left: late jobs in the full shop. Right: how late the late jobs are.}
+\fig{Left: late tasks for each rule against the work speed. Right: the mean delay of the late tasks at one hour a day.}
 
 \section{Discussion}
-The rule turns an implicit choice into a list. The jobs that it removes are the ones that somebody must talk to a customer about today. That is its best use: not as an automatic dispatcher, but as a daily list of the jobs that the shop cannot save without help. A person can then add capacity, divide the job, or agree on a new date.
-
-Two protections are necessary. Give each job a maximum age, after which it goes first. Give a weight to the few jobs whose lateness has a very high cost, because the rule counts each late job as one.
+The theory is correct, and the value on these tasks is small. The cause is in the data: most tasks are short, and new tasks arrive after the plan is made. ``Do the short ones first'' gives almost the full gain and needs no due dates. A team that wants fewer late tasks gets more from more hours or fewer promises. The rule is still useful as a measure: it shows how many late tasks no order can prevent.
 
 \section{Limits}
-The shop has no setups, no transport and one machine at each center. If a setup depends on the sequence, the order of the rule can cost time that this model does not show. The rule sees only the queue at one machine and not the queues that follow. A large part of the jobs enters late in this shop, which makes earliest due date look worse than in a shop with sound dates.
+Tasks with a due date and logged hours are rare in this tracker and are not a random sample. The logged hours can be incomplete. The replay uses one worker for each queue, and the real projects have many. The real late share of \val{real_late}\% comes from the dates in the tracker, and the replay does not try to copy it. The proof of the rule covers one machine and jobs that are all present at the start. Here new tasks arrive, so the rule is only a good guess.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the public issue tracker of the Apache Software Foundation \citep{apachejira}. The study uses dates, due dates and logged hours, and it reports no person.}
 \end{document}

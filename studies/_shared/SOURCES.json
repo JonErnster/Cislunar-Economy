@@ -1,0 +1,1418 @@
+{
+ "brew_formulae.json": {
+  "url": "https://formulae.brew.sh/api/formula.json",
+  "retrieved": "2026-12-26",
+  "bytes": 32904684,
+  "sha256": "088752dccb3d10a6245a8b30fbd93846a9b77dd155ef67ecec1525bdcec23d83"
+ },
+ "brew_installs.json": {
+  "url": "https://formulae.brew.sh/api/analytics/install/90d.json",
+  "retrieved": "2026-12-26",
+  "bytes": 2749214,
+  "sha256": "bdb3de76428ccfb9091e6ce20076fba7d161dc1b19cc8d54cddd8ed4c07bb674"
+ },
+ "brew_requests.json": {
+  "url": "https://formulae.brew.sh/api/analytics/install-on-request/90d.json",
+  "retrieved": "2026-12-26",
+  "bytes": 2680874,
+  "sha256": "13a13654a006ec99c7254a09336fdec94b8b100c7efe54a14c7a944312098e05"
+ },
+ "bts/2024_01.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 27573265,
+  "sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd"
+ },
+ "bts/2024_02.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 25086854,
+  "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a"
+ },
+ "bts/2024_03.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_3.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 29313663,
+  "sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013"
+ },
+ "bts/2024_04.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_4.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 28540589,
+  "sha256": "d8b1e88626a7375d351962917fe5ec132660c1636dc8b91f778627c769e0e15a"
+ },
+ "bts/2024_05.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_5.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 31139902,
+  "sha256": "03e4ae26c2d1247de02d0b9a4d87160f8021718abf475a1421de9c45b7d68b04"
+ },
+ "bts/2024_06.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_6.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 31226761,
+  "sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab"
+ },
+ "bts/2024_07.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_7.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 34427174,
+  "sha256": "4d992fee134137b3fa43094d7e8cf4a8e6feaa6a422cffb4063f1ed6c7f3f731"
+ },
+ "bts/2024_08.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_8.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 30854511,
+  "sha256": "58d651379af90cc44635657e95fe098567ff954046aec21d6d2cd18424a317f9"
+ },
+ "bts/2024_09.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_9.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 28433978,
+  "sha256": "c0df7503b0050ca46099dab1edfffa33464a0a1031ad712c542af6a4ecece24c"
+ },
+ "bts/2024_10.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_10.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 29418453,
+  "sha256": "a417136d6c1663736437dfeeacefa5b93b82e9db322c863c2f57b19bdd3f04fb"
+ },
+ "bts/2024_11.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 28149354,
+  "sha256": "26b6e89e7c1f66163a412380c743c648eb470a9017074de4efbd209f1e09860a"
+ },
+ "bts/2024_12.zip": {
+  "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_12.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 30150370,
+  "sha256": "a324577aa76d1f0aa36239f8010b6b5270fea0ff5ac846177753b76a42c5d01c"
+ },
+ "cbp/A273_2024.json": {
+  "url": "https://awt.cbp.gov/",
+  "retrieved": "2026-12-26",
+  "bytes": 5796746,
+  "sha256": "4a049da5a57643cc7281f86e77aee3bf88e628dfc174a1262ca946a285546bf5"
+ },
+ "cbp/A286_2024.json": {
+  "url": "https://awt.cbp.gov/",
+  "retrieved": "2026-12-26",
+  "bytes": 4368224,
+  "sha256": "fe01b30eaf2ee2ab7993c1925b61bf87a5bbe0861b61d739912e617695951808"
+ },
+ "cbp/A392_2024.json": {
+  "url": "https://awt.cbp.gov/",
+  "retrieved": "2026-12-26",
+  "bytes": 5886665,
+  "sha256": "e6eab4f8fbada2a7eddc6cd5f646972e9dd2675feae1e1f9afadfb92bbcff45a"
+ },
+ "cbp/A471_2024.json": {
+  "url": "https://awt.cbp.gov/",
+  "retrieved": "2026-12-26",
+  "bytes": 6927440,
+  "sha256": "8d8e2d306468e209962a722ae530482ad9fd78841ba399e7fc72ef2b5f97a057"
+ },
+ "cbp/A520_2024.json": {
+  "url": "https://awt.cbp.gov/",
+  "retrieved": "2026-12-26",
+  "bytes": 5334235,
+  "sha256": "f823c9012946cd6796b917efd5468f7663fb03a5cf77aa57d13bfe98e2861013"
+ },
+ "cbp/A557_2024.json": {
+  "url": "https://awt.cbp.gov/",
+  "retrieved": "2026-12-26",
+  "bytes": 4793827,
+  "sha256": "ce2465978d6808cc938312dc88a0f154a579e1e03c667dc03baa417446f8f676"
+ },
+ "cran_history.json": {
+  "url": "https://crandb.r-pkg.org/-/allall",
+  "retrieved": "2026-12-26",
+  "bytes": 31790422,
+  "sha256": "6e9a01c4e4956b8a325ee8f96cea6334feb0cfa1524beb320c7261636903393e"
+ },
+ "ecfr/14_121.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?part=121",
+  "retrieved": "2026-12-26",
+  "bytes": 323574,
+  "sha256": "f55f6715a3a2d726d3d201abf9926e58dd956dbe8b4fcd039a52992246dfe978"
+ },
+ "ecfr/14_21.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?part=21",
+  "retrieved": "2026-12-26",
+  "bytes": 88938,
+  "sha256": "09d2b40767a39a46869322d34ff0c36081fdb1d05a0c829ba498c3059d7a6949"
+ },
+ "ecfr/14_23.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?part=23",
+  "retrieved": "2026-12-26",
+  "bytes": 238863,
+  "sha256": "24c3062511721a92358a4c6fee474948954937d90f99f1ca82aca896433fd7f3"
+ },
+ "ecfr/14_25.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?part=25",
+  "retrieved": "2026-12-26",
+  "bytes": 191835,
+  "sha256": "d0859fb30c028d672bb6500b80f12005fa191793ad96aadb395fc28ce5f65c89"
+ },
+ "ecfr/14_43.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?part=43",
+  "retrieved": "2026-12-26",
+  "bytes": 15929,
+  "sha256": "a7dd901f84cf56c0f2397416e7b639669fcf9fd8b306d995f75094e4b7ab4a09"
+ },
+ "ecfr/14_91.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?part=91",
+  "retrieved": "2026-12-26",
+  "bytes": 254352,
+  "sha256": "33bfd97c4fbf74c9d769f0d2a19f69e6f4b9e865910f78829a395357358704b7"
+ },
+ "ecfr/21_820.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-21.json?part=820",
+  "retrieved": "2026-12-26",
+  "bytes": 18708,
+  "sha256": "0ec96d7bdd21a1553a221e854dc47b45da12ddc033eeb79d153939e6b7adb5e6"
+ },
+ "ecfr/29_1910.json": {
+  "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-29.json?part=1910",
+  "retrieved": "2026-12-26",
+  "bytes": 163631,
+  "sha256": "47ceaefd3955221d009c4320978e6e62ce3bd1f75de535fe080f00c04a00499f"
+ },
+ "fda_510k.zip": {
+  "url": "https://www.accessdata.fda.gov/premarket/ftparea/pmn96cur.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 6985876,
+  "sha256": "cf0b6856784d37038397416b1c98d106da6b7445b979b48914018ffaf0b2c009"
+ },
+ "g17.zip": {
+  "url": "https://www.federalreserve.gov/releases/g17/data/FRB_g17_xml.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 8625953,
+  "sha256": "1e2d22d789e7751461680e48085387886f0404d6f913b704ceb41857fc65865c"
+ },
+ "hadoop_log.txt": {
+  "url": "https://github.com/apache/hadoop",
+  "retrieved": "2026-12-26",
+  "bytes": 28828597,
+  "sha256": "b7bb4275dcf7b59a9132fe62e4d44dc51a4e1101edeb3f4b0fea9b42a52489b9"
+ },
+ "jpl/artemis1.txt": {
+  "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-1023%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40399%27&START_TIME=%272022-11-16+12%3A00%27&STOP_TIME=%272022-12-11+16%3A00%27&STEP_SIZE=%2730m%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+  "retrieved": "2026-12-26",
+  "bytes": 240634,
+  "sha256": "6ff8bc3b053c13341bf15a2b74c2def76cd4956738170560c9f6ec3f9a257db6"
+ },
+ "jpl/butterfly_branchS.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=butterfly&branch=S",
+  "retrieved": "2026-12-26",
+  "bytes": 705808,
+  "sha256": "e79ac8f648b53e9f4aa7c3b5928557d719afd794f018d93a0ab0e42c1839d6ef"
+ },
+ "jpl/capstone.txt": {
+  "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-1176%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40399%27&START_TIME=%272022-11-15%27&STOP_TIME=%272023-05-15%27&STEP_SIZE=%2730m%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+  "retrieved": "2026-12-26",
+  "bytes": 1699236,
+  "sha256": "151d42c8b43a9503104e8bc4ccb4a4325feadd23772c106e7360b5aa5e8bf71e"
+ },
+ "jpl/dro.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=dro",
+  "retrieved": "2026-12-26",
+  "bytes": 2370438,
+  "sha256": "84a04aee48a8a41f506fbc35b3e13bc874aed7b8bcfc27e61b734769d645c030"
+ },
+ "jpl/halo_libr1_branchS.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=halo&libr=1&branch=S",
+  "retrieved": "2026-12-26",
+  "bytes": 1249931,
+  "sha256": "c20263590b9a40405bebfe05f90b9219d0ddaf75e4052fb015fb8792d1358c49"
+ },
+ "jpl/halo_libr2_branchS.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=halo&libr=2&branch=S",
+  "retrieved": "2026-12-26",
+  "bytes": 334366,
+  "sha256": "a450afb013adcccc1fbd0fed60801c4cacf474057c73232f7e18db75030d6c5d"
+ },
+ "jpl/lyapunov_libr1.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=1",
+  "retrieved": "2026-12-26",
+  "bytes": 677630,
+  "sha256": "7398939dd59a6250d2db68e374901ef3fff6941ffa566ef414b30e448062c22b"
+ },
+ "jpl/lyapunov_libr2.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=lyapunov&libr=2",
+  "retrieved": "2026-12-26",
+  "bytes": 937630,
+  "sha256": "4e736d94cfb0d143d3bfd8620c8b7d168eeb8b25b8560b828b1990689e9135f0"
+ },
+ "jpl/moon_artemis1.txt": {
+  "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40399%27&START_TIME=%272022-11-16+12%3A00%27&STOP_TIME=%272022-12-11+16%3A00%27&STEP_SIZE=%2730m%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+  "retrieved": "2026-12-26",
+  "bytes": 240626,
+  "sha256": "aba4e6223216e7e0d4c0fbca29b0b40063d4b4bdee11dbab3203c12b0a6dd41c"
+ },
+ "jpl/moon_capstone.txt": {
+  "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40399%27&START_TIME=%272022-11-15%27&STOP_TIME=%272023-05-15%27&STEP_SIZE=%2730m%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27",
+  "retrieved": "2026-12-26",
+  "bytes": 1699226,
+  "sha256": "f5b62921c16e6930d78859a105b2e77252a8694f87260e6a6c929612097cd988"
+ },
+ "jpl/short_libr4.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=short&libr=4",
+  "retrieved": "2026-12-26",
+  "bytes": 1452666,
+  "sha256": "f1b78d68f01be74804c85cf42e4c363624e6c48f3cf91afc9f80774e7433d38d"
+ },
+ "jpl/vertical_libr1.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=vertical&libr=1",
+  "retrieved": "2026-12-26",
+  "bytes": 1458659,
+  "sha256": "4c0b15d7348a4593f5fa0b95a33bee05ae4a3cc70227abb3f32f3d99d3be3bae"
+ },
+ "jpl/vertical_libr2.json": {
+  "url": "https://ssd-api.jpl.nasa.gov/periodic_orbits.api?sys=earth-moon&family=vertical&libr=2",
+  "retrieved": "2026-12-26",
+  "bytes": 2111065,
+  "sha256": "288cc6e3567447a943a956d32ebd32c6c16e59f5536ec9ddd3d25dd536d863ea"
+ },
+ "mta_cameras.csv": {
+  "url": "https://data.ny.gov/resource/ki2b-sg5y",
+  "retrieved": "2026-12-26",
+  "bytes": 3367,
+  "sha256": "3789b885045b3580f41591bdfd02eb1ed58b88c72b55d2a60898fe308d0dad26"
+ },
+ "mta_speeds.csv": {
+  "url": "https://data.ny.gov/resource/cudb-vcni",
+  "retrieved": "2026-12-26",
+  "bytes": 12400269,
+  "sha256": "c55d2397fff5ef401fb0af659db12faffee4bb91991359b85a28858e5cbe9c08"
+ },
+ "nyc_311_in.csv": {
+  "url": "https://data.cityofnewyork.us/resource/erm2-nwe9",
+  "retrieved": "2026-12-26",
+  "bytes": 153696,
+  "sha256": "980662621a2c8095b001969dc7d9befa2faa35c41e682eeb10fea492af527c92"
+ },
+ "nyc_311_out.csv": {
+  "url": "https://data.cityofnewyork.us/resource/erm2-nwe9",
+  "retrieved": "2026-12-26",
+  "bytes": 136062,
+  "sha256": "433f1120e0ea8fd228d79d4c50fbf2853575ab40a80c6ba5a6d79b188ffcc0db"
+ },
+ "nyc_311_parks_2023.csv": {
+  "url": "https://data.cityofnewyork.us/resource/erm2-nwe9",
+  "retrieved": "2026-12-26",
+  "bytes": 13205348,
+  "sha256": "293b6743ea2a266007ca0306c466afad04566d61447041be6407fe4a60fcd537"
+ },
+ "nyc_311_parks_2024.csv": {
+  "url": "https://data.cityofnewyork.us/resource/erm2-nwe9",
+  "retrieved": "2026-12-26",
+  "bytes": 14280439,
+  "sha256": "04b494bb4e53ac5a2bf3a9fef1a69572b16eec434ba8aa88b338bde9ad7b0054"
+ },
+ "nyc_311_stock.csv": {
+  "url": "https://data.cityofnewyork.us/resource/erm2-nwe9",
+  "retrieved": "2026-12-26",
+  "bytes": 139,
+  "sha256": "b16f539ca619894b2df8f1fae77a156db879c77792b424b29bdf65c69e9b3a8a"
+ },
+ "nyc_311_types_2024.csv": {
+  "url": "https://data.cityofnewyork.us/resource/erm2-nwe9",
+  "retrieved": "2026-12-26",
+  "bytes": 9457,
+  "sha256": "81781276ebacb57961ace7923a5bba769528c1dfca588f414486d1394fb1e636"
+ },
+ "nyc_capital.csv": {
+  "url": "https://data.cityofnewyork.us/resource/fb86-vt7u",
+  "retrieved": "2026-12-26",
+  "bytes": 22466282,
+  "sha256": "fbf1c4dbb98c9041a29f17c00840330ec736e4b7e414a1e1ba55c876eafbd3a5"
+ },
+ "nyc_capital_schedule.csv": {
+  "url": "https://data.cityofnewyork.us/resource/95tx-snak",
+  "retrieved": "2026-12-26",
+  "bytes": 3335220,
+  "sha256": "318f58199d5e793309db5e0a17bcd75f042ec6d2753854fea70535d626c4e450"
+ },
+ "nyc_crash_months.csv": {
+  "url": "https://data.cityofnewyork.us/resource/h9gi-nx95",
+  "retrieved": "2026-12-26",
+  "bytes": 2368140,
+  "sha256": "10e4501819a0b1b40405221c4a54723bda8e1db9af2202e85be742b9d3a5fdbb"
+ },
+ "nyc_crashes.csv": {
+  "url": "https://data.cityofnewyork.us/resource/h9gi-nx95",
+  "retrieved": "2026-12-26",
+  "bytes": 19011415,
+  "sha256": "7c833ebe21846096df63a24d1abc50eff7558af922cd227b7700333077279d66"
+ },
+ "nyc_ems_2024.csv": {
+  "url": "https://data.cityofnewyork.us/resource/76xm-jjuj",
+  "retrieved": "2026-12-26",
+  "bytes": 3423574,
+  "sha256": "02086e0ca50be514fb0acc219a9abb3ebae8c05498b5165e455a987d407395fb"
+ },
+ "nyc_restaurants.csv": {
+  "url": "https://data.cityofnewyork.us/resource/43nn-pn8j",
+  "retrieved": "2026-12-26",
+  "bytes": 74822143,
+  "sha256": "9461b22c493cebd0dd38872a6d5303811735203c3e2ca7caa73aa900d2957bee"
+ },
+ "production.zip": {
+  "url": "https://data.4tu.nl/file/67d71073-7ece-4455-9840-9d48ee480160/68a909ed-ea0c-4e30-841a-4bce336e8e8c",
+  "retrieved": "2026-12-26",
+  "bytes": 1442577,
+  "sha256": "b3a43f457393bc9dd0c616db189d01aa55e823f202cc8ce0cd537572840644cf"
+ },
+ "qpc/2020q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2020/2020-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 57042,
+  "sha256": "619a351a8ae7c39139bab23b3248e41a3476c9674a4fa39b782f31b49e1af022"
+ },
+ "qpc/2020q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2020/2020-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 56556,
+  "sha256": "3332e6806f6ed8984d71ee3fe2d6c43eeb77c81f4169122f01ed149dd9634ed8"
+ },
+ "qpc/2020q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2020/2020-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 56821,
+  "sha256": "475f44c9646d6f848d79e709865255d6bc6724e89352e0848f58e3e39fad0690"
+ },
+ "qpc/2021q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2021/2021-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 55770,
+  "sha256": "12041e4838bfb5a32359d157da7e6b809cd1766bbbbd8f072a357c0d385211da"
+ },
+ "qpc/2021q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2021/2021-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 55787,
+  "sha256": "78a41ac01edb07cd9cf324ceea54a20ebd9e0f54ee6aa4cceb55f9fc0c1eecfb"
+ },
+ "qpc/2021q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2021/2021-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 55775,
+  "sha256": "a05f65181272e214119f0484fdd7a6fe5b372a542ff15589b4b0b6911a8ee1f2"
+ },
+ "qpc/2021q4.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2021/2021-qtr-table-final-q4.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 56150,
+  "sha256": "9aea91be7be18e526ccadca671e8221eccea10b9abdc43230dfaabc3678c1654"
+ },
+ "qpc/2022q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2022/2022-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 55445,
+  "sha256": "a67a278bdab928227dcc006e0c0c94a0f1555c0f18a915d90ae90d56c542be41"
+ },
+ "qpc/2022q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2022/2022-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 58111,
+  "sha256": "34d50fc8963edb34ade784c918b6d17083ac6a5965c8cf43a23de80a987333eb"
+ },
+ "qpc/2022q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2022/2022-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 59759,
+  "sha256": "fc630bccf8e91e7d53d2feb8e1cc5b63fc9bbdd46c6d95519a4fd5318badd445"
+ },
+ "qpc/2022q4.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2022/2022-qtr-table-final-q4.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60300,
+  "sha256": "ac8bfbb7aa685a8aad0e2433a1a07409eccb946c1c231ac8682e0f36d4767edb"
+ },
+ "qpc/2023q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2023/2023-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60178,
+  "sha256": "321d42d8f89601369026bf14f3fe3bd216108de532ed3c6877b2ae64a5f13f4a"
+ },
+ "qpc/2023q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2023/2023-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60537,
+  "sha256": "77ab7c8ef1e602e5b30107be0c55840e61f825ea15c0ef2a0108276043fffab3"
+ },
+ "qpc/2023q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2023/2023-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60457,
+  "sha256": "6047f6ea93db200b12306b184acf186a3d1747c821c273824a7747669452eb67"
+ },
+ "qpc/2024q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2024/2024-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 52414,
+  "sha256": "f66f7c41bd5029c8ee97babbc2e040be39c6a90908deb3165d9ebd5915634dd1"
+ },
+ "qpc/2024q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2024/2024-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60551,
+  "sha256": "313636d43444eec93512ca977c8db72a77d1cde21e98c6216ed8c45fb06f684b"
+ },
+ "qpc/2024q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2024/2024-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60531,
+  "sha256": "def1c869d242083fda0a6455d089acb3997a941d3935a19472fe012545e740cc"
+ },
+ "qpc/2024q4.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2024/2024-qtr-table-final-q4.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60028,
+  "sha256": "078ee9ad63502856732e580c8bbcd60faf3c9f5b09c58d16cfeaf85b52c41953"
+ },
+ "qpc/2025q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2025/2025-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 61134,
+  "sha256": "4ef9dbcffe0d4ea7db850a127e7d781798b73f76ea7ba9f8154d6751f10d5974"
+ },
+ "qpc/2025q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2025/2025-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 61860,
+  "sha256": "7425c8cd36ae505ba8f587baca414ad7b96b443616a300f71496e93a67a318d3"
+ },
+ "qpc/2025q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2025/2025-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 60999,
+  "sha256": "befd009c6bb914eb5e1f671738250f29c9b70f8f597d23b8b778c8d425ecd05f"
+ },
+ "qpc/2025q4.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2025/2025-qtr-table-final-q4.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 61248,
+  "sha256": "4e9000fb79ef8631910d2666a48899b10d3bbf908bf65decaef13fc4a4410bd1"
+ },
+ "qpc/2026q1.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2026/2026-qtr-table-final-q1.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 64582,
+  "sha256": "11f56c0124f4ba151f20ecb16038bbb02fa6db69030c0cc42b3285fdea32f027"
+ },
+ "qpc/2026q2.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2026/2026-qtr-table-final-q2.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 64760,
+  "sha256": "72ba72754e0a6ec2f41ac3d764889ba8628884d005162cd19b1092e12f59b6fa"
+ },
+ "qpc/2026q3.xlsx": {
+  "url": "https://www2.census.gov/programs-surveys/qpc/tables/2026/2026-qtr-table-final-q3.xlsx",
+  "retrieved": "2026-12-26",
+  "bytes": 65679,
+  "sha256": "c97a27ed6ffe18c8035aada6c7601cd4979df99c0624916410ff003ef9f967f8"
+ },
+ "secom.zip": {
+  "url": "https://archive.ics.uci.edu/static/public/179/secom.zip",
+  "retrieved": "2026-12-26",
+  "bytes": 1964989,
+  "sha256": "eea568baf3c2229096d7d294cf0b096b5502bd96d92c0b80a65b84714059be8e"
+ },
+ "social.csv": {
+  "url": "https://raw.githubusercontent.com/kosukeimai/qss/master/CAUSALITY/social.csv",
+  "retrieved": "2026-12-26",
+  "bytes": 9137184,
+  "sha256": "377d33fbd5f406c56d1df33e6a952f7f1e229d05df87d02f2e341e783ac4931c"
+ },
+ "webcast/ABS-2A/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/ABS-2A/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 42138,
+  "sha256": "091d143ccffdc2ce7403e58d9dc11722b4afcb8e1d18a01f99efe204868016ae"
+ },
+ "webcast/ABS-2A/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/ABS-2A/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "cf591d9bc11190d70e4fe6d32cb5e5f592994d9645a2a3c955518cc6056a5bca"
+ },
+ "webcast/ABS-2A/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/ABS-2A/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 795150,
+  "sha256": "38dfdbc4022bd0f56236790bd14b0b6175976453be3be676d94fdb8f37784c38"
+ },
+ "webcast/Bangabandhu-1/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Bangabandhu-1/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 36827,
+  "sha256": "e107fa03d0ceaabd66d7ada59acd45903fc3b3bd0edbc7a25d2d6cc73805f325"
+ },
+ "webcast/Bangabandhu-1/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Bangabandhu-1/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "b98a0af6cc62a16e0579fc0c0fb4f97746d5707fc9e4cc59ad76e87fb7d6911e"
+ },
+ "webcast/Bangabandhu-1/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Bangabandhu-1/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 612724,
+  "sha256": "457c91b19e6c36db49e4b8adae0dbc216ebe33c44fe1da70db211be7c524e435"
+ },
+ "webcast/BulgariaSat-1/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/BulgariaSat-1/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 33134,
+  "sha256": "590749041f616474c9500238fc3c6dae1fe960b8e052cf68ca8bf171652d12af"
+ },
+ "webcast/BulgariaSat-1/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/BulgariaSat-1/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 280,
+  "sha256": "eb5afc16a78fd62e1a6fbb8b20e7b88999b992c201ad5c89e73eafd5a899aa67"
+ },
+ "webcast/BulgariaSat-1/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/BulgariaSat-1/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 304196,
+  "sha256": "c2d6349c8acf5934d44b546c7d1c328953898dec6652eead318d2212827d211d"
+ },
+ "webcast/BulgariaSat-1/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/BulgariaSat-1/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 464800,
+  "sha256": "9be34bda717e17d3a6dfb9aa9cb6d2ef251cd94b2dfbc0ceff7bb942939d7347"
+ },
+ "webcast/DM-1/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/DM-1/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 40823,
+  "sha256": "4706cdb7ba38bee81b4d0488137fdea2da7454264b51e33ad6ee178d25d70d3f"
+ },
+ "webcast/DM-1/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/DM-1/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "51e3d17abd67634843320c6dcb558c099278accc314e1a7b3c785f1dde49ae8b"
+ },
+ "webcast/DM-1/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/DM-1/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 375824,
+  "sha256": "16777c29bd0a0d1b7c18e7463283070eb08ca34df2619cefdaeb10f49fac5f50"
+ },
+ "webcast/EchoStar 23/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/EchoStar%2023/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39647,
+  "sha256": "042df02affb138b13636b38444f4baa71f7a942045d10707f0f32d9590b703f2"
+ },
+ "webcast/EchoStar 23/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/EchoStar%2023/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "e1780f5d79da076d5ba7eff003510599840cd80ee0b9249571bd90a113e223b2"
+ },
+ "webcast/EchoStar 23/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/EchoStar%2023/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 504256,
+  "sha256": "a62835c888848dcf71050c9bbf04da4826e8f0ea90c7cec78117e336527a8c83"
+ },
+ "webcast/Eshail 2/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Eshail%202/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 35525,
+  "sha256": "6edd122966abc4a8fb99e8fdf99951d2497ebe739b86a60fbeeef1c5e56d14f8"
+ },
+ "webcast/Eshail 2/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Eshail%202/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "893dbdaa977b791110837ece25d98f8f7daa782dba2e3ed3c1d9429aa5510eb7"
+ },
+ "webcast/Eshail 2/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Eshail%202/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 11063,
+  "sha256": "b212571ac57e9cc34259792da15daef382f0ebf8f5fb2f67cc138f99cea47482"
+ },
+ "webcast/Eshail 2/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Eshail%202/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 601926,
+  "sha256": "9bf5f59fd44110e1f8e5029c67fe1a7eb9e02a24fcaf1e024b786321e3be4d32"
+ },
+ "webcast/Falcon Heavy Demo 1/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Falcon%20Heavy%20Demo%201/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39190,
+  "sha256": "703310a5e5431318cfd7c105aabb70791530c93dbb14385622eaefd60864d5ee"
+ },
+ "webcast/Falcon Heavy Demo 1/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Falcon%20Heavy%20Demo%201/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "d74b2165c6d9d48ca235cccf9c23ced38f02aae8503d74e2fd493734de5382ef"
+ },
+ "webcast/Falcon Heavy Demo 1/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Falcon%20Heavy%20Demo%201/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 392388,
+  "sha256": "84c7298c8be24e2cd504ec007ba7c5a46f1822aa19d8f371c4b92e033f0d2d48"
+ },
+ "webcast/FormoSat-5/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/FormoSat-5/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 42926,
+  "sha256": "59787882e8d9ca7f08d5edc7e52de99f335f3f903e589087ab537502fc7297d5"
+ },
+ "webcast/FormoSat-5/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/FormoSat-5/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "43e16d82696f49c3a603758298c6c38b0e96eaf4183ceefe9e8307973bee4d3d"
+ },
+ "webcast/FormoSat-5/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/FormoSat-5/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 46609,
+  "sha256": "f200765f0f46b27c1c0e2550405aeee42d76ae8a02f4c2b1acfbcc3dce54b6a6"
+ },
+ "webcast/FormoSat-5/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/FormoSat-5/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 410548,
+  "sha256": "8f5b0e936c872079aa4e234ef8a5404b162f78ba7b769ba75099a7702b16314b"
+ },
+ "webcast/GPS III SV01/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GPS%20III%20SV01/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37079,
+  "sha256": "2690bf18657db7b43716abe7f79070c9b9817372bc177e9a6c52be6ba3b9ed56"
+ },
+ "webcast/GPS III SV01/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GPS%20III%20SV01/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "0836a8df2f64a724816c50dc7926fc9997f8256f537e7089fd92c7616706ebd0"
+ },
+ "webcast/GPS III SV01/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GPS%20III%20SV01/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 2650266,
+  "sha256": "68769891fb00ca765ab4c1c43c619dbdc2a79f907bded852b3975ebc9996a7b5"
+ },
+ "webcast/GovSat-1/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GovSat-1/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37548,
+  "sha256": "757594387bebdd61665289669d3d6dc8a5004c349dcd1b5dae33931446828fb9"
+ },
+ "webcast/GovSat-1/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GovSat-1/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "ed18b388b2a14e8fff26550907702aa977ae73702e916b761324025a0444a35f"
+ },
+ "webcast/GovSat-1/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/GovSat-1/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 721905,
+  "sha256": "7507181507aaa5e5609c2fa94a072438504c21de3ee2374169c929cfd65e2dcf"
+ },
+ "webcast/Hispasat 30W-6/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Hispasat%2030W-6/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39877,
+  "sha256": "1e24e64d2a7d63ae65e02083afd8bd89d9bfe5045f94c6a2ce7a281ea19ec2ab"
+ },
+ "webcast/Hispasat 30W-6/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Hispasat%2030W-6/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "974223e895a06939513ce3712fa76b1f02abc2a70e935699d99e167483a7e0f0"
+ },
+ "webcast/Hispasat 30W-6/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Hispasat%2030W-6/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 411793,
+  "sha256": "98ee36398b8e520830f9f6006ac41e0f9dbe8503adb14b02e7b3af01f1d39d37"
+ },
+ "webcast/Inmarsat-5 F4/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Inmarsat-5%20F4/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39907,
+  "sha256": "34185a14760762f30039c4a7e2b74cb1d0973ae96659e53115f13ec1d0dee2e3"
+ },
+ "webcast/Inmarsat-5 F4/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Inmarsat-5%20F4/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "9bb738c2725301c03fffa6a1e4afba695747886ba3418cef4a23bc26fedfa868"
+ },
+ "webcast/Inmarsat-5 F4/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Inmarsat-5%20F4/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 793132,
+  "sha256": "5a4482b55a91dd7e554e936a2b423cc5b259cda4ef007d5ec558509a0179b8c0"
+ },
+ "webcast/Intelsat 35e/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Intelsat%2035e/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 38377,
+  "sha256": "d2a567d03309a72adca5e83a2b16477b16bc735537c14dd1a05612b4de248f80"
+ },
+ "webcast/Intelsat 35e/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Intelsat%2035e/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "48a35f3e0b2d5dcc5397b73ff3092463cc8150aba316e26e0787e2e1c99856c5"
+ },
+ "webcast/Intelsat 35e/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Intelsat%2035e/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 722750,
+  "sha256": "34764fa135611336b71b6449df07b19b39ae8d5d958c263679ec7ded324cf997"
+ },
+ "webcast/Iridium NEXT 1/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%201/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 36124,
+  "sha256": "c31768bf342e1e41c0e3c8d038d02871cb3e10a942b839f8a271834156500cca"
+ },
+ "webcast/Iridium NEXT 1/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%201/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 286,
+  "sha256": "dd266621194f344d05b070099c0dbfcb5b6d95dfca5678d5764133cc2a0bb830"
+ },
+ "webcast/Iridium NEXT 1/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%201/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 1217558,
+  "sha256": "7071a3c202a644a027c043a372ed0226bb8bbb99fe56917e95c9696bc04ba143"
+ },
+ "webcast/Iridium NEXT 3/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%203/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 32672,
+  "sha256": "6353f5ec089ae282e6dcd6fc62403a720c94d600abed0f4de46bb652db79fd89"
+ },
+ "webcast/Iridium NEXT 3/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%203/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "541044fba212ceb4b355eae939cf593c55b15908fa0c57236ed8a0bf0776db49"
+ },
+ "webcast/Iridium NEXT 3/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%203/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 278856,
+  "sha256": "713f88d34e597490b56786c1b5d8e496ff750b4716f2e185a86b3722ea1cfeb5"
+ },
+ "webcast/Iridium NEXT 3/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%203/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 518386,
+  "sha256": "6620da3a72adca4096454db271465953a6d103c03887197527fc7cdfec862ffc"
+ },
+ "webcast/Iridium NEXT 4/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%204/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 40435,
+  "sha256": "3d60b7f9d90f261432ef8fe78967905d4e9ba03258a71766ae73660b24f49205"
+ },
+ "webcast/Iridium NEXT 4/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%204/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "d0b3bf1f3b307ab7a3ddc35386f56fdad044cee90de85ee48ca6b8d52915e199"
+ },
+ "webcast/Iridium NEXT 4/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%204/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 14677,
+  "sha256": "efc857956e5afc2969309606d39263bfc6f931f4c0fae697dec91fcda3bf6fdb"
+ },
+ "webcast/Iridium NEXT 5/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%205/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39747,
+  "sha256": "b08585041ee8dc65fab43a68a3cf7287ef7fc1021563c480e96c7591a210921d"
+ },
+ "webcast/Iridium NEXT 5/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%205/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "1a1c67e8443d26be34596483c1ebe680fb2776a7ca1184bc7afb9582bdc79100"
+ },
+ "webcast/Iridium NEXT 5/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%205/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 396573,
+  "sha256": "a27732dca3e2e8bacd458a027a6c36dfe6432ff09b1f1344f3e1ae902fe6cf12"
+ },
+ "webcast/Iridium NEXT 6/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%206/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 47159,
+  "sha256": "8714add16c63347d4bc2129b645d19a4b01572b02312fb74831a2f2b4189a890"
+ },
+ "webcast/Iridium NEXT 6/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%206/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "9d977591c8a87d782a161f6b12f99674162e43ec8db48b0051d19f34b6d20f25"
+ },
+ "webcast/Iridium NEXT 6/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%206/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 1154281,
+  "sha256": "4c9b9c1d9d6a604b190859d5e99669787942c3f116a4d81adfd3132f33d6af39"
+ },
+ "webcast/Iridium NEXT 7/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%207/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37668,
+  "sha256": "4faec9d68c17c259f1a8ed79ed6b7f6c7b6117801a4b9cd397d2f7c461e4bce8"
+ },
+ "webcast/Iridium NEXT 7/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%207/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "391912556cdb97528b65ee850a9463b6c7a6f79fb44759a9ea9579821517d810"
+ },
+ "webcast/Iridium NEXT 7/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%207/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 333031,
+  "sha256": "f87064444c898882e8d926c54e6fec459183a78dee582f5ff87ae544d9ba32aa"
+ },
+ "webcast/Iridium NEXT 8/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%208/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 33512,
+  "sha256": "f25ea933cf00247a5745ff4ab1602ab8c0eb4067a3453ee586a9bef06393e5a1"
+ },
+ "webcast/Iridium NEXT 8/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%208/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 277,
+  "sha256": "934a912a5816f67069aafc6fbc6bff9830994c151f9635083801b56c04d6d2d3"
+ },
+ "webcast/Iridium NEXT 8/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%208/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 286672,
+  "sha256": "b7b6aa2d4da473b06d7e7334cc321462cd203e766993edb314ba6e9206faada8"
+ },
+ "webcast/Iridium NEXT 8/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Iridium%20NEXT%208/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 951066,
+  "sha256": "0889c5c960936348080d1931d6caeaaa6b15943a01309ec16a571f18370a190c"
+ },
+ "webcast/JCSAT-16/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/JCSAT-16/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37007,
+  "sha256": "9387fa499a6b30c36c8456b1fccfef943690a37534cc3427bf8c95c1da8bf65a"
+ },
+ "webcast/JCSAT-16/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/JCSAT-16/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "2bc5988b4e437d735e7637f2ca8628b0e48d1b493319f788ab5b564e16df2aea"
+ },
+ "webcast/JCSAT-16/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/JCSAT-16/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 635211,
+  "sha256": "4eb3a440b9c3f1fa7e9af7dfef477c273afaed76617f768ed93e8b66fb239576"
+ },
+ "webcast/JCSAT-2B/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/JCSAT-2B/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39778,
+  "sha256": "382634e39b10818f22c1910b8da8fca5b5b1c6d94f365fd2f016a4c061b1d736"
+ },
+ "webcast/JCSAT-2B/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/JCSAT-2B/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "46b221b57da3e256581ede203f56ed08446d5d18bab620d5d44982175e04de02"
+ },
+ "webcast/JCSAT-2B/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/JCSAT-2B/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 721994,
+  "sha256": "450d6e7bd747a7c0af01da378e7dbb3d91dc0c485d781c567c7b9e4faf5a28ea"
+ },
+ "webcast/Jason-3/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Jason-3/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 41819,
+  "sha256": "e3189f368d0e44af0ac0a2e6d20a995a1a1c7c692c981c029ff0e3cf60888354"
+ },
+ "webcast/Jason-3/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Jason-3/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 285,
+  "sha256": "807c91d12d1b73dade1d59d04307a3879b23acdabf26365210ee2ab6286a5e8a"
+ },
+ "webcast/Jason-3/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Jason-3/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 890590,
+  "sha256": "d54cc92412d5f993eb78c33cb8843319ae90644d94cd640f0ca0e8d98baf32cf"
+ },
+ "webcast/KoreaSat 5A/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/KoreaSat%205A/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 33192,
+  "sha256": "6785c41f9eba65e6b0d9bfe8efac1143d76ebef09bb4982a2c60084fe6c04018"
+ },
+ "webcast/KoreaSat 5A/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/KoreaSat%205A/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 280,
+  "sha256": "b979602b67faafb49335f0e6dcf00cb213d4e56321495fa82e30d309e8196a7f"
+ },
+ "webcast/KoreaSat 5A/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/KoreaSat%205A/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 304779,
+  "sha256": "f1d16b3683da83e59febc2c08b6a2b45d238d8f252fc4b4ad77255c193514bbf"
+ },
+ "webcast/KoreaSat 5A/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/KoreaSat%205A/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 598134,
+  "sha256": "645655f57a558713218fc4287a2947c82120d3469e66849d240c248f910be131"
+ },
+ "webcast/NROL-76/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/NROL-76/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 42558,
+  "sha256": "5d73a20286ec226cbebeebb5a992f234dffc8aa4e5f3b2084586f88b7787a431"
+ },
+ "webcast/NROL-76/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/NROL-76/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 280,
+  "sha256": "f5f18b9ba0fdd3f1408df0f9c77104cdac59571f3289ef75b6f449fdda37bab0"
+ },
+ "webcast/NROL-76/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/NROL-76/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 359972,
+  "sha256": "b5316dba05fd735de71f90baacf8489c553ef3638008a97d7853e8e71da40647"
+ },
+ "webcast/Orbcomm OG2/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Orbcomm%20OG2/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 43425,
+  "sha256": "58fb56509c3dd58755978202090f389ba3fd93cca2ca05919d7114612a42230f"
+ },
+ "webcast/Orbcomm OG2/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Orbcomm%20OG2/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 285,
+  "sha256": "038c8505261db5c140a50eb25b9fc1d3c8954170553976ce2525fa830ca439f0"
+ },
+ "webcast/Orbcomm OG2/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Orbcomm%20OG2/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 855283,
+  "sha256": "b5debcc4f7597ad6968c31b4c1b810b4786f0a3615dd20deaa0dd8d72335bcda"
+ },
+ "webcast/Paz/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Paz/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 42449,
+  "sha256": "c039934686a508bd600dfe0c2b6539365f3209010af6657247e85e185ec11415"
+ },
+ "webcast/Paz/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Paz/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "8db8c9e395a40969fe4d947b8084376899b9ad98914a70c11946469edf70779a"
+ },
+ "webcast/Paz/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Paz/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 507734,
+  "sha256": "fad864b87189fc8d2a60deb449365fd59545b33bcf5ec458338dea5f03f71062"
+ },
+ "webcast/SAOCOM 1A/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SAOCOM%201A/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 36246,
+  "sha256": "1493387855ebecb9077b51b6883e003bbd1844d03a4cc338b0444fdb0f0899c3"
+ },
+ "webcast/SAOCOM 1A/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SAOCOM%201A/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 276,
+  "sha256": "a5f988698b9c4fae3d1f9f6001a1e83290dcc9d3ef735baf940eff9c551fbc2f"
+ },
+ "webcast/SAOCOM 1A/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SAOCOM%201A/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 312224,
+  "sha256": "c72af6e8ca2479d7d9743b5eeb838ea7033b840e5c7e6e35a9d8b16f948c6aab"
+ },
+ "webcast/SAOCOM 1A/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SAOCOM%201A/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 187360,
+  "sha256": "c3dc0c29afa343cdb4b1448d66ef01e0b81605106e4ada378f640ac0af18c642"
+ },
+ "webcast/SES-10/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-10/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 36943,
+  "sha256": "3068a914208976f1fa3cfc0f82c8d79286089e2c022f255b46571dd0a640549b"
+ },
+ "webcast/SES-10/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-10/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "2a3765c8f53548d364c7351038d8fbf3ee7e9538f0d29e9b71e630ae329a24c8"
+ },
+ "webcast/SES-10/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-10/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 346240,
+  "sha256": "05acf23a34e1cf2e134edd090e792704a301c56e07d102242a5cfa1a45d022ee"
+ },
+ "webcast/SES-11/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-11/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 33353,
+  "sha256": "dc027216679ba5d2dbf86016cf16573580b303036b89af6f207872e3493876d0"
+ },
+ "webcast/SES-11/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-11/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 280,
+  "sha256": "c02a5b9525c8c5ecc2f2cdc7d5b1830c4741ec401a5a88645bc311c41759c3a3"
+ },
+ "webcast/SES-11/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-11/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 308567,
+  "sha256": "2b3233da24f1e1bf1d63de16a47adfad574b8044d0629e2afd66882f7af5a31f"
+ },
+ "webcast/SES-11/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-11/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 437388,
+  "sha256": "b4e855548d70a378b488ae5b5f612088e953530d8ef86b252a7722ea1ae63efd"
+ },
+ "webcast/SES-12/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-12/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37590,
+  "sha256": "0406c8c8b6fdcf941da908252772d89cb524c62fa9c6d401558573b3406e96fb"
+ },
+ "webcast/SES-12/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-12/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "80eac5df7182e1410e1f5fc1ade70fa55d9b2d1ba958c18f18e588372d4a27b6"
+ },
+ "webcast/SES-12/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-12/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 604560,
+  "sha256": "c359c92d3a2802db68c846e5b8261806e1406fb53633768629fc55138412dcd1"
+ },
+ "webcast/SES-9/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-9/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 41027,
+  "sha256": "0df56da489ae34a635c767a2b4e476d04d03d3a73b45452fb8c1e9e21339b146"
+ },
+ "webcast/SES-9/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-9/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "b6c869db9ba942faadecef44dd694ae62608997e8584a75daf10d404e98583bf"
+ },
+ "webcast/SES-9/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SES-9/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 817856,
+  "sha256": "e2c250d658e2cd5c034285255e99164e18dea1e6b1d39fae080969808f9cdb09"
+ },
+ "webcast/SSO-A/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SSO-A/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 44676,
+  "sha256": "ed6265390c8b87c9368aa55a6e9608cbb78254f0fe7e62e17638975a54ec1f5e"
+ },
+ "webcast/SSO-A/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SSO-A/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "be69fd22fb935ef8fd34d35342a104346f962f6b39b9075533ae2b4cd3e12017"
+ },
+ "webcast/SSO-A/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SSO-A/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 412315,
+  "sha256": "cc7de73d2d32b575d667429c5cf31808377336567df7ea36bf7a9ab73daa45d3"
+ },
+ "webcast/SpaceX CRS-10/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-10/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 33468,
+  "sha256": "f42e43471d34316a1a90bb23146fa3d1dc8d06b996d9446d1442bd909d7e5838"
+ },
+ "webcast/SpaceX CRS-10/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-10/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "354c704ecdd0b858928593ae6fcb1c219918ebb648bd6289fc77058c6fc908e0"
+ },
+ "webcast/SpaceX CRS-10/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-10/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 313712,
+  "sha256": "c9fef5a35c34018bfede7edf080739bd4d5b36e6bcc1eaad4462084021bbe413"
+ },
+ "webcast/SpaceX CRS-11/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-11/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 35973,
+  "sha256": "771e667b92c06aeef59ac5bd1b4d1aa425e33ec6f2a13a0649ccae3619a27a2a"
+ },
+ "webcast/SpaceX CRS-11/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-11/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 276,
+  "sha256": "be6e0bd92911be2a8b2d91cfed029b45047bc6136f3c7f9dba54b5893e1ac210"
+ },
+ "webcast/SpaceX CRS-11/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-11/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 318124,
+  "sha256": "deaebfe4ecb311c2f589bcee7c87ace3b91de935b5dc73cd0d59bc85cba54011"
+ },
+ "webcast/SpaceX CRS-12/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-12/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 36997,
+  "sha256": "18c3faa9ac007a81669499627c0df94027eb2aa1c1a12ab3d2f8e822e596086d"
+ },
+ "webcast/SpaceX CRS-12/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-12/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 276,
+  "sha256": "e0b7ad0908002d4d5afde39e31b294bb7c9f1a695c743dfb413bc01dddccd0ef"
+ },
+ "webcast/SpaceX CRS-12/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-12/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 320492,
+  "sha256": "9b0b7c588c0d81753cb3d5ea139b57af03869bfbb6caeb55f0806beeddac1616"
+ },
+ "webcast/SpaceX CRS-12/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-12/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 38417,
+  "sha256": "6dd52088f3805d3b17ff5c368f40abd411f763da709247e6a4245c1fce269a2a"
+ },
+ "webcast/SpaceX CRS-13/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-13/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 31642,
+  "sha256": "e0a09ddbf843c334c08ea4cbda0806c5b3af44de725eda9478cee947a4c121f9"
+ },
+ "webcast/SpaceX CRS-13/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-13/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "e0ed218cbae5266cfcfa32fec5102efc2eb050b69c43d15c8c5cad2b090e7b05"
+ },
+ "webcast/SpaceX CRS-13/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-13/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 20714,
+  "sha256": "674a4639f671a60de6bb2b75e7e6b19554b8953c206da160dec39f6fecf630db"
+ },
+ "webcast/SpaceX CRS-13/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-13/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 337765,
+  "sha256": "a3d7f22594981a50d031666550b37209e17c772a48a18eabe2debcff7473fa37"
+ },
+ "webcast/SpaceX CRS-14/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-14/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 40539,
+  "sha256": "f762efc22d0f37b699be3656c480e48300c502b909865bf2eba085689cccb045"
+ },
+ "webcast/SpaceX CRS-14/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-14/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "d16a0b71a849787b3d652b6e33fa319f9721430fc98b1792b839c901f7860bff"
+ },
+ "webcast/SpaceX CRS-14/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-14/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 408439,
+  "sha256": "f1afc84cdc14fa74df7388e193a2934d8c80d456d8d15cba6ea93588cadeac93"
+ },
+ "webcast/SpaceX CRS-16/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-16/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 39235,
+  "sha256": "6361703a190f358dbac18f5baf247804afa7489d5638069ed4b3a30b6bd4bd12"
+ },
+ "webcast/SpaceX CRS-16/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-16/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "d1d401e68a19f785178382a7fc14709639d80235b1adfc4b9538cdcef1e33dc5"
+ },
+ "webcast/SpaceX CRS-16/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-16/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 365816,
+  "sha256": "6c2dd0c17654a9dcc89a3dfa05c20b148def8fc7c18c13d48da00876789e1229"
+ },
+ "webcast/SpaceX CRS-8/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-8/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 45557,
+  "sha256": "8107d4f145b52f3cb9af2914a227a3aff490d0cd1adfa1e8a6537c417b5e4cc5"
+ },
+ "webcast/SpaceX CRS-8/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-8/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "9337d5bf407af83b30a022217216f5a504de132e724373fe2b7e064da663c95f"
+ },
+ "webcast/SpaceX CRS-8/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-8/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 537111,
+  "sha256": "3b4d2cce9ee18e95402b880501b97591502aed8ef58b1f7796080b8ebd8b9bd4"
+ },
+ "webcast/SpaceX CRS-9/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-9/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 33069,
+  "sha256": "2688ffce129216f1c4be7c33fa77621f473886539c94d4e8f9d340428d2a70c2"
+ },
+ "webcast/SpaceX CRS-9/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-9/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "97832ee9b42b90bfc283bdbd084d55eba46a3c6835ad1d908a111f2ca141754c"
+ },
+ "webcast/SpaceX CRS-9/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/SpaceX%20CRS-9/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 325981,
+  "sha256": "acd92c1f492595241d07e2abc896ef82a300b167413e913d41dfa8c9ed0fbadf"
+ },
+ "webcast/TESS/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/TESS/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37564,
+  "sha256": "7c63a18b5d9a4fed9628abc282fa4b3823305636d21b16311cdf37a04b9a1aff"
+ },
+ "webcast/TESS/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/TESS/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "1bd9f8cee854608f00d6d411dae0526f4f95f88f9ed31d600453ad64d8caf6b0"
+ },
+ "webcast/TESS/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/TESS/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 375554,
+  "sha256": "7ee4d8e4a5c8cf8e71b448de0ba00ddf6e31048ea9bbc47398dd7d1e980fffef"
+ },
+ "webcast/TelStar v19/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/TelStar%20v19/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 37189,
+  "sha256": "7b8a55902886309ecc6d0f95fff7d511d332a832fe0ca6f1ed1963267583272a"
+ },
+ "webcast/TelStar v19/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/TelStar%20v19/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 282,
+  "sha256": "e4a821633b40d3476e08d3b670a5dbee5786c3740a7a2a0c3dd89483b6ff155a"
+ },
+ "webcast/TelStar v19/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/TelStar%20v19/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 623117,
+  "sha256": "142b5e1fe28949bb1c44eba4d3b0f03319aa42532d4c5e26e28a4bfed0e3b301"
+ },
+ "webcast/Thaicom 8/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Thaicom%208/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 41133,
+  "sha256": "5bc85bca462e63f6c4012bca0554a79be0bbdb4873b4b30cd228e23bc04b2c0d"
+ },
+ "webcast/Thaicom 8/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Thaicom%208/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 281,
+  "sha256": "296a528d0b49147f4b554ef554b02951f695e901bda610b680ecbe66354f60b9"
+ },
+ "webcast/Thaicom 8/stage2 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/Thaicom%208/JSON/stage2%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 822846,
+  "sha256": "fdb78f9d8c29f31440fda2c1b6694c8f32b25f7c03b3ced92abf5c7b6bc856d3"
+ },
+ "webcast/X-37B OTV-5/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/X-37B%20OTV-5/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 38696,
+  "sha256": "235da6a82326cc0476fb6b72f05ee2971a39c9415d6d8f32b98b0164b06cd105"
+ },
+ "webcast/X-37B OTV-5/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/X-37B%20OTV-5/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 277,
+  "sha256": "8e310d02b164da7875cf864fa01f640c5e5d241d1ba685437459b56054a58959"
+ },
+ "webcast/X-37B OTV-5/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/X-37B%20OTV-5/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 333019,
+  "sha256": "66932b750735672eff3046135f6fea024fd8a12682c2fa1d6b0a6e5c38a431f5"
+ },
+ "webcast/ZUMA/analysed.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/ZUMA/JSON/analysed.json",
+  "retrieved": "2026-12-26",
+  "bytes": 36465,
+  "sha256": "c6e1c47cede437d3fa39f9208b5af1993571f84df4643052571b7780f010513d"
+ },
+ "webcast/ZUMA/events.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/ZUMA/JSON/events.json",
+  "retrieved": "2026-12-26",
+  "bytes": 276,
+  "sha256": "a42da6c6dd5bffdcd19fe7211295ac32daff98f9dbfdaa18b3c8e0f72f8c8e5b"
+ },
+ "webcast/ZUMA/stage1 raw.json": {
+  "url": "https://raw.githubusercontent.com/shahar603/Telemetry-Data/master/ZUMA/JSON/stage1%20raw.json",
+  "retrieved": "2026-12-26",
+  "bytes": 330679,
+  "sha256": "5b4df8987bbcaf79af8c71e8b7df4d7e5bf290aa342d08da78420c48cd9dab72"
+ }
+}

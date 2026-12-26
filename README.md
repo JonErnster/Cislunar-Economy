@@ -8,7 +8,7 @@ Explore the orbital geometry and possible transport infrastructure of the Earthâ
 
 ## Applied studies
 
-This repository also holds [24 applied studies](studies/README.md) on operations, manufacturing, quality, space and work with AI agents. Each study has a paper in LaTeX and PDF, a blog post, and a script that makes every number. The studies use synthetic data and public constants only.
+This repository also holds [24 applied studies](studies/README.md) on operations, manufacturing, quality, space and work with AI agents. Each study has a paper in LaTeX and PDF, a blog post, and a script that makes every number. All data in the studies is real and public, and each study names its source.
 
 The rest of this page describes the Atlas.
 

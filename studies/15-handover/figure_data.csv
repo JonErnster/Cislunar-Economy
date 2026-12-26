@@ -1,0 +1,7 @@
+property,share_with_pct,alive_with_pct,alive_without_pct,adjusted_difference_points,lo95,hi95
+Other packages use it,24.7196,90.8081,74.4801,15.0839,14.1272,16.2568
+Release in the last year,44.8657,86.8767,71.7131,13.0249,11.9274,14.2159
+Has automatic tests,32.6519,82.4687,76.6002,-0.813912,-2.24558,0.476702
+Has an address for bugs,36.0397,83.5656,75.6712,2.65591,1.16716,4.00713
+Two or more authors,73.5923,80.7048,72.4176,4.0196,2.62674,5.47561
+Had a new maintainer before,10.3855,84.252,77.8516,1.79138,-0.127886,4.04481

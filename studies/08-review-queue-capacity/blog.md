@@ -1,39 +1,35 @@
 # Your backlog plan is a coin flip
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Say you've got 80 open reviews. Ten new ones show up each week. The boss wants it under 40 in six weeks.
+Say ten reviews show up every week, so you plan to close ten a week. The backlog holds steady. Right?
 
-![Left: chance to reach the backlog target against closures a week. Right: open items over time when capacity goes to different stages.](figure.png)
+![Left: the number of reviews in progress from 2001 to 2024. Right: the share of plans that hold rises with the margin above average arrivals.](figure.png)
 
-So you do the math. Forty extra, six weeks, call it six or seven a week on top of the ten. Close about 16.7 a week and you're there. Right?
+About half the time.
 
-I ran that plan forty thousand times. It worked 48% of the time.
+I wanted real numbers on this, so I used the FDA. They publish the date every cleared medical device filing came in and the date it was decided. That's 1,252 weeks of a real review team with a real pile.
 
-## Averages give you coin flips
+## The coin flip
 
-Some weeks bring fifteen new ones. Some weeks two people are out. A plan built on the average lands on the average, and half of everything is on the wrong side of average.
+I pretended I was the planner. Each week, I took the average of the last six months and planned to close exactly that many for the next 12 weeks. More showed up than I'd planned for 54% of the time.
 
-If you want an 80% shot, you need about 20.0 a week. If you can't get there, stretch the date: over twelve weeks, 15.2 a week gives you the same odds.
+Which makes sense if you say it slowly. "Average" means about half the time it's more.
 
-Or work on being steady. When I cut the week-to-week swings, the number dropped from 20.0 to 18.1. Same odds, less work.
+## The fix is cheap
 
-## More help in the wrong spot does nothing
+To be right four times out of five, I needed to plan 8% more than the average. That's it. If you get 60 a week, plan for 65.
 
-This is my favorite part. I split the review into three steps: write it up, approve it, close it out. Then I added help to approvals, because approvals are where everybody complains.
+I also picked that cushion using the older years and tried it on the newer ones. It held 73% of the time. A little short of 80, which is about what real life does to a plan.
 
-Open items before: 80. After: 80.
+## How I'd say it in the room
 
-Nothing. The items got approved faster and then sat waiting to be closed. When I put the same help on closing, open items fell to 25.
+Skip "we'll work off the backlog by June." Try "with two reviewers we've got a fifty percent shot, and with a bit more we've got eighty."
 
-So count the pile at each step before you add a single person. The pile that keeps growing is the one to help.
-
-## Say the odds out loud
-
-Next time you give someone a backlog date, give them four things: the target, the date, the weekly number, and the odds. "We'll be under forty by March, and I'd put it at 80%." It's an honest sentence. It also gets you a better conversation about what you need.
+People can make a decision with that. And when June comes and you miss, you're not a liar. You're the one in five.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [US Food and Drug Administration, 510(k) database](https://www.fda.gov/medical-devices/510k-clearances/downloadable-510k-files). An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

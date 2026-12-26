@@ -1,0 +1,10 @@
+groups,agreement,agreement_shuffled_columns,variance_explained_corrected
+2,0.887549,0.576072,23.1849
+3,0.631043,0.454686,24.0757
+4,0.765116,0.507327,31.4544
+5,0.796542,0.546904,35.0647
+6,0.784138,0.602923,45.326
+7,0.661494,0.566194,41.3367
+part name,,,2.84548
+steps in three bands,,,49.9018
+order quantity in three bands,,,3.54269

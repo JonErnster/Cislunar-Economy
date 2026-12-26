@@ -1,42 +1,25 @@
-"""What can a record of each queue entry show that a residual cannot? All data here is synthetic."""
+"""Two timestamps make a ledger of waiting. All 2024 service requests of New York City. Source: NYC Open Data erm2-nwe9."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+import collections
 
-import heapq
-S = Study(__file__); TE = np.array([.8, 1.0, 1.3, .7]); M = np.array([1, 1, 2, 1]); LAM = .85; NAMES = ["Saw", "Mill", "Inspect", "Finish"]
-
-
-def line(seed, n=12000, cap=None, down=.0):
-    """Four stations in line. Return enqueue and start times for each job and station. cap: open jobs allowed in the line."""
-    g = np.random.default_rng(seed); arr = np.cumsum(g.exponential(1 / LAM, n)); s = np.stack([g.gamma(1 / cs, t * cs, n) for t, cs in zip(TE, (.5, 1.2, 1.0, .5))], 1); mv = g.exponential(.3, (n, 4)); enq = np.zeros((n, 4)); st = np.zeros((n, 4)); free = [[0.0] * m for m in M]; fin = np.zeros(n); open_ = []
-    for i in range(n):
-        t = arr[i]
-        if cap:
-            while open_ and open_[0] <= t: heapq.heappop(open_)
-            if len(open_) >= cap: t = max(t, heapq.heappop(open_))
-        for k in range(4):
-            enq[i, k] = t; f = heapq.heappop(free[k]); st[i, k] = max(t, f); heapq.heappush(free[k], st[i, k] + s[i, k]); t = st[i, k] + s[i, k] + mv[i, k]
-        fin[i] = t
-        if cap: heapq.heappush(open_, fin[i])
-    return arr, enq, st, s, mv, fin
-
-
-arr, enq, st, s, mv, fin = line(2101); w = slice(1500, None); q = (st - enq)[w]; lead = (fin - arr)[w]; idle = lead - s[w].sum(1)
-S.put("lead", lead.mean(), ".1f"); S.put("idle", 100 * idle.sum() / lead.sum(), ".0f"); S.put("move", 100 * mv[w].sum() / idle.sum(), ".0f")
-for k in range(4): S.put(f"q{k+1}", 100 * q[:, k].sum() / idle.sum(), ".0f"); S.put(f"d{k+1}", q[:, k].mean(), ".1f"); S.put(f"u{k+1}", 100 * LAM * TE[k] / M[k], ".0f")
-S.put("close", 100 * abs(q.sum() + mv[w].sum() - idle.sum()) / idle.sum(), ".1f")
-# Little's Law check at the mill: mean queue length by time average against rate x wait
-a, b = enq[w][:, 1], st[w][:, 1]; T = np.linspace(np.quantile(a, .05), np.quantile(a, .95), 4000); L = (np.searchsorted(np.sort(a), T, "right") - np.searchsorted(np.sort(b), T, "right")).mean(); S.put("L", L, ".1f"); S.put("lw", len(a) / (a.max() - a.min()) * q[:, 1].mean(), ".1f")
-# How many jobs find the longest queue? Resample
-g = np.random.default_rng(5)
-for n in (10, 30, 100): S.put(f"find{n}", 100 * np.mean([q[g.integers(len(q), size=n)].mean(0).argmax() == q.mean(0).argmax() for _ in range(4000)]), ".0f")
-for miss, k in ((.1, "10"), (.3, "30")): S.put("miss" + k, 100 * (1 - miss) ** 4, ".0f")
-rows = []
-for c in (10, 12, 16, 24, 40):
-    x = [line(2110 + r, cap=c) for r in range(4)]; fl = np.mean([(e[5] - e[1][:, 0])[w].mean() for e in x]); tot = np.mean([(e[5] - e[0])[w].mean() for e in x]); rows.append((c, fl, tot))
-un = np.mean([(e[5] - e[0])[w].mean() for e in (line(2110 + r) for r in range(4))]); S.put("un", un, ".1f")
-for c, fl, tot in rows: S.put(f"in{c}", fl, ".1f"); S.put(f"tot{c}", tot, ".1f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6)); d = [q[:, k].mean() for k in range(4)] + [mv[w].sum(1).mean()]; b = ax[0].barh((NAMES + ["Moves"])[::-1], d[::-1], color=[GRAY] + [BLUE] * 4, height=.55); ax[0].bar_label(b, fmt=" %.1f", fontsize=8); ax[0].set(xlabel="Mean wait (days a job)", title="The ledger shows each queue"); ax[0].margins(x=.15)
-r = np.array(rows); ax[1].plot(r[:, 0], r[:, 2], color=ORANGE, marker="o", ms=5, label="Order to finish"); ax[1].plot(r[:, 0], r[:, 1], color=BLUE, marker="o", ms=5, label="Release to finish"); ax[1].axhline(un, color=GRAY, lw=1, ls="--"); ax[1].set(xlabel="Open jobs allowed", ylabel="Days", title="A cap moves the wait to the door", ylim=(0, None)); ax[1].legend(fontsize=7.5)
-fig.tight_layout(); S.save(fig)
+S = Study(__file__); rd = lambda f: list(csv.DictReader(open(os.path.join(RAW, f), encoding="utf-8"))); D0 = np.datetime64("2024-01-01"); I, O = collections.defaultdict(lambda: np.zeros(366)), collections.defaultdict(lambda: np.zeros(366))
+for f, X in (("nyc_311_in.csv", I), ("nyc_311_out.csv", O)):
+    for r in rd(f): X[r["agency"]][(np.datetime64(r["d"][:10]) - D0).astype(int)] += int(r["n"])
+S0 = {r["agency"]: int(r["n"]) for r in rd("nyc_311_stock.csv")}; T = [(r["agency"], r["complaint_type"], int(r["n"]), int(r["closed"]), float(r["days"] or 0) + float(r["minutes"] or 0) / 1440, int(r["bad"])) for r in rd("nyc_311_types_2024.csv")]; N = sum(t[2] for t in T); S.put("n", N / 1e6, ".2f"); S.put("noclose", 100 * (1 - sum(t[3] for t in T) / N), ".1f"); S.put("bad", 100 * sum(t[5] for t in T) / N, ".2f")
+G = [t for t in T if t[3] >= 100 and t[4] > 0]; tot = sum(t[4] for t in G); nn = sum(t[3] for t in G); S.put("mean", tot / nn, ".1f"); G.sort(key=lambda t: -t[4]); c = np.cumsum([t[4] for t in G]) / tot * 100; m = np.cumsum([t[3] for t in G]) / nn * 100
+for k in (3, 5, 10): S.put(f"d{k}", c[k - 1], ".0f"); S.put(f"r{k}", m[k - 1], ".0f")
+byn = sorted(G, key=lambda t: -t[3])[:5]; S.put("vol_r", 100 * sum(t[3] for t in byn) / nn, ".0f"); S.put("vol_d", 100 * sum(t[4] for t in byn) / tot, ".1f"); S.put("top1", G[0][1]); S.put("top1d", 100 * G[0][4] / tot, ".0f"); S.put("top1w", G[0][4] / G[0][3], ".0f"); S.put("ntypes", len(G)); R = []; print(byn, G[:5])
+for a in sorted(I, key=lambda a: -I[a].sum()):
+    n = I[a].sum(); dd = sum(t[4] for t in T if t[0] == a); k = sum(t[3] - t[5] for t in T if t[0] == a)
+    if n < 5000 or a not in S0 or not k: continue
+    L = S0[a] + np.cumsum(I[a] - O[a]); Lm = (np.r_[S0[a], L[:-1]] + L).mean() / 2; W = dd / k; R.append((a, int(n), S0[a], L[-1], Lm, n / 366, W, n / 366 * W, 100 * (n / 366 * W / Lm - 1)))
+S.put("ag", len(R)); S.put("okn", sum(abs(r[8]) <= 15 for r in R)); [print([x if isinstance(x, str) else round(float(x), 1) for x in r]) for r in R]; p = [r for r in R if r[0] == "DPR"][0]; S.put("pL", p[4], ",.0f"); S.put("pE", p[7], ",.0f"); S.put("pP", p[8], "+.0f"); S.put("p0", p[2], ",d"); S.put("p1", p[3], ",.0f")
+nm = {"NYPD": "Police", "HPD": "Housing", "DSNY": "Sanitation", "DOT": "Transportation", "DPR": "Parks", "DEP": "Environment", "DOB": "Buildings", "DOHMH": "Health", "DHS": "Homeless services", "EDC": "Development corp.", "TLC": "Taxi", "DCWP": "Consumer"}
+S.put("rowsT", " \\\\ ".join(f"{nm.get(r[0], r[0])} & {r[1]:,d} & {r[6]:.1f} & {r[2]:,d} & {r[3]:,.0f} & {r[4]:,.0f} & {r[7]:,.0f}" for r in R)); S.data(["agency", "requests", "open_at_start", "open_at_end", "mean_open_counted", "arrivals_per_day", "mean_days", "open_from_littles_law", "gap_percent"], R)
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.9), gridspec_kw={"width_ratios": [1.1, 1]}); g = G[:8][::-1]; b = ax[0].barh([f"{(t[1].capitalize() if t[1].isupper() else t[1]).split(chr(47) + chr(80))[0][:26]} ({nm.get(t[0], t[0])})" for t in g], [100 * t[4] / tot for t in g], color=BLUE, height=.62); ax[0].bar_label(b, fmt=" %.0f%%", fontsize=7.5); ax[0].tick_params(axis="y", labelsize=7); ax[0].grid(axis="y", visible=False); ax[0].set(xlabel="Share of all waiting days (%)", title="Where the waiting days are", xlim=(0, 100 * G[0][4] / tot * 1.2))
+x = np.array([r[4] for r in R]); y = np.array([r[7] for r in R]); ax[1].plot([20, 2e5], [20, 2e5], color=GRAY, lw=1); ax[1].scatter(x, y, color=BLUE, s=30, zorder=3)
+for r in R:
+    if abs(r[8]) > 40: ax[1].annotate(nm.get(r[0], r[0]), (r[4], r[7]), xytext=(6, -3), textcoords="offset points", fontsize=7.5)
+ax[1].set(xlim=(50, 5e6), xscale="log", yscale="log", xlabel="Open requests, counted", ylabel="Open requests, Little's Law", title="The ledger checks itself"); fig.tight_layout(); S.save(fig)

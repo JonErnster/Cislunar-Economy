@@ -1,38 +1,31 @@
-"""Pre-approve a repeat acceptance, or force a decision on the third one? All data here is synthetic."""
+"""Does the same finding come back? Real food safety inspections. Source: NYC Open Data 43nn-pn8j (Department of Health and Mental Hygiene)."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_shared"))
 from kit import *
+import collections
 
-rng = np.random.default_rng(1616); S = Study(__file__); F, WK = 4000, 156
-# A feature drifts. Each week it can produce a nonconformance. "bad" is the chance that the nonconformance is not acceptable.
-kind = rng.choice(3, F, p=[.80, .14, .06])       # 0: rare, 1: the tolerance is tighter than the need, 2: the process drifts
-rate = np.array([.004, .045, .045])[kind]; bad0 = np.array([.12, .02, .06])[kind]; grow = np.array([0, 0, .004])[kind]
-ev = rng.random((F, WK)) < rate[:, None]; age = np.arange(WK) / 1.0; bad = rng.random((F, WK)) < np.minimum(.8, bad0[:, None] + grow[:, None] * age)
-acc = ev & ~bad; n = ev.sum(); S.put("n", n, ","); S.put("feat", F, ","); S.put("acc", 100 * acc.sum() / n, ".0f")
-c = np.cumsum(acc, 1) - acc; win = np.stack([c[:, t] - (c[:, t - 52] if t >= 52 else 0) for t in range(WK)], 1); hist = (np.cumsum(ev & bad, 1) - (ev & bad)) == 0
-S.put("rep", 100 * (acc & (win >= 2)).sum() / acc.sum(), ".0f"); top = np.sort(acc.sum(1))[::-1]; S.put("top10", 100 * top[:F // 10].sum() / acc.sum(), ".0f")
-for k in (2, 3, 5):
-    cat = ev & (win >= k) & hist; fut = np.zeros_like(cat)
-    for f, t in zip(*np.nonzero(cat)): fut[f, t] = (ev & bad)[f, t:t + 27].any()
-    S.put(f"use{k}", 100 * cat.sum() / n, ".0f"); S.put(f"wrong{k}", 100 * (cat & bad).sum() / cat.sum(), ".1f"); S.put(f"risk{k}", 100 * fut.sum() / cat.sum(), ".0f")
-drift = np.zeros_like(ev); drift[kind == 2] = True; cat = ev & (win >= 3) & hist; S.put("wr_d", 100 * (cat & bad & drift).sum() / (cat & drift).sum(), ".0f"); S.put("wr_t", 100 * (cat & bad & ~drift).sum() / (cat & ~drift).sum(), ".1f")
-# Third strike: on the third acceptance in 52 weeks, change the drawing (kind 1) or the process (kind 2). The change takes LAG weeks.
-
-
-def strike(lag, works=.85, K=2):
-    e = ev.copy(); g = np.random.default_rng(5)
-    for f in range(F):
-        h = np.flatnonzero(acc[f] & (win[f] >= K))
-        if len(h):
-            t = h[0] + lag
-            if g.random() < works: e[f, t:] = False
-    return e
-
-
-for lag in (8, 26): e = strike(lag); S.put(f"cut{lag}", 100 * (1 - e.sum() / n), ".0f"); S.put(f"badcut{lag}", 100 * (1 - (e & bad).sum() / (ev & bad).sum()), ".0f")
-t3 = (acc & (win >= 2)).any(1); S.put("dec", t3.sum(), ","); S.put("decp", 100 * t3.mean(), ".0f")
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.6)); K = range(1, 6); u, r = [], []
-for k in K: cat = ev & (win >= k) & hist; u.append(100 * cat.sum() / n); r.append(100 * (cat & bad & drift).sum() / max(1, (cat & drift).sum()))
-ax[0].plot(list(K), u, color=BLUE, marker="o", ms=4, label="Events the catalog covers"); ax[0].plot(list(K), r, color=ORANGE, marker="o", ms=4, label="Wrong accepts, drifting features"); ax[0].set(xlabel="Past acceptances to enter the catalog", ylabel="Percent", title="The catalog rule", ylim=(0, None)); ax[0].legend(fontsize=7.5)
-q = lambda e: np.convolve(e.sum(0), np.ones(13) / 13, "valid"); ax[1].plot(q(ev), color=GRAY, label="No rule"); ax[1].plot(q(strike(26)), color=AQUA, label="Third strike, 26 weeks to fix"); ax[1].plot(q(strike(8)), color=BLUE, label="Third strike, 8 weeks to fix"); ax[1].set(xlabel="Week", ylabel="Nonconformances a week", title="The forced decision", ylim=(0, None)); ax[1].legend(fontsize=7.5, loc="lower left")
-fig.tight_layout(); S.save(fig)
+S = Study(__file__); I = collections.defaultdict(dict); name = {}; nr = 0
+for r in csv.DictReader(open(os.path.join(RAW, "nyc_restaurants.csv"), encoding="utf-8")):
+    nr += 1
+    if r["inspection_type"] == "Cycle Inspection / Initial Inspection":
+        s = I[r["camis"]].setdefault(r["inspection_date"][:10], set())
+        if r["violation_code"]: s.add(r["violation_code"]); name[r["violation_code"]] = r["violation_description"]
+S.put("rows", nr, ",d"); Q = {k: [v[d] for d in sorted(v)] for k, v in I.items()}; N = sum(map(len, Q.values())); S.put("sites", len(Q), ",d"); S.put("insp", N, ",d"); tf = sum(len(s) for q in Q.values() for s in q); S.put("find", tf, ",d"); S.put("per", tf / N, ".1f")
+base = collections.Counter(c for q in Q.values() for s in q for c in s); base = {c: v / N for c, v in base.items()}
+K, C, site = collections.defaultdict(list), collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0])), []
+for q in Q.values():
+    st, x = collections.Counter(), [0, 0, 0.0]
+    for a, b in zip(q, q[1:]):
+        st = collections.Counter({c: st[c] + 1 for c in a})             # times in a row
+        for c in a: K[min(st[c], 3)].append((c in b, base[c])); v = C[c][min(st[c], 2)]; v[0] += c in b; v[1] += 1; x[0] += c in b; x[1] += 1; x[2] += base[c]
+    if x[1]: site.append(x)
+site = np.array(site); w = site.sum(0); S.put("pairs", int(w[1]), ",d"); S.put("rep", 100 * w[0] / w[1], ".0f"); S.put("exp", 100 * w[2] / w[1], ".0f"); lo, hi = boot(site, lambda x: 100 * x[:, 0].sum() / x[:, 1].sum(), 500); S.put("rep_lo", lo, ".1f"); S.put("rep_hi", hi, ".1f"); P = []
+for k in (1, 2, 3): v = np.array(K[k], float); P.append((k, 100 * v[:, 0].mean(), 100 * v[:, 1].mean(), len(v))); S.put(f"k{k}", P[-1][1], ".0f"); S.put(f"b{k}", P[-1][2], ".0f"); S.put(f"n{k}", len(v), ",d")
+top = [c for c in sorted(base, key=lambda c: -base[c]) if C[c][2][1] >= 50][:8]; rate = lambda c, k: 100 * C[c][k][0] / C[c][k][1]          # compare each kind of finding with itself
+for k in (1, 2): S.put(f"w{k}", np.mean([rate(c, k) for c in top]), ".0f")
+S.put("ntop", len(top)); S.put("rise", sum(rate(c, 2) > rate(c, 1) for c in top)); od = sorted(base, key=lambda c: -base[c]); S.put("top5", 100 * sum(base[c] for c in od[:5]) * N / tf, ".0f"); S.put("codes", len(base)); short = {"10F": "Unclean non-food surface", "08A": "Conditions for pests", "06D": "Unwashed food surface", "02G": "Cold food too warm", "06C": "Food not protected", "10B": "Plumbing", "02B": "Hot food too cool", "04L": "Mice"}
+J = [(c, short.get(c, c), 100 * base[c], rate(c, 1), rate(c, 2)) for c in top]; [print(j[0], name[j[0]][:150]) for j in J if j[0] not in short]
+gaps = [(np.datetime64(b) - np.datetime64(a)).astype(int) for v in I.values() for a, b in zip(sorted(v), sorted(v)[1:])]; S.put("gap", np.median(gaps) / 30.4, ".0f"); sp = max(J, key=lambda j: j[3] / j[2]); S.put("spn", sp[1].lower()); S.put("spb", sp[2], ".0f"); S.put("spr", sp[3], ".0f")
+S.put("rowsT", " \\\\ ".join(f"{j[1]} & {j[2]:.0f} & {j[3]:.0f} & {j[4]:.0f}" for j in J)); S.data(["code", "short_name", "share_of_all_inspections", "back_after_1", "back_after_2_or_more"], J)
+fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.9), gridspec_kw={"width_ratios": [1, 1.15]}); x = np.arange(3); b = ax[0].bar(x - .19, [p[1] for p in P], width=.36, color=BLUE); ax[0].bar_label(b, fmt="%.0f", fontsize=8); ax[0].bar(x + .19, [p[2] for p in P], width=.36, color=GRAY); ax[0].legend(["Came back", "Rate at all sites"], fontsize=7.5, loc="upper left"); ax[0].set_xticks(x, ["1st", "2nd", "3rd or more"]); ax[0].grid(axis="x", visible=False); ax[0].set(xlabel="Times in a row with this finding", ylabel="Found again next time (%)", ylim=(0, max(p[1] for p in P) * 1.35), title="Each repeat makes the next more likely")
+J2 = sorted(J, key=lambda j: j[3]); yy = np.arange(len(J2)); ax[1].hlines(yy, [j[2] for j in J2], [j[3] for j in J2], color="#c9c8c2", lw=2); ax[1].plot([j[2] for j in J2], yy, "o", color=GRAY); ax[1].plot([j[3] for j in J2], yy, "o", color=BLUE); ax[1].set_yticks(yy, [j[1] for j in J2], fontsize=7.5); ax[1].grid(axis="y", visible=False); ax[1].set(xlabel="All sites (gray), after one finding (blue), %", title="By kind of finding"); fig.tight_layout(); S.save(fig)

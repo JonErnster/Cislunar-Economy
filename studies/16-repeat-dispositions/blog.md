@@ -1,43 +1,41 @@
-# If you've accepted it three times, change the drawing
+# Found it twice? You'll probably find it again
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-A part comes in a hair out of tolerance. Engineering looks, says it's fine, use it. Next month, same feature, same hair, same answer. The month after that? You know.
+Something gets flagged. You fix it. Next time around, there it is again. Fixed it. Again.
 
-![Left: events that a catalog of past acceptances covers and its wrong accepts on drifting features. Right: weekly nonconformances with and without a third-strike rule.](figure.png)
+![Left: a finding comes back in 28, 44 and 51 percent of cases after one, two and three or more times in a row. Right: for eight kinds of finding, the rate after one finding is above the rate at all sites.](figure.png)
 
-Every one of those is a good decision. Put together, they're a bad one.
+At what point do you admit the fix isn't fixing it?
 
-## The tempting shortcut
+New York City publishes every restaurant inspection, so I followed the repeats through 46,768 of them. (I also learned things about restaurants I can't unlearn.)
 
-If we always say yes, why not keep a list and wave these through?
+## Once is once. Twice is a pattern.
 
-I tested that on a pile of fake quality records. After three yeses in a year, the next one gets an automatic yes. Overall it was wrong only 4.4% of the time. Sounds great.
+When an inspector finds something, how often is it back at the next yearly visit?
 
-But there are two stories hiding in there. Sometimes the tolerance is just tighter than it needs to be. On those, the list was wrong about 1.2% of the time. And sometimes the process is slowly wandering off. On those it was wrong 26% of the time.
+- Found it once: 28%
+- Twice in a row: 44%
+- Three or more: 51%
 
-From the outside they look exactly the same. A wandering process gives you a lovely track record right up until it doesn't.
+By the third time, it's a coin toss whether it's ever going away on its own.
 
-## Third strike
+Mice are the best example. They turn up in 16% of all inspections. But if a place had mice last time? 31%. The mice didn't get the memo about the corrective action.
 
-So here's the other idea. The third time you accept the same thing in a year, somebody has to make a real decision:
+## Three strikes
 
-- Change the drawing.
-- Change the process.
-- Or write down why you can't, and sign it.
+We do this with parts, too. Same feature, same ding, same "use as is," over and over. Each one gets its own careful review, and nobody ever adds them up.
 
-What you can't do is shrug and accept it again.
+So here's the rule I like:
 
-In my model that got rid of 29% of all the quality events, as long as the fix took about eight weeks. Drag it out to half a year and it's still 23%.
+1. **First time:** fix it.
+2. **Second time in a row:** fix it a *different* way. The first way didn't hold.
+3. **Third time:** somebody with the authority to change something has to decide. Change the process, change the design, change the limit, or put your name on living with it.
 
-I like it because you don't have to know up front which story you're in. Making the decision forces somebody to go find out.
-
-## Start with a sort
-
-Pull a year of acceptances. Sort by part and feature. Look at the top ten. I'd bet you already know a few of them by heart.
+Accepting it is fine! Sometimes the limit's just wrong. But accept it on purpose, once, and stop paying for the same conversation.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [NYC Open Data, Restaurant Inspection Results](https://data.cityofnewyork.us/d/43nn-pn8j), Department of Health and Mental Hygiene. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

@@ -2,49 +2,49 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{07}{Acceleration from a Webcast}{How to recover a launch profile from the speed on the screen}{launch telemetry, numerical differentiation, smoothing, outliers, optical character recognition}
+\studyhead{07}{Acceleration from a Webcast}{How long must the smoothing window be? Speed readings from 44 public launches}{numerical differentiation, smoothing, telemetry, launch vehicles}
 \begin{abstract}
-Launch webcasts show the speed of the vehicle on the screen. A viewer who reads the numbers from each frame can compute the acceleration from their slope. This paper finds the main error of that method on a made-up ascent with a known answer. Rounding of the display is a small problem. One wrong digit is a large one. With \val{err}\% misread frames, the best window for the raw readings is \val{raw_w} seconds and the error is \val{raw_e}~m/s$^2$. After a median filter removes the misread values, the best window is \val{fix_w} seconds and the error is \val{fix_e}~m/s$^2$. Long windows also hide the peak: a true maximum of \val{peak}~m/s$^2$ reads \val{peak48} with a 48-second window.
+A launch webcast shows the speed of the rocket. The change of that speed is of interest, but a direct difference of the readings gives mostly noise. This study uses \val{frames} readings from \val{n} public launches and asks how long the smoothing window must be. With a straight-line fit over half a second, the jitter is \val{j05}~m/s$^2$. Over four seconds it is \val{j4}~m/s$^2$, \val{jr} times less. A longer window starts to cut the peak: a window of 16 seconds loses \val{l16}\% of it and one of 48 seconds loses \val{l48}\%. A window of four to eight seconds is a good choice for these data.
 \end{abstract}
-\keywords{launch telemetry, numerical differentiation, smoothing, outliers, optical character recognition}
+\keywords{numerical differentiation, smoothing, telemetry, launch vehicles}
 
 \section{Question}
-Speed on a screen looks like good data. It is dense, it has a unit, and it covers the full ascent. Its derivative is more interesting than the speed, because it shows throttle changes, engine cutoff and stage separation. A derivative also makes noise larger. This paper asks which error dominates, how to remove it, and which window to use.
+What window gives a clean acceleration from the speed on a screen and does not hide the events of the flight?
 
 \section{Related work}
-Savitzky and Golay showed that a least-squares line or polynomial in a moving window gives a smooth derivative at low cost \citep{savitzky1964}. A longer window decreases the noise and increases the bias. Most guides give advice for Gaussian noise. Text that a program reads from video has a different noise: nearly all values are exact, and a few are wrong by thousands.
+Savitzky and Golay showed that a local polynomial fit smooths and differentiates in one step \citep{savitzky1964}. The window is the only important choice. Short windows keep the noise and long windows remove real events.
 
-\section{Model}
-The synthetic ascent lasts 420 seconds. Acceleration rises to a maximum, dips once for a throttle change, falls at the cutoff of the first stage, and rises again. The display shows speed in kilometers an hour, twice a second. A read error changes one digit of the number to a random other digit, in \val{err}\% of the frames. The slope over a window with readings $x_i$ at times $\tau_i$ from the center is
-\begin{equation} \hat a = \frac{\sum_i \tau_i x_i}{\sum_i \tau_i^2}. \end{equation}
-For rounding with step $q$, the standard error of this slope is $q/\sqrt{12\sum_i\tau_i^2}$. The cleaning step compares each reading with the median of the nine readings around it. If the difference is more than 60~m/s, the median replaces the reading.
+\section{Data}
+The collection has files for \val{dirs} launches, with the time, the speed and the altitude read from the video \citep{telemetry}. The study uses the part from liftoff to the end of the first burn. It keeps the \val{n} launches with a dense record and no gap longer than 1.5 seconds. The screen shows whole kilometers per hour in most launches, so the smallest step is \val{step}~km/h. Fifteen pairs of readings jump by more than 5~m/s, which points to an error of the reader.
+
+\section{Method}
+At each point, the script fits a straight line to the readings in a window of $w$ seconds. The slope is the change of speed. The jitter is a robust standard deviation from the second differences of the slope at steps of half a second. A smooth curve gives almost zero. The peak is the 99.5th percentile of the slope over the burn. The loss compares each launch with its own value at four seconds.
 
 \section{Results}
-\tab{Root mean square error of the acceleration, in m/s$^2$.}{lcccc}{
-Input & Best window (s) & Error at best & Error at 4 s & Error at 16 s\\\midrule
-No read errors, 1 km/h display & \val{ideal_w} & \val{ideal_e} & \val{ideal_4} & \val{ideal_16}\\
-Raw reader output & \val{raw_w} & \val{raw_e} & \val{raw_4} & \val{raw_16}\\
-Cleaned, 1 km/h display & \val{fix_w} & \val{fix_e} & \val{fix_4} & \val{fix_16}\\
-Cleaned, 100 km/h display & \val{coarse_w} & \val{coarse_e} & \val{coarse_4} & \val{coarse_16}}
+\tab{Jitter and peak for each window, median of the launches.}{lccc}{
+Window (s) & Jitter (m/s$^2$) & Peak (m/s$^2$) & Peak lost (\%)\\\midrule
+0.5 & \val{j05} & \val{p05} & \\
+1 & \val{j1} & \val{p1} & \\
+2 & \val{j2} & \val{p2} & \\
+4 & \val{j4} & \val{p4} & \val{l4}\\
+8 & \val{j8} & \val{p8} & \val{l8}\\
+16 & \val{j16} & \val{p16} & \val{l16}\\
+32 & \val{j32} & \val{p32} & \val{l32}\\
+48 & \val{j48} & \val{p48} & \val{l48}}
 
-\subsection{Rounding is small}
-For a 16-second window, the theory gives an error from rounding of \val{theory16}~m/s$^2$. That is less than one part in a thousand of a typical acceleration. With no read errors, the shortest window in the test is the best, and what is left is bias at the sharp changes.
+\subsection{The noise falls fast}
+From half a second to four seconds the jitter falls by a factor of \val{jr}. After eight seconds there is almost nothing left to remove (Table~\ref{tab}).
 
-\subsection{One wrong digit is large}
-The largest misread value in the example is wrong by \val{maxraw}~m/s, because the error can fall on the first digit. The slope over four seconds then has an error of \val{raw_4}~m/s$^2$ (Table~\ref{tab}). A person who sees this will make the window longer until the curve looks smooth. The curve at \val{raw_w} seconds does look smooth and is still wrong by \val{raw_e}~m/s$^2$. The median filter reduces the largest error to \val{maxfix}~m/s and permits a window eight times shorter.
+\subsection{The events go away}
+Figure~\ref{fig} shows one launch. The engines reduce their thrust near the time of the highest air load and again before the end of the burn. At four seconds the last dip is clear. At 32 seconds it is shallow and wide.
 
-\subsection{A window hides the peak}
-The true maximum before cutoff is \val{peak}~m/s$^2$. A 16-second window reads \val{peak16} and a 48-second window reads \val{peak48}. A smooth curve with a long window will therefore understate the peak load by a fifth.
-
-\fig{Left: the true acceleration and two windows on cleaned data. Right: the error for each window length.}
+\fig{Left: the change of speed of one launch with three windows. Right: the jitter that remains and the peak that is lost, median of all launches.}
 
 \section{Discussion}
-The order of the steps is the result. Remove the wrong readings first. Then choose the shortest window that gives an acceptable noise. State the window next to each peak value, because the peak depends on it. If the source shows a coarse number, such as thousands of kilometers an hour, the rounding becomes important again and the window must be longer.
-
-A second check is cheap. Integrate the acceleration and compare the result with the speed on the screen at the end. The check finds a time error, which no filter on the speed can find.
+A practical rule: start with a window of four seconds, double it, and look at what goes away. If the curve gets smoother and the events stay, use the longer one. The same rule fits a sensor on a machine. The correct window depends on the shortest event that the reader wants to see.
 
 \section{Limits}
-The display speed is relative to the ground, so the slope of its magnitude is only the acceleration along the path. It leaves out gravity and the turn, and it is not the load that a passenger feels. The threshold of 60~m/s suits this frame rate and must change with another rate. The model does not include dropped frames, a delayed display or interpolation by the broadcaster. Before a person publishes values from a real webcast, the terms of use of that webcast apply.
+The value here is the change of the speed on the screen. An accelerometer on the rocket shows more, because it also feels the support against gravity and the turn of the path. The speed on the screen is relative to the surface of the Earth in most webcasts. The files come from a volunteer project and not from the launch company. The four-second reference has a small loss of its own.
 
-\studytail{All data in this paper is synthetic. The ascent profile is made up and does not describe any real vehicle. No recording was used.}
+\studytail{The data is the public collection Telemetry-Data \citep{telemetry}, which holds speed and altitude readings taken from the screen of public launch webcasts. Its license is the Unlicense.}
 \end{document}

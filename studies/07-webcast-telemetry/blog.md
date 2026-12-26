@@ -1,37 +1,35 @@
-# You can pull g-force off a launch webcast (if you clean it first)
+# You can pull acceleration off a launch webcast (if you clean it first)
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-Rocket webcasts put the speed right there on the screen. Read it frame by frame, take the slope, and you've got acceleration. Free telemetry!
+You know the speed number in the corner of a launch webcast? It turns out you can get the rocket's acceleration out of it. You just can't do it the obvious way.
 
-![Left: true acceleration with short and long smoothing windows. Right: error against window length for raw and cleaned readings.](figure.png)
+![Left: the change of speed of one launch with three smoothing windows. Right: jitter falls and the lost peak rises as the window gets longer.](figure.png)
 
-Almost. I wanted to know how wrong you'd be, so I invented a launch where I know the exact answer and pretended to read it off a video.
+The obvious way is to subtract each reading from the next one. You get a hairy mess. The screen rounds to whole kilometers per hour, so the number sits still, then jumps, then sits still.
 
-## Rounding isn't your problem
+## The fix is a window
 
-I figured the display rounding to the nearest km/h would hurt. It's nothing. It adds something like 0.0029 m/s² of error over a 16-second window.
+Take a few seconds of readings, draw the best straight line through them, and use its slope. Slide it along. Done.
 
-## One bad digit is your problem
+The whole question is how many seconds. Somebody's shared the readings from a bunch of public launches, so I tried it on 44 of them.
 
-Software that reads numbers off video gets a digit wrong now and then. Say 3% of frames. If it's the first digit, you're off by thousands. In my example the worst miss was 19,444 m/s, which is a very exciting half second for the crew.
+- **Half a second:** still jumpy.
+- **Four seconds:** 24 times calmer, and you can still see the engines throttle down.
+- **48 seconds:** beautifully smooth, and 9% of the peak is gone.
 
-The natural fix is to smooth harder. I had to go all the way to a 48-second window to calm it down, and it was still off by 4.52 m/s².
+That last one's the trap. The longer the window, the prettier the chart, and the less of the launch is left in it.
 
-The better fix takes one line. Compare each reading to the middle value of its neighbors. If it's way off, throw it out. After that I could use a 6-second window and the error dropped to 1.07.
+## So, four to eight seconds
 
-Clean first, smooth second. That's the whole lesson.
+That's what I'd use here. For your own data, start short and keep doubling. When something real disappears, back up one.
 
-## Smoothing eats the peak
+I think about this with shop sensors all the time. Someone averages a signal over an hour because the chart looks cleaner, and the ten-second spike that broke the tool never shows up.
 
-This one's sneaky. The true peak was 27.9 m/s². A 48-second window said 22.2. The curve looked lovely and it was a fifth too low. So whenever you quote a peak, say what window you used.
-
-One more thing before you try it. Screen speed is measured against the ground, so you're getting acceleration along the path. What the crew feels is a different number, because gravity's in there too.
-
-It's a great weekend project. Just clean your data before you fall in love with the plot.
+One honest note: this is how fast the number on the screen changes. A person riding along would feel something different, since they'd feel gravity too. Lucky them.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Telemetry-Data](https://github.com/shahar603/Telemetry-Data), readings from public launch webcasts. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

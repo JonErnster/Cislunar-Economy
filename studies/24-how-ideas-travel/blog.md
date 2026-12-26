@@ -1,45 +1,42 @@
-# Fifty installs and nobody's using it
+# 364,812 installs, and nothing's built on it
 
-*Jonathan Ernster · December 25, 2026*
+*Jonathan Ernster · December 26, 2026*
 
-"Fifty people installed it!" Great. Did anybody *use* it?
+You share a little tool at work. A few weeks later someone says, "It's got fifty installs!" High five.
 
-![Left: share of tools that other authors reuse in three libraries with equal installs. Right: handoffs needed in each arm of a pilot against the reuse rate to detect.](figure.png)
+![Left: installs against the number of other packages that use each package. Right: for 63 of the 100 most installed packages, a person asked for less than 10 percent of the installs.](figure.png)
 
-If the thing gets installed for everyone automatically, that number tells you how many laptops you have.
+But what did those fifty people *do* with it?
 
-I wanted to see what would tell you whether good ideas are getting around. So I made three pretend libraries of shared tools. Same number of tools, same number of authors, same 50 installs.
+I went to a place with real numbers. Homebrew is how a lot of developers install software on their Macs, and it publishes its counts. 82 million installs in 90 days, across 8,296 packages.
 
-- **A sharing crowd:** other people reuse 53% of the tools.
-- **One superstar:** 44%.
-- **Everybody in their own corner:** 8%.
+## Most installs weren't anyone's idea
 
-On the install chart they're identical triplets.
+Somebody typed the package's name in only 34% of those installs. The rest just came along for the ride, because some other package needed them.
 
-## Take away the superstar
+In the top 100, 63 packages were almost never asked for by name.
 
-The first two look close. So I asked what happens if you remove the one person who does the most borrowing. The sharing crowd drops to 43%. The superstar library falls to 22%.
+## Two kinds of popular
 
-That's a library with one very enthusiastic friend. Lovely person. Terrible plan.
+**pipx** got 364,812 installs. People asked for it basically every time. Number of other packages built on it: 0.
 
-## Don't draw the hockey stick
+**certifi** got 284,466. Hardly anyone asked for it. Number of packages built on it: 257.
 
-I also tried predicting where adoption would end up from the first fifteen weeks. I landed within 20% of the truth about one time in five. If somebody shows you an early curve with a dotted line shooting up and to the right, smile and ask again in three months.
+Pretty close on the install chart, and they're completely different stories. One's a tool people love. The other's a brick in everybody's wall.
 
-## Run a real test
+And 82% of packages have nothing else in the library built on them at all. Plenty of those are great! They just aren't bricks.
 
-Say you think a one-page card with an example will help tools catch on. Flip a coin each time you hand something off: card or no card. Check back in four weeks.
+## What to count instead
 
-You need about 39 handoffs on each side if you expect a big jump. Expecting a small one? Closer to 400. Ten is a story.
+If you're sharing scripts or templates or AI skills with your team, skip the install number and ask two questions:
 
-## The one number I'd report
+1. Did anyone go looking for it?
+2. Did anyone build something on top of it?
 
-"This month, nine people used something a coworker made, for the first time."
-
-It'll be small at first. That's okay. It's the number you built the library for.
+The second one's my favorite. When somebody takes your thing and makes a better thing, that's an idea moving. One of those beats fifty installs.
 
 ---
 
-*Every number here comes from made-up data and a script with a fixed seed. Nothing describes a real company, plant or person. An AI coding agent helped me with the code and the draft.*
+*Every number here comes from real public data. Source: [Homebrew formulae and analytics](https://formulae.brew.sh/analytics/), 90 days to December 26, 2026. An AI coding agent helped me with the code and the draft.*
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Run the model](model.py) · [All studies](../README.md)

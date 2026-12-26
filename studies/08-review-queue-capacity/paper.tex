@@ -2,49 +2,48 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{08}{Capacity for a Review Queue}{A plan built on averages has an even chance to fail}{queueing, backlog, capacity planning, quality review}
+\studyhead{08}{Capacity for a Review Queue}{How often does a plan built on averages fail? 24 years of FDA device reviews}{queues, backlog, capacity planning, Little's Law, regulatory review}
 \begin{abstract}
-A review group has \val{L0} open items, gets \val{lam} new ones a week and wants to have \val{target} or fewer. The usual plan divides the excess by the number of weeks and adds the result to the arrivals. This paper shows on a simple model that such a plan has about a \val{pdet6}\% chance to succeed. For an 80\% chance in six weeks the group must close \val{c80_6} items a week and not \val{det6}. For the same chance in twelve weeks it must close \val{c80_12}. The place of the added capacity also has a large effect. In a review with three stages, more people in the approval stage change nothing if the closure stage is the limit.
+A team with a backlog of reviews often plans to close as many items a week as arrive on average. This study tests that plan on \val{weeks} weeks of real arrivals: the device notifications (510(k)) that the US Food and Drug Administration received from 2001 to 2024. A plan based on the average of the last 26 weeks falls behind the arrivals in \val{fail12}\% of the 12-week periods. To hold in 80\% of the cases, the plan needs \val{qp12}\% more closures than the average. A margin that was chosen on the years before 2013 held in \val{bt12}\% of the later periods.
 \end{abstract}
-\keywords{queueing, backlog, capacity planning, quality review}
+\keywords{queues, backlog, capacity planning, Little's Law, regulatory review}
 
 \section{Question}
-A backlog of reviews has a visible count, so groups set targets on it. The plan is often one division. Arrivals and closures both vary from week to week, and a plan on averages does not say how likely it is to succeed. This paper asks three questions. What is the chance of success of the average plan? Which weekly rate gives 80\% or 95\%? Where in the process must the capacity go?
+How many reviews must a team plan to close each week so that the backlog does not grow in the next quarter?
 
 \section{Related work}
-Little's Law connects the number of open items $L$, the arrival rate $\lambda$ and the mean age at closure $W$ as $L=\lambda W$ \citep{little1961}. It turns a target for the count into a target for the age. Staffing for a service with random arrivals needs capacity above the mean load, and the margin grows with the wanted service level \citep{green2007}. A constraint sets the output of a line, and capacity in any other stage does not change that output \citep{hopp2011}.
+Little's Law links the backlog, the arrival rate and the waiting time \citep{little1961}. It holds for averages over a long time. Staffing models for services add a margin for the variation of the arrivals \citep{green2007}.
 
-\section{Model}
-Let $L_t$ be the open count at the end of week $t$, with $L_0=\val{L0}$. Each week
-\begin{equation} L_t = \max\{0,\;L_{t-1} + A_t - c\,\xi_t\},\qquad A_t\sim\text{Poisson}(\val{lam}), \end{equation}
-where $c$ is the planned number of closures and $\xi_t$ is a gamma variable with a mean of 1 and a coefficient of variation of 0.45. The success of a plan is $L_T\le \val{target}$. The average plan is $c=\lambda+(L_0-\val{target})/T$. A second model has three stages in line: draft, approve and close. Each stage works only on its own queue. In the base case, draft and approve can do 15 items a week and close can do 10. The items at the start are 15, 20 and 45.
+\section{Data}
+The FDA publishes each cleared 510(k) with the date received and the date of the decision \citep{fda510k}. The file has \val{rec} records since 1996. The study counts arrivals and decisions for each week from January 2001 to December 2024. On average \val{lam} arrive in a week, with a standard deviation of \val{sdw}. The number in progress has a mean of \val{lvl} and moves between \val{lmin} and \val{lmax}.
+
+\section{Method}
+For each week the plan takes the mean arrivals of the last 26 weeks and closes that number in each of the next $k$ weeks. The plan fails if more items arrive than it closes. The margin for 80\% is the extra closure rate that covers the arrivals in 80\% of the periods. A second test chooses the margin on the weeks before 2013 and uses it on the weeks after that.
 
 \section{Results}
-\tab{Closures a week for each target, and the chance that the average plan succeeds.}{lcccc}{
-Time & Average plan & Its chance (\%) & For an 80\% chance & For a 95\% chance\\\midrule
-6 weeks & \val{det6} & \val{pdet6} & \val{c80_6} & \val{c95_6}\\
-12 weeks & \val{det12} & \val{pdet12} & \val{c80_12} & \val{c95_12}}
+\tab{Plans for 6, 12 and 26 weeks.}{lccc}{
+ & 6 weeks & 12 weeks & 26 weeks\\\midrule
+Plans on the average that fail (\%) & \val{fail6} & \val{fail12} & \val{fail26}\\
+Margin to hold in 80\% of the cases (\%) & \val{qp6} & \val{qp12} & \val{qp26}\\
+Margin to hold in 90\% of the cases (\%) & \val{q906} & \val{q9012} & \val{q9026}\\
+Later plans that held with the 80\% margin (\%) & \val{bt6} & \val{bt12} & \val{bt26}}
 
-\subsection{The average plan}
-The average plan ends near the target on average, so about half of the possible outcomes are above it (Table~\ref{tab}). More time decreases the weekly rate and does not improve the chance, because the plan still has no margin. The margin for 80\% is approximately three items a week for six weeks and two items a week for twelve weeks. A group with steadier output needs less. With a coefficient of variation of 0.15, the rate for 80\% in six weeks falls from \val{c80_6} to \val{c80low}.
+\subsection{The average plan is a coin toss}
+A plan with no margin fails in about half of the cases for each length (Table~\ref{tab}). This is what an average means: half of the results are above it.
 
-A group that closes exactly as many items as arrive has a \val{drift}\% chance to reach the target in twelve weeks. An equal rate keeps the backlog.
+\subsection{Real arrivals vary more than theory}
+If the arrivals were independent, the weekly standard deviation would be about \val{pois}. The real one is \val{sdw}. Over 12 weeks, the error of the plan is \val{sd12} reviews, against \val{th12} in theory. A margin from a standard formula is too small here.
 
-\subsection{The place of the capacity}
-With the base capacities, the open count after twelve weeks is \val{base_end}. Five more items a week in approval give \val{appr_end}, no change. Items leave the approval stage faster and wait at the closure stage. The same five items in closure give \val{close_end} open items and a \val{close_p}\% chance of success. A report that shows only the total cannot tell these cases apart. A report with a count for each stage can.
+\subsection{Little's Law}
+The mean time in review is \val{days} days. With the arrival rate, Little's Law gives \val{little} reviews in progress. The count gives \val{lvl}.
 
-\subsection{A target for the age}
-At \val{lam} arrivals a week, \val{L0} open items mean an average age at closure of \val{W0} days, and \val{target} items mean \val{W1} days. A group that wants an age of 7 days can hold at most \val{K2} open items.
-
-\fig{Left: the chance to reach the target. The dots are the average plan. Right: mean open items when five more items a week go to one stage.}
+\fig{Left: reviews in progress. Right: the share of plans that hold, against the margin above the average arrivals.}
 
 \section{Discussion}
-A plan for a backlog must state four numbers: the target, the date, the weekly rate and the chance of success. The fourth number is usually missing. If the group cannot reach the rate for 80\%, it should move the date or remove arrivals. Fewer arrivals help each week and have no training time.
-
-Before a manager adds people, one count for each stage is necessary. The stage with the queue that grows is the place. In the example the visible work is approval, because approval has names and meetings. The limit is closure, which has neither.
+Plan for a chance and say it aloud: ``With this capacity we have an 80\% chance to hold the backlog.'' The margin is small, \val{qp12}\% for a quarter, and it changes the chance from a half to four of five. Take the margin from the errors of the own past plans. No formula is necessary.
 
 \section{Limits}
-Arrivals are independent from week to week. A real event can bring many items at one time, which makes the necessary margin larger. All items need equal work. The model assumes that more capacity does not reduce the quality of the review. The three-stage model lets an item pass through several stages in one week, which is optimistic for slow processes.
+The file has only the notifications that the FDA cleared, so the real number of arrivals is higher. The time in review includes time in which the company answers questions. Notifications from late 2024 with a later decision are in the file only if the decision came before the download. The margin applies to a team that can close at a constant rate.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the 510(k) Premarket Notification file of the US Food and Drug Administration \citep{fda510k}. It is a work of the US government.}
 \end{document}

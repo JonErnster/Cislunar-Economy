@@ -2,49 +2,50 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{14}{Did the Action Work, and Did It Last?}{Closing improvement actions on evidence}{corrective action, intervention analysis, statistical power, continuous improvement}
+\studyhead{14}{Did the Action Work, and Did It Last?}{Bus lane cameras and bus speed on 44 New York City routes}{intervention analysis, difference in differences, regression to the mean, transit}
 \begin{abstract}
-Improvement boards close an action when somebody finishes the task. This paper asks what a closure on evidence would need. On synthetic weekly series, an action improves one machine out of eight by 1.5 standard deviations. After twelve weeks, the series of that machine shows the gain with a chance of \val{pw_own12}\%. The series of the whole shop shows it with a chance of \val{pw_shop12}\%. The second part follows an action whose gain fades between week 8 and week 20. The closed record claims the full gain. The true mean gain over 40 weeks is \val{claim}\% of the claim. A simple check after closure finds the fade in \val{found_b}\% of the cases at a median of week \val{wk_b}, and it raises a false alarm on \val{fr_b}\% of the actions that did last, if the gain is large.
+Teams often close an action when the work is done, and sometimes when the first number looks better. This study follows one real action for a year: cameras on buses that fine drivers who block the bus lane or the stop. It covers \val{n} New York City routes that got cameras from June 2022, and compares their weekday speed with other routes in the same borough. Three months after the start the gap is \val{e1} points (\val{e1_lo} to \val{e1_hi}). After ten to twelve months it is \val{e3} points (\val{e3_lo} to \val{e3_hi}). It was \val{pre} points before the start. The mean speed of the whole route shows no clear effect. Of the \val{won} routes with an early gain of more than two points, \val{kept} kept it.
 \end{abstract}
-\keywords{corrective action, intervention analysis, statistical power, continuous improvement}
+\keywords{intervention analysis, difference in differences, regression to the mean, transit}
 
 \section{Question}
-A team closes many actions in a year and reports the sum of their benefits. The shop does not feel better by that sum. Three explanations are possible. The action did nothing, the measure could not see what it did, or the gain did not last. This paper asks which measure and which period can separate these cases.
+Can a team see from a normal performance number that an action worked, and does an early gain predict a lasting one?
 
 \section{Related work}
-Box and Tiao gave the method to estimate the effect of an intervention on an autocorrelated series \citep{box1975}. Repenning and Sterman described why gains fade: the pressure for output takes the time that the improvement needs, and the loss appears later than the gain \citep{repenning2001}. The control chart gives the baseline and its noise \citep{shewhart1931}.
+Box and Tiao gave the method for the effect of an event on a time series \citep{box1975}. Repenning and Sterman describe why improvement programs fade after a good start \citep{repenning2001}.
 
-\section{Model}
-A metric $x_t$ has unit variance and a lag-one correlation of $\rho=0.3$. The baseline has 30 weeks. After the action there are $n$ weeks. The test compares the two means with the standard error
-\begin{equation} \mathrm{SE}(n)=\sqrt{\frac{f_{30}}{30}+\frac{f_n}{n}},\qquad f_k = 1+2\sum_{j=1}^{k-1}\left(1-\tfrac{j}{k}\right)\rho^{j}, \end{equation}
-and accepts the gain if the difference is more than 1.96 standard errors. The machine is one of eight. On the shop series, its gain is diluted to \val{dil} standard deviations.
+\section{Data}
+The MTA publishes the miles and the hours of each bus route for each month since 2015, and the date on which cameras started on a route \citep{mtaspeeds,mtacameras}. The study uses weekday trips and leaves out express trips. The data has \val{routes} routes. Cameras started on \val{cams} of them, and \val{n} have a start date from June 2022 with one full year of data after it. The other \val{ctl} routes with no cameras are the comparison.
 
-For the fade, the full gain holds for eight weeks, then falls in a straight line to zero at week 20. The check takes a four-week mean. If the mean is below the midpoint of the old level and the new level two times in a row, the action opens again.
+\section{Method}
+For each route the script compares the speed of a month with the same calendar month in the last year before the cameras. It subtracts the median of the same change for the comparison routes in the same borough. A positive gap means that the route did better than its neighbors. The intervals come from 2,000 resamples of the routes.
 
 \section{Results}
-\tab{Chance to see a real gain of 1.5 standard deviations on one of eight machines, and the smallest gain with an 80\% chance.}{lccc}{
-Weeks after the action & Machine series (\%) & Shop series (\%) & Smallest visible gain ($\sigma$)\\\midrule
-4 & \val{pw_own4} & \val{pw_shop4} & \val{mde4}\\
-12 & \val{pw_own12} & \val{pw_shop12} & \val{mde12}}
+\tab{Speed against the comparison routes, mean of the routes with cameras (points).}{lcc}{
+Period & Gap & 95\% interval\\\midrule
+Months 6 to 1 before the start & \val{pre} & \val{pre_lo} to \val{pre_hi}\\
+Months 1 to 3 after & \val{e1} & \val{e1_lo} to \val{e1_hi}\\
+Months 4 to 9 after & \val{e2} & \val{e2_lo} to \val{e2_hi}\\
+Months 10 to 12 after & \val{e3} & \val{e3_lo} to \val{e3_hi}}
 
-\subsection{Measure where the action was}
-The whole-shop series cannot see a good action on one machine (Table~\ref{tab}). With 12 weeks of data it finds the gain in fewer than one of four cases. A team that uses this series will conclude that its good actions do nothing. When an action truly does nothing, the test accepts it in \val{false}\% of the cases.
+\subsection{No clear effect on this number}
+The gap after the start is not larger than the gap before it (Table~\ref{tab}). An effect of about one point or more on the mean speed of a whole route would show here.
 
-\subsection{Small gains need other evidence}
-With 12 weeks, only gains above \val{mde12} standard deviations have a good chance to show. Many useful actions are smaller. They need direct evidence at the cause: count the event that the action was meant to stop.
+\subsection{Half of the routes look like a success}
+After three months, \val{up3}\% of the routes are better than their neighbors. A team that looks at one route at a time can report a success for each of them. Even a route with no cameras changes by \val{noise}\% (one standard deviation) over two months, by chance and season.
 
-\subsection{Gains fade in silence}
-The check finds each faded gain (\val{found_a}\% for a small gain, \val{found_b}\% for a large one) at a median of week \val{wk_a} after the action, before the gain is completely lost. False alarms are the cost. For a gain of 2.5 standard deviations, \val{fr_b}\% of the lasting actions open again within the 40 weeks. For a gain of 1.5 standard deviations, \val{fr_a}\% do. The check is thus useful for large gains only.
+\subsection{Early gains fade}
+Of the \val{won} routes with more than two points in the first three months, \val{kept} still had more than two after ten to twelve months, and \val{gone} had lost everything (Figure~\ref{fig}).
 
-\fig{Left: the chance to see the gain on two series. The dotted line is 80\%. Right: one synthetic action that closed at week 8 and then faded.}
+\fig{Left: the mean gap for each month from the start, with its 95\% interval. Right: the gain of each route in months 1 to 3 and in months 10 to 12. On the line, the gain is the same.}
 
 \section{Discussion}
-A record for an action needs five fields: the metric at the place of the action, the baseline, the expected gain, the date of the test, and the date of the check after closure. A task with no expected gain can still be a good task. It should close as done and make no claim.
+This result does not show that the cameras fail. It shows that the mean speed of a route is a weak test for them. The cameras act on the parts of a route with a bus lane and on blocked stops. Good tests are the speed on those blocks, the number of blocked lanes, or crashes.
 
-The sum of the claims in a yearly report should count only the gains that passed the second check. In the example, a report with no second check is wrong by a factor of almost three.
+The lesson for an action list is the same. Before the action starts, write down which number will move, by how much and by when, and what the number does with no action. Look again after a year. Close the action only then.
 
 \section{Limits}
-The series has no season and no other change at the same time. In a real shop several actions occur together, and a comparison with similar machines that had no action is stronger than a before and after test. The form of the fade is an assumption. The false alarm rate of the check depends strongly on the correlation of the series, so each user should compute it on a quiet period of the metric.
+The cameras did not start at random: the MTA chose the routes. Drivers can also change their behavior on routes with no cameras, which hides an effect. Some routes can have a new bus lane or other work at the same time. Congestion pricing began in Manhattan in January 2025, and the comparison within a borough removes only a part of that. The study does not use the MTA's own evaluation, which can measure other parts of the route.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is MTA Bus Speeds, dataset cudb-vcni \citep{mtaspeeds}, and MTA Bus Automated Camera Enforced Routes, dataset ki2b-sg5y \citep{mtacameras}, under the terms of use of New York State Open Data.}
 \end{document}

@@ -2,48 +2,51 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{18}{Point to the Rule}{Copied rules, stale instructions, and the review work that keeps them current}{configuration management, documentation, AI agents, instructions, security}
+\studyhead{18}{Point to the Rule}{How fast does a copied rule go stale? 1,525 sections of US federal rules}{document control, instructions, single source, regulations}
 \begin{abstract}
-Teams write instruction files for people and for AI agents. The files often copy a rule from a standard, a policy or a manual. The source changes and the copy does not. This paper computes how fast the copies go stale. If a source rule changes every 14 months on average and the files get a review once a year, a file with one copied rule is stale \val{file1}\% of the time, and a file with three copied rules \val{file3}\%. A file that points to the rule and does not repeat it cannot go stale in this way. Its links can break, in \val{broken}\% of the cases with the same review, and a reader sees a broken link at once. The review itself has a limit: when changes arrive faster than one reviewer can read them, the queue has no end.
+Instructions for people and for AI agents often contain a copy of a rule. The copy is correct on the day that somebody makes it. This study measures how long it stays correct, with every version of \val{parts} parts of the US Code of Federal Regulations. Of \val{sec} sections that were in force on January 1, 2018, \val{s1}\% had changed after one year, \val{s5}\% after five and \val{s8}\% after eight. A document that quotes ten sections of one part has a stale rule after five years in \val{d10_5}\% of the cases. The section numbers were stable: almost none disappeared in the eight years. The exception came five weeks later, when one part lost \val{q_rm} of its \val{q_n} sections on one day.
 \end{abstract}
-\keywords{configuration management, documentation, AI agents, instructions, security}
+\keywords{document control, instructions, single source, regulations}
 
 \section{Question}
-An AI agent does what its instruction file says. A person who reads an old rule may feel a doubt, but an agent does not. The number of such files grows quickly, because they are easy to write. This paper asks three questions. How often is a copied rule wrong? How often must a team review a file to keep it correct? What happens to the reviewer when each file change needs approval?
+How fast does a document with copied rules become wrong, and does a pointer to the rule solve this?
 
 \section{Related work}
-Configuration management has a simple rule: one authority for each item, and references to it from other places. Saltzer and Schroeder state principles that apply to the write access of an agent, such as least privilege and complete mediation \citep{saltzer1975}. The control catalog of NIST asks for a baseline configuration and a control of changes \citep{nist80053}. This paper adds the time dimension: a copy that was correct on the day of approval becomes wrong at a rate that can be computed.
+Saltzer and Schroeder list the principles for safe systems. One of them is to keep a mechanism simple and in one place \citep{saltzer1975}. Security standards ask for the control and review of each document that has requirements \citep{nist80053}.
 
-\section{Model}
-A source rule changes at random with a rate of $\lambda=1/14$ a month. A file has $c$ copied rules and gets a review every $T$ months that corrects each copy. At a random time, the chance that at least one copy is stale is
-\begin{equation} P(c,T) = 1-\frac{1-e^{-c\lambda T}}{c\lambda T}. \end{equation}
-A simulation of a library with 40 files and staggered reviews gives the values for whole libraries. A pointer has a link that breaks with a chance of 0.4\% a month, and the file has three of them. The review queue has one person with 30 minutes a day and 10 minutes for each change. Changes arrive at random.
+\section{Data}
+The US government publishes its rules as the Code of Federal Regulations. The electronic edition keeps every version of each section since 2017, and marks each change as substantive or not \citep{ecfr}. The study uses \val{parts} parts that manufacturing and aviation use: airplane certification, design, maintenance and operation, worker safety, and the quality system for medical devices. They have \val{ver} versions of sections.
+
+\section{Method}
+The script takes each section in force on January 1, 2018 and looks for the first substantive change or removal after that date. A document that quotes $k$ sections takes $k$ random sections of one part, 6,000 times. The document is stale when one of them has changed.
 
 \section{Results}
-\tab{Share of files with at least one stale rule, and the review interval that holds the share at 10\% or less.}{lccc}{
-Copied rules & Review each 12 months & Review each 3 months & Interval for 10\% (months)\\\midrule
-1 & \val{file1} & \val{fq1} & \val{need1}\\
-3 & \val{file3} & \val{fq3} & \val{need3}\\
-5 & \val{file5} & \val{fq5} & \val{need5}}
+\tab{Documents with one stale rule or more (\%), by the number of copied sections.}{lccc}{
+Copied sections & After 1 year & After 3 years & After 5 years\\\midrule
+1 & \val{d1_1} & \val{d1_3} & \val{d1_5}\\
+3 & \val{d3_1} & \val{d3_3} & \val{d3_5}\\
+5 & \val{d5_1} & \val{d5_3} & \val{d5_5}\\
+10 & \val{d10_1} & \val{d10_3} & \val{d10_5}}
 
-\subsection{Copies go stale quickly}
-For one copy, the formula gives \val{st3}\% at three months, \val{st6}\% at six, \val{st12}\% at twelve and \val{st24}\% at twenty-four. The number of copies multiplies the rate (Table~\ref{tab}). A yearly review is common in policy and leaves two of three files with three copies in a wrong state.
+\subsection{One section is slow, ten are fast}
+A single section changes slowly: \val{never}\% had no change in eight years. The risk grows with each section that a document copies (Table~\ref{tab}).
 
-\subsection{More review does not scale}
-To hold the stale share at 10\%, files with three copies need a review each month. Forty files with a review each year take \val{h12} hours a year. A review each quarter takes \val{h3} hours. That is possible. A review each month for a few hundred files is not.
+\subsection{The speed depends on the rule}
+In five years, \val{pmin}\% of the sections for large airplanes changed, and \val{pmax}\% of those for worker safety (Figure~\ref{fig}).
 
-\subsection{The approval queue}
-With 30 minutes a day, one reviewer can read three changes. At two changes a day the queue is short. At 2.8 changes a day, a load of \val{u_mid}\%, about \val{q_mid} changes wait. At 3.5 a day, the load is \val{u_hi}\% and \val{q_hi} changes wait after 250 work days. A queue like this ends in one way: the reviewer approves without reading.
+\subsection{Changes come in groups}
+The \val{chg} changes fell on \val{days} combinations of part and date, and the busiest tenth of these holds \val{top10d}\% of the changes. One new rule can make many copies stale on one day.
 
-\fig{Left: stale files against the review interval. Right: changes that wait for one reviewer with 30 minutes a day.}
+\subsection{The address stays}
+In eight years only \val{r8}\% of the sections were removed. A pointer to the section number stays good for much longer than a copy of the text. But on February 4, 2026, five weeks after the end of the test, the part for medical devices lost \val{q_rm} of its \val{q_n} sections in one revision. A pointer to one of them now fails. That is a visible failure, and a stale copy fails without a sign.
+
+\fig{Left: documents with a stale rule against the age of the copy. Right: the sections of each part that changed within five years.}
 
 \section{Discussion}
-Three practices follow. First, write the pointer: the name of the rule, its place, and what to do if it cannot be read. Second, keep local text in the file only for local facts that have no other source, and give those an owner and a date. Third, spend the review time by risk. A change that gives an agent new write access needs a person. A change of wording can pass an automatic check and a sample.
-
-A pointer fails in the open. If the agent cannot open the source, it must stop and say so. An instruction that continues with its best guess brings the stale copy back.
+Point to the rule, and give its number and its date. Copy the text only where a reader has no access to the source, and then add the date of the copy and an owner. For an AI agent, a pointer has one more advantage: the agent reads the current text at the time of the work. The agent must be able to open the source, and it must say so if it cannot.
 
 \section{Limits}
-The change rate of 14 months is an assumption. Rules in a library change at different rates and often together. The model counts a stale rule as wrong, although many changes are small. It also assumes that a review finds each stale copy. A pointer has a cost that is not in the model: the reader must open one more document, and an agent uses more context.
+Federal rules are more stable than the instructions of most companies, so an internal rule can go stale faster. This study does not measure that. A change that counts as substantive can be small, and not every change affects each reader. A pointer has its own risk: the reader does not open it.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the versions service of the Electronic Code of Federal Regulations \citep{ecfr}. It is a work of the US government.}
 \end{document}

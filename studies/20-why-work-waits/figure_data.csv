@@ -1,0 +1,29 @@
+next_station,wait_hours,wait_while_station_busy,wait_while_station_free_and_shop_active,station_use_share_of_active_hours
+Machine 1 - Lapping,18241.1,4321.77,12134.8,0.259328
+Quality Check 1,15328.4,5150.45,8913.13,0.400222
+Machine 7- Laser Marking,8926.48,927.133,7108.28,0.113931
+Packing,8702.2,208.183,7518.32,0.035371
+Machine 27 - Grinding,4409.73,983.833,2995.37,0.243436
+Machine 12 - Grinding,3628.07,557.317,2771.13,0.129309
+Machine 3 - Round Grinding,2909.23,1281.08,1297.65,0.512546
+Machine 2 - Round Grinding,2427.03,935,1210.33,0.52772
+Machine 10 - Grinding,2261.12,621.4,1338.68,0.500047
+Machine 11 - Grinding,2085.55,194.017,1728.15,0.0933231
+Machine 9 - Turning & Milling,1741.12,611.317,956.717,0.440728
+Machine 15 - Turning,874.683,111.033,667.583,0.100978
+Machine 8 - Turning & Milling,750.867,241.383,460.883,0.4044
+Machine 4 - Turning & Milling,620.9,278.983,250.4,0.712555
+Machine 6 - Turning & Milling,599.1,231.617,289.033,0.624025
+Wire Cut - Machine 13,437.25,49.4333,326.567,0.0601991
+Machine 21 - Turning,389.367,1.5,364.483,0.00615148
+Machine 5 - Turning & Milling,327.05,22.2167,222.267,0.653723
+Machine 23 - Turning,231.217,0,209.2,0.00393866
+Machine 18 - Wire Cutting,168.283,10.5,133.267,0.0153787
+Machine 17 - Sinking,140.883,0,140.433,0.0056474
+Machine 26 - Flat Grinding,53.75,0,53.75,0.00230681
+Manual Deburring,51.4667,0,32.7667,0.00998761
+Machine 16 - Milling,25.5667,0,24.9167,0.0390704
+Machine 19 - Grinding,25.1833,0,25.1833,0.00692042
+Quality Check 2,21.6667,0,21.6667,0.0011534
+Machine 14 - Milling,12.4167,0,12.4167,0.0399334
+Machine 25 - Grinding,0.2,0,0.2,0.00346021

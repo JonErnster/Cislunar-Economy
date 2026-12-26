@@ -2,48 +2,47 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{16}{The Third Time Should Be a Decision}{Repeat acceptance of the same nonconformance on the same feature}{nonconformance, disposition, quality, process drift, tolerance}
+\studyhead{16}{The Third Time Should Be a Decision}{Does the same finding come back? 46,768 restaurant inspections in New York City}{repeat findings, inspection, corrective action, food safety}
 \begin{abstract}
-When a part does not meet the drawing but is still good for its use, a review group can accept it. The same feature often comes back with the same problem and gets the same answer. This paper compares two responses on \val{n} synthetic nonconformances. A catalog lets a new event pass if the feature has several past acceptances. With three past acceptances, the catalog covers \val{use3}\% of the events. It is wrong on \val{wr_t}\% of them where the tolerance is tighter than necessary, and on \val{wr_d}\% where the process drifts. The second response is a forced decision: at the third acceptance in a year, somebody must change the drawing or the process. If the change takes eight weeks, \val{cut8}\% of all the nonconformances never occur. If it takes 26 weeks, the value is \val{cut26}\%.
+An inspector finds a problem, the owner corrects it, and the next inspection finds it again. This study measures how often, in the public records of \val{insp} first inspections at \val{sites} restaurants in New York City. A finding comes back at the next yearly inspection in \val{rep}\% of the cases. The rates of all sites together would give \val{exp}\%. After one finding it comes back in \val{k1}\% of the cases, after two in a row in \val{k2}\% and after three or more in \val{k3}\%. A second finding in a row is a sign that the correction did not reach the cause.
 \end{abstract}
-\keywords{nonconformance, disposition, quality, process drift, tolerance}
+\keywords{repeat findings, inspection, corrective action, food safety}
 
 \section{Question}
-A repeat acceptance has two possible meanings. The tolerance can be tighter than the function needs. Then each event is waste, and the drawing is the problem. Or the process can move slowly away from the target. Then each acceptance is a warning, and a later event will not be acceptable. The record looks the same in both cases. This paper asks which rule treats both correctly.
+Does a repeat finding tell more about the next inspection than a first one, and when must a team stop the usual correction and make a decision?
 
 \section{Related work}
-Shewhart separated variation that belongs to a process from variation with a cause that can be found and removed \citep{shewhart1931}. A series of acceptances on one feature is a signal of the second type, and the disposition of each part alone cannot see it. Repenning and Sterman showed how an organization rewards the fast repair of each event and does not see the missing repair of the cause \citep{repenning2001}.
+Repenning and Sterman explain the trap: a quick repair removes the symptom and takes the time that the real solution needs \citep{repenning2001}. Shewhart separates a common cause from a special one \citep{shewhart1931}. A finding that comes back at the same place points to a cause at that place.
 
-\section{Model}
-There are \val{feat} features and 156 weeks. A share of 80\% are ordinary, with a chance of a nonconformance of 0.4\% a week. Fourteen percent have a tolerance that is too tight, and 6\% have a process that drifts. Both have a chance of 4.5\% a week. The chance that an event is not acceptable is 12\% for ordinary features and 2\% for tight ones. For drifting features it increases with time:
-\begin{equation} \Pr(\text{not acceptable at week }t) = \min\{0.8,\;0.06+0.004\,t\}. \end{equation}
-The catalog accepts an event if the feature has at least $k$ acceptances in the last 52 weeks and no rejection in its history. The third-strike rule starts a change at the third acceptance in 52 weeks. The change is effective after 8 or 26 weeks and works in 85\% of the cases.
+\section{Data}
+The city publishes the findings of each inspection for about the last three years \citep{nycrest}. A restaurant with a high score gets a second visit soon after the first. This study uses only the first inspection of each yearly cycle, so a second visit does not count as a repeat. It has \val{insp} inspections and \val{find} findings of \val{codes} kinds, or \val{per} for each inspection. The median time between two inspections is \val{gap} months.
+
+\section{Method}
+For each restaurant and kind of finding, the script counts the number of inspections in a row with that finding. It then looks at the next inspection. The comparison is the share of all inspections with that kind of finding. The interval comes from 500 resamples of the restaurants. The table compares each kind with itself, because common kinds fill the group with many repeats.
 
 \section{Results}
-\tab{A catalog of past acceptances. A wrong accept is an event that a full review would reject.}{lccc}{
-Past acceptances necessary & Events covered (\%) & Wrong accepts (\%) & Rejection within 26 weeks (\%)\\\midrule
-2 & \val{use2} & \val{wrong2} & \val{risk2}\\
-3 & \val{use3} & \val{wrong3} & \val{risk3}\\
-5 & \val{use5} & \val{wrong5} & \val{risk5}}
+\tab{The eight most common kinds of finding: share of all inspections, and chance to come back (\%).}{lccc}{
+Kind of finding & All inspections & After one & After two or more\\\midrule
+\rows{rowsT}}
 
-\subsection{Repeats are concentrated}
-Review accepts \val{acc}\% of the events. Of the acceptances, \val{rep}\% are the third or later one for the same feature in a year. The top tenth of the features holds \val{top10}\% of all acceptances.
+\subsection{A finding is more likely where it was before}
+Of \val{pairs} findings with a next inspection, \val{rep}\% came back (\val{rep_lo} to \val{rep_hi}), against \val{exp}\% from the rates of all sites.
 
-\subsection{The catalog is safe on average and unsafe where it counts}
-The mean rate of wrong accepts looks small (Table~\ref{tab}). The mean hides two groups. On tight features the catalog is right almost always, with \val{wr_t}\% wrong. On drifting features it is wrong in \val{wr_d}\% of the cases. A higher threshold decreases the coverage quickly and does not remove the problem, because a drift gives a good history before it gives a bad part.
+\subsection{Each repeat adds to the chance}
+After two in a row the chance is \val{k2}\% (\val{n2} cases), and after three or more it is \val{k3}\% (\val{n3} cases). The common kinds explain only a part of this: their rate at all sites is \val{b2}\% (Figure~\ref{fig}). For \val{rise} of the \val{ntop} kinds in Table~\ref{tab}, the chance after two is higher than after one. The mean of the eight goes from \val{w1} to \val{w2}\%.
 
-\subsection{The forced decision}
-The third-strike rule asks for \val{dec} decisions in three years, on \val{decp}\% of the features. With a delay of eight weeks it prevents \val{cut8}\% of the events and \val{badcut8}\% of the events that are not acceptable. With a delay of 26 weeks the values are \val{cut26} and \val{badcut26}\%. The rule works for both groups, because the decision looks at the cause: for a tight feature it changes the drawing, and for a drifting feature it changes the process.
+\subsection{Some kinds stay more than others}
+Signs of mice are in \val{spb}\% of all inspections and in \val{spr}\% of the inspections after such a finding. For unclean surfaces that do not touch food, the two numbers are almost equal, because this finding is common everywhere.
 
-\fig{Left: the coverage of the catalog and its error on drifting features. Right: weekly nonconformances with no rule and with the third-strike rule.}
+\fig{Left: the chance that a finding comes back, by the number of times in a row. Gray is the rate of the same kinds at all sites. Right: each kind after one finding, against all sites.}
 
 \section{Discussion}
-The catalog makes a review faster. The forced decision makes it unnecessary. If a group wants a catalog, it should use it only for features where a measurement shows that the process is stable. A count of past acceptances does not show that.
+The first finding asks for a correction. The second one in a row asks for a different one, since the first did not hold. By the third, the chance to see it again is about one half, and a repeat of the same correction is a choice to accept it. A team can use this as a rule: the third time, somebody with authority changes the process, the design or the limit, or signs for the risk.
 
-The third strike must have one owner and a date. The owner has three permitted answers: change the drawing, change the process, or state why neither is possible and who accepts the next event. A fourth answer, accept again and wait, is what the rule removes.
+The same rule fits a part that fails inspection again at the same feature.
 
 \section{Limits}
-The shares of tight and drifting features are inputs, and the result depends on them. The model has perfect detection of each event and a perfect review. A change to a drawing has a cost and a risk that this model does not include. In a regulated industry a person with the correct authority must make each disposition, and no rule in this paper replaces that person.
+Three years give most restaurants only two or three yearly inspections, so long rows are rare. The file leaves out restaurants that closed, and those can have more repeats. Inspectors differ, and an inspector who knows the history can look harder at the same place. The kinds are broad: two findings with one code can have different causes. The data does not show what the owner did.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the inspection table of the New York City Department of Health and Mental Hygiene, dataset 43nn-pn8j \citep{nycrest}, under the terms of use of NYC Open Data. This study reports no business.}
 \end{document}

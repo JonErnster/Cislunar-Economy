@@ -2,54 +2,49 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{24}{Installs Do Not Show Reuse}{How to measure if ideas travel between people}{knowledge transfer, reuse, diffusion, measurement, internal tools}
+\studyhead{24}{Installs Do Not Show Reuse}{82 million installs of 8,296 Homebrew packages, and who asked for them}{diffusion, software reuse, metrics, open source}
 \begin{abstract}
-A team that shares tools in a library often reports installs. This paper compares three synthetic libraries with equal installs and very different behavior. In the first, authors build on the work of each other, and other authors reuse \val{wide_r}\% of the tools. In the second, one author dominates, and the share is \val{star_r}\%. In the third, each author works alone, and the share is \val{silo_r}\%. Installs are the same in all three. The paper gives three measures that separate them, shows that a forecast from an early adoption curve is within 20\% of the truth in only \val{f20}\% of the cases, and computes the size of a pilot that can show an effect: \val{n5080} handoffs in each group to find a rise in reuse from 50 to 80\%.
+A library of shared tools often reports its installs as proof that people reuse them. This study compares three numbers for \val{n} packages of Homebrew, a package manager for Mac and Linux: all installs, installs that a person asked for, and the number of other packages that use it. In 90 days there were \val{inst} million installs. A person asked for \val{reqp}\% of them. The others came along with something else. No other package uses \val{zero}\% of the packages. The rank correlation between installs and use by others is \val{c_id}. It is \val{c_rd} for the installs that a person asked for. One count cannot stand for the other.
 \end{abstract}
-\keywords{knowledge transfer, reuse, diffusion, measurement, internal tools}
+\keywords{diffusion, software reuse, metrics, open source}
 
 \section{Question}
-A library of prompts, scripts or templates has a purpose: one person solves a problem and others do not have to solve it again. Installs do not measure that, in particular when a default setting installs the library for everyone. This paper asks which measure shows that ideas move between people, and how large a trial must be.
+If a tool has many installs, does it mean that people want it, or that others build on it?
 
 \section{Related work}
-Szulanski described the transfer of practice inside a firm as sticky and found causes in the knowledge and the relation and not in the motivation \citep{szulanski1996}. Argote and Ingram connect transfer with tools and routines that move together \citep{argote2000}. Rogers and Bass describe adoption over time with a curve that has the form of an S \citep{rogers2003,bass1969}. Haefliger, von Krogh and Spaeth studied reuse in open source projects from the code and from interviews, so they saw reuse directly \citep{haefliger2008}.
+Rogers describes adoption as a choice of a person, in steps from knowledge to use \citep{rogers2003}. Bass models the growth from the number of adopters \citep{bass1969}. Code reuse is different: it is work that builds on other work \citep{haefliger2008}. Argote and Ingram show that such transfer inside firms is difficult and valuable \citep{argote2000}.
 
-\section{Model}
-A library has 60 tools from eight authors and 100 references. A reference is an event in which one tool uses another. Two inputs change: how much one author dominates the authorship, and the chance that a reference goes to a tool of another author. The measures are:
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Reuse by others.} The share of the tools that a tool of another author refers to.
-\item \textbf{Concentration.} With $q_a$ the share of these cross references that author $a$ makes,
-\begin{equation} H = \sum_a q_a^2, \end{equation}
-which is 1 if one author makes all of them.
-\item \textbf{Reuse without the top referrer.} The first measure again, without the author whose absence decreases it the most.
-\end{itemize}
-Each library type has 2,000 random examples.
+\section{Data}
+Homebrew publishes the installs of each package for the last 90 days, and separately the installs ``on request'', where a person typed the name of the package \citep{homebrew}. The formula list gives the packages that each one needs to run. The study uses the \val{n} packages that are active, and the counts from \val{d0} to \val{d1}.
+
+\section{Method}
+The reuse of a package is the number of other packages in the library that list it as a direct dependency. The study compares the ranks of the three numbers, and it looks at the 100 packages with the most installs.
 
 \section{Results}
-\tab{Three libraries with the same number of tools, references and installs.}{lccc}{
-Library & Reused by others (\%) & Concentration $H$ & Without the top referrer (\%)\\\midrule
-Many authors share & \val{wide_r} & \val{wide_h} & \val{wide_d}\\
-One author dominates & \val{star_r} & \val{star_h} & \val{star_d}\\
-Each author alone & \val{silo_r} & \val{silo_h} & \val{silo_d}}
+\tab{Packages by number of installs in 90 days.}{lcc}{
+Installs & Packages & Used by another package (\%)\\\midrule
+Fewer than 100 & \val{bn0} & \val{b0}\\
+100 to 999 & \val{bn1} & \val{b1}\\
+1,000 to 9,999 & \val{bn2} & \val{b2}\\
+10,000 to 99,999 & \val{bn3} & \val{b3}\\
+100,000 or more & \val{bn4} & \val{b4}}
 
-\subsection{Reuse separates the libraries}
-All three libraries reach \val{inst} installs. The first measure finds the library in which each author works alone (Table~\ref{tab}). It does not separate the first two well. The concentration and the third measure do. In the library with one dominant author, reuse falls from \val{star_r} to \val{star_d}\% without that person. The library depends on one enthusiast.
+\subsection{Most installs are passengers}
+For \val{t_low} of the 100 most installed packages, a person asked for less than 10\% of the installs. For \val{t_hi} of them it was more than 90\% (Figure~\ref{fig}). The other 24 lie between.
 
-\subsection{Early curves do not predict}
-The next test fits an S curve to the first 15 weeks of a known curve with small noise and predicts week 40. The error has an 80\% range from $\val{f10}$ to $\val{f90}$\%. Only \val{f20}\% of the predictions are within 20\% of the truth. Before the curve bends, many final levels fit the data equally well.
+\subsection{Two packages with similar counts}
+The package \val{exA} had \val{exAi} installs. A person asked for \val{exAr}\% of them, and \val{exAd} packages in the library use it. The package \val{exB} had \val{exBi} installs. A person asked for \val{exBr}\% of them, and \val{exBd} packages use it. Both are a success. One is a tool for people and the other is a part for builders.
 
-\subsection{Size of a pilot}
-A handoff is one event in which a person receives a tool or a method from another. A trial can assign each handoff at random to the usual way or to a new way, such as a short card with an example, and then count reuse after four weeks. To find a rise from 50 to 80\% with 80\% power, each group needs \val{n5080} handoffs. At ten handoffs a week that takes \val{wk} weeks. A rise from 50 to 60\% needs \val{n5060} in each group. A pilot with ten handoffs in each group shows nothing except a very large effect.
+\subsection{Different winners}
+The 100 most installed packages share \val{over} names with the 100 most reused. The 100 most requested share only \val{overb}.
 
-\fig{Left: reuse by other authors, with all authors and without the top referrer. Right: handoffs in each group against the reuse rate that the pilot must find.}
+\fig{Left: installs and reuse for each package, with logarithmic scales. Right: the share of installs that a person asked for, for the 100 most installed packages.}
 
 \section{Discussion}
-A report on a library should replace the install count with one sentence: this month, a certain number of people used a tool that another person made, for the first time. That number is small in the beginning. It is also the only one that shows the purpose of the library.
-
-If reuse depends on one person, the next action is not more promotion. It is a second person who refers to the work of others. If each author works alone, look at the handoff. A tool with one example and one named contact travels better than a list, or so the literature on transfer suggests. The pilot can test it.
+Installs are easy to count and answer no question alone. Two more numbers help. The number of people who asked for a tool shows if they want it. The number of other tools that build on it shows if the idea travels. A team that shares scripts, templates or AI skills can record both: who opened it by choice, and what other work names it as a source.
 
 \section{Limits}
-References between tools are a proxy. A person can copy an idea and leave no reference, and a tool can refer to another one that nobody opens. The three libraries are extreme cases, and real ones lie between them. The installs in the model are independent of reuse by design. In a library that people install by choice, installs carry some information.
+Homebrew counts events and not people, and automatic build servers add many of them, also with a typed name. Users can turn the counts off. Reuse here means use by another package in the same library. A tool that people use in their own scripts does not show, so zero dependents does not mean zero reuse. A package that needs many others also raises their counts by design. The counts change each day.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the public formula list and the anonymous install counts of Homebrew \citep{homebrew}. The counts hold no person.}
 \end{document}

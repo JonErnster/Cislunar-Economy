@@ -2,51 +2,46 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{11}{Late Before the Queue}{How much lateness can a shop remove when some jobs arrive late?}{job shop, order release, due dates, workload control, simulation}
+\studyhead{11}{Late Before the Queue}{How much airline lateness came in with the aircraft? 7 million US flights in 2024}{delay propagation, buffers, turnaround, airline operations}
 \begin{abstract}
-A job that enters the shop after its need date is late on any schedule. This paper uses a job shop simulation to separate that part of the lateness from the part that the shop can control. In the synthetic shop, \val{base}\% of the jobs finish late and \val{entry}\% enter late, so \val{frac}\% of the late jobs were lost before their first queue. A shop with no queue at all still has \val{none}\% late. A limit on open jobs changes the result by $\val{wip_d}$ points, which is no gain. Twenty percent more speed changes it by $\val{cap20_d}$ points. Entry of each job at least 30 days before its need date changes it by $\val{early30_d}$ points. The date of entry is the strongest lever, and it does not belong to the shop.
+A team is often measured on lateness that started before the work arrived. This study measures that share for US airlines, where the records give a cause for each late flight. In 2024, \val{late}\% of \val{n} flights arrived 15 minutes late or more. A late inbound aircraft was a part of the delay in \val{touch}\% of the late flights. Without those minutes, \val{gone}\% of the late flights would have been on time. The planned time on the ground decides if a delay travels. If an aircraft comes in 30 to 60 minutes late, the next flight is late in \val{l30}\% of the cases with a planned stop of 30 to 45 minutes, and in \val{l90}\% with 90 to 120 minutes.
 \end{abstract}
-\keywords{job shop, order release, due dates, workload control, simulation}
+\keywords{delay propagation, buffers, turnaround, airline operations}
 
 \section{Question}
-A shop receives a score for on-time delivery. The score mixes two different things: how the shop runs, and when the work arrives. If a large part of the work arrives late, then better control of the floor cannot reach the target, and the people who work there will try levers that cannot work. This paper asks for an upper limit. What would the score be if the shop had no queue at all? How do the usual levers compare with that limit?
+How much of the lateness did a flight inherit, and what stops it from moving to the next one?
 
 \section{Related work}
-Order release is a large field. A review names many methods that hold jobs back to keep the floor calm \citep{bergamaschi1997}, and a later study shows that the release method can lose on the total time what it gains on the floor \citep{land1998}. CONWIP limits the open jobs with one number \citep{spearman1990}. Baker showed that the due date rule and the sequence rule act together, so a study must state how due dates are set \citep{baker1984}. Most of this work gives each job a due date in the future. This paper does not.
+Delay propagation through aircraft is well known in airline research. AhmadBeygi and others showed how the links in a schedule can multiply one delay \citep{ahmadbeygi2008}. Job shops have the same structure: a late input gives a late output unless there is slack between them \citep{hopp2011}.
 
-\section{Model}
-The shop has six work centers with one machine each. Jobs arrive in irregular clusters, one a day on average, and visit two to five centers in random order. The mean load is 75\%. Each center serves its queue in order of arrival. The slack of a job at entry is its need date minus its entry date. A quarter of the jobs enters with negative slack. The others have a gamma slack plus 1.5 times their work content. The simulation has 16 runs, and each case uses the same jobs. That gives \val{n} jobs after the first and last jobs of each run are removed. The limit is simple to state. If job $i$ enters at $t_i$, has work content $p_i$ and need date $d_i$, then
-\begin{equation} \Pr(\text{late}) \;\ge\; \Pr(t_i+p_i>d_i) \;\ge\; \Pr(t_i>d_i) \end{equation}
-for every schedule and every number of machines at the same speed.
+\section{Data}
+The study uses all \val{all} domestic flights that the large US airlines reported for 2024 \citep{bts2024}. After removal of canceled and diverted flights, \val{n} remain. For each flight that is 15 minutes late or more, the airline reports the minutes for five causes. One of them is a late aircraft.
+
+\section{Method}
+The first test subtracts the late-aircraft minutes from each late flight and asks if it would still be 15 minutes late. The second test links each flight to the flight before with the same aircraft on the same day, if the airports fit. This gives \val{pairs} pairs. The script then compares the chance of a late arrival by the planned time on the ground, for aircraft that came in on time and for aircraft that came in 30 to 60 minutes late (\val{nlt} pairs).
 
 \section{Results}
-\tab{Share of late jobs for each lever. The interval is for the paired difference over 16 runs.}{lccc}{
-Case & Late (\%) & Change (points) & 95\% interval\\\midrule
-As it is & \val{base} & -- & --\\
-Limit of 30 open jobs & \val{wip} & $\val{wip_d}$ & $\val{wip_lo}$ to $\val{wip_hi}$\\
-20\% more speed & \val{cap20} & $\val{cap20_d}$ & $\val{cap20_lo}$ to $\val{cap20_hi}$\\
-Enter 10 days before the need date & \val{early10} & $\val{early10_d}$ & $\val{early10_lo}$ to $\val{early10_hi}$\\
-No queue at all & \val{none} & $\val{none_d}$ & $\val{none_lo}$ to $\val{none_hi}$\\
-Enter 30 days before the need date & \val{early30} & $\val{early30_d}$ & $\val{early30_lo}$ to $\val{early30_hi}$}
+\tab{The next flight arrives late (\%), by planned time on the ground.}{lcccccc}{
+Minutes between flights & 30--45 & 45--60 & 60--75 & 75--90 & 90--120 & 120--180\\\midrule
+Aircraft came in on time & \val{o30} & \val{o45} & \val{o60} & \val{o75} & \val{o90} & \val{o120}\\
+Aircraft 30 to 60 min late & \val{l30} & \val{l45} & \val{l60} & \val{l75} & \val{l90} & \val{l120}}
 
-\subsection{The limit}
-The shop with no queue finishes \val{none}\% of the jobs late (Table~\ref{tab}). No rule, limit or schedule can do better at this speed. The part that the shop can control is the difference, 16.3 points of 41.4.
+\subsection{A third was inherited}
+Late aircraft account for \val{m_la}\% of all reported delay minutes, more than the airline itself (\val{m_ca}\%), the air traffic system (\val{m_na}\%) or extreme weather (\val{m_we}\%). Without them the late share falls from \val{late} to \val{left}\%.
 
-\subsection{The usual levers}
-A limit of 30 open jobs does not decrease lateness, because a job that waits at the door is still waiting. The mean time from entry to finish is \val{flow} days for \val{work} days of work. More speed removes a real part of the lateness and needs capital or overtime.
+\subsection{Delay grows through the day}
+The first flight of an aircraft is late in \val{leg1}\% of the cases, the third in \val{leg3}\% and the sixth in \val{leg6}\%.
 
-\subsection{Earlier entry}
-If each job enters at least ten days before its need date, the shop gets approximately two thirds of the gain from 20\% more speed. With thirty days, the share falls to \val{early30}\%. One worry is that the early jobs crowd the others. The jobs that already had ten days of slack finish late in \val{stay0}\% of the cases before the change and \val{stay1}\% after it, so no harm is visible.
+\subsection{Slack stops it}
+With 30 to 45 minutes between flights, almost every late aircraft makes the next flight late (Table~\ref{tab}). With 90 to 120 minutes, about three of four recover. For an aircraft that comes in on time, a longer stop makes no difference.
 
-\fig{Left: late jobs for each case. Right: late jobs against slack at entry. The orange bars are jobs that entered after their need date.}
+\fig{Left: the late flights by the part of the late aircraft. Right: the chance that the next flight is late.}
 
 \section{Discussion}
-A shop should split its score in two. The first number is the share of jobs that enter with less slack than their work content. It belongs to the process that releases orders. The second number is the share of the other jobs that finish late. It belongs to the shop. Each owner then has a number that they can change. One combined number will start a debate between them each month.
-
-A need date in the past is also information. It can mean a real shortage, or a date that no person updated. The first case needs priority. The second case needs a correction, and it takes priority from the jobs that have a real need.
+A team that inherits its lateness should measure two numbers: how much came in and how much it added. The first number belongs in the plan. Slack costs money, so put it where late input is common, and leave the other stops short. A faster crew helps only with the second number.
 
 \section{Limits}
-The quarter of jobs that enter late is an input and not a finding. Each shop must count its own. The early-entry cases assume that the information for the job exists earlier, which is often the true constraint: a drawing or a material may not be ready. Work that enters early can also change before it starts. The model has no such changes. The mean load is moderate. At a higher load the shop controls a larger part of the lateness.
+The airlines report the causes themselves. A late aircraft has its own cause upstream, so the number shows where a delay moved and not who made it. The first test assumes that all other minutes stay the same. Aircraft with long stops also fly other routes than those with short stops, and the comparison does not correct for this.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the Reporting Carrier On-Time Performance file of the US Bureau of Transportation Statistics for 2024 \citep{bts2024}. It is a work of the US government.}
 \end{document}

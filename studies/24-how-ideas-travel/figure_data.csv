@@ -1,0 +1,6 @@
+installs_from,installs_to,packages,used_by_another_package_percent,installs_on_request_percent
+0,100,4043,5.24363,93.595
+100,1000,2315,16.5011,87.7198
+1000,10000,1161,30.491,72.8333
+10000,100000,576,60.2431,49.563
+100000,1e+09,201,91.0448,25.1915

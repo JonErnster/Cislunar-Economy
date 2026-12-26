@@ -2,56 +2,47 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{01}{A Weekly Board That Asks for Decisions}{Alarm rules, late decisions, and metrics that cancel}{control charts, decision theory, operations review, performance metrics}
+\studyhead{01}{A Weekly Board That Asks for Decisions}{False alarms on real weekly numbers: 15 US airlines in 2024}{control charts, dashboards, false alarms, airline delays}
 \begin{abstract}
-A weekly review shows a set of metrics to a group that can act. The review is useful only if the page tells the group when to act. This paper compares four alarm rules on synthetic weekly series with autocorrelation. A rule that tests the mean of the last four weeks finds a shift of one standard deviation after a median of \val{mean4_d1} weeks. The usual three-sigma limit needs \val{limit_d1} weeks. The price is \val{mean4_fa} false alarms a year against \val{limit_fa}. The number of metrics on the page has a larger effect: with 30 metrics the chance of a false alarm somewhere is \val{any30}\% each week, and with four metrics it is \val{any4}\%. A third result concerns totals. When hours move from one half of a total to the other half, the total stays flat and hides the change.
+A weekly board shows many numbers and asks people to react to the ones that moved. This study measures how often a real number moves enough to raise an alarm. The data holds \val{n} US flights of 2024, turned into one weekly metric for each of \val{air} airlines. Standard three-sigma limits fire in \val{mr}\% of the weeks for one metric, against \val{theory}\% in theory. A rule that reacts to a change of three points fires in \val{chg}\% of the weeks. With 15 metrics on the page, \val{any15}\% of the weeks have at least one three-sigma alarm. The total also hides its parts: in \val{flat_big} of the \val{flat} weeks in which the total moved less than one point, an airline moved more than five.
 \end{abstract}
-\keywords{control charts, decision theory, operations review, performance metrics}
+\keywords{control charts, dashboards, false alarms, airline delays}
 
 \section{Question}
-A review board can fail in two ways. It can call the group for noise, or it can stay silent while a real change continues. Most boards do not state which rule they use, so nobody can know the two error rates. This paper asks three questions. Which simple rule gives the least regret for a weekly metric? How does the number of metrics change the false alarm rate of the page? Can a stable total hide a change that needs a decision?
+A board with many metrics almost always has something red on it. How many of these alarms come from the rule and the number of metrics, and what does the total at the top of the page hide?
 
 \section{Related work}
-Shewhart introduced the control chart as an economic tool: the limits balance the cost of a search for a cause that does not exist against the cost of a missed cause \citep{shewhart1931}. The three-sigma limit is one point on that balance and not a law. Intervention analysis gives the correct treatment of a level shift in an autocorrelated series \citep{box1975}. The rules in this paper are simpler, because a person must be able to read them from a chart in a meeting.
+Shewhart gave the limits that separate common variation from a special cause \citep{shewhart1931}. The well-known rate of 0.27\% assumes independent normal data and known limits. Limits from a short history give more false alarms \citep{quesenberry1993}, and so do data with a memory from week to week \citep{alwan1988}.
 
-\section{Model}
-Each metric is a first-order autoregressive series with correlation $\rho=0.3$ and unit variance. A rule first sees 26 baseline weeks. Then it watches 52 live weeks. A rise in the metric is bad. The four rules are:
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Limit.} One week above the baseline mean plus $3\hat\sigma$, with $\hat\sigma$ from the mean moving range divided by 1.128.
-\item \textbf{Two in a row.} Two consecutive weeks above $2\hat\sigma$.
-\item \textbf{Four-week mean.} The mean of the last four weeks above $2 s\sqrt{f/4}$, where $s$ is the baseline standard deviation and
-\begin{equation} f = 1 + 2\sum_{j=1}^{3}\left(1-\tfrac{j}{4}\right)\rho^{j} \end{equation}
-corrects the variance of the mean for autocorrelation.
-\item \textbf{Limit or run of eight.} The limit rule, or eight weeks in a row above the baseline mean.
-\end{itemize}
-With $a$ false alarms a year and a mean delay of $d$ weeks, the regret of a rule is $R = a + r\,d$. The ratio $r$ is the cost of one late week divided by the cost of one false alarm. The experiment uses 6,000 series for each case.
+\section{Data}
+The Bureau of Transportation Statistics publishes one record for each domestic flight of the large US airlines \citep{bts2024}. A flight counts as disrupted if it arrived 15 minutes late or more, or if it was canceled or diverted. The metric is the disrupted share for each airline and week. The study uses 52 full weeks from January 1, 2024. The share for all airlines together has a mean of \val{tot}\% and moves between \val{tmin} and \val{tmax}\%.
+
+\section{Method}
+Three rules look at each metric. The first uses the 12 weeks before: the center is their mean, and the limits are three times the mean moving range divided by 1.128. The second compares the mean of the last four weeks with the 12 weeks before them. The third fires when the metric moves more than three points in one week. The rules run on the last \val{weeks} weeks. For a board with $k$ metrics, the script draws $k$ of the 15 airlines and counts the weeks with one alarm or more. It also puts the real weeks of each airline in a random order, which removes the memory and keeps the values.
 
 \section{Results}
-\tab{Four alarm rules on synthetic weekly series. Delay is in weeks after a step of 1 or 2 standard deviations.}{lcccc}{
-Rule & False alarms a year & Median delay, 1$\sigma$ & Mean delay, 1$\sigma$ & Median delay, 2$\sigma$\\\midrule
-Three-sigma limit & \val{limit_fa} & \val{limit_d1} & \val{limit_m1} & \val{limit_d2}\\
-Two in a row above 2$\sigma$ & \val{two_fa} & \val{two_d1} & \val{two_m1} & \val{two_d2}\\
-Four-week mean & \val{mean4_fa} & \val{mean4_d1} & \val{mean4_m1} & \val{mean4_d2}\\
-Limit or run of eight & \val{run8_fa} & \val{run8_d1} & \val{run8_m1} & \val{run8_d2}}
+\tab{Weeks with at least one alarm (\%), by the number of metrics on the page.}{lccccc}{
+Rule & 1 & 2 & 4 & 8 & 15\\\midrule
+Three sigma, theory & \val{ind1} & \val{ind2} & \val{ind4} & \val{ind8} & \val{ind15}\\
+Three sigma, real weeks & \val{any1} & \val{any2} & \val{any4} & \val{any8} & \val{any15}\\
+Moved three points & \val{chg1} & \val{chg2} & \val{chg4} & \val{chg8} & \val{chg15}}
 
-\subsection{Rule}
-Table~\ref{tab} shows the four rules. For a small and lasting shift, the four-week mean cuts the median delay in half. It is the better choice if one false alarm costs less than \val{ratio1} weeks of delay. For a large shift the advantage is small: all four rules react within three or four weeks, and the break-even falls to \val{ratio2} weeks.
+\subsection{One metric}
+Three-sigma limits fire in \val{mr}\% of the weeks, about \val{xth} times the theoretical rate. The same weeks in random order give \val{mix}\%, so the short history explains a part and the memory explains more. The correlation between one week and the next is \val{ac} on average. The four-week mean fires in \val{mean4}\% of the weeks. The three-point rule gives about \val{chg_yr} alarms a year for one metric.
 
-\subsection{Number of metrics}
-The limit rule raises an alarm on a quiet metric in \val{pweek}\% of the weeks. For $n$ independent metrics, the chance of at least one alarm is $1-(1-p)^n$. That gives \val{any4}\% for four metrics and \val{any30}\% for thirty. A group that sees thirty metrics will meet a false alarm in almost one week of three. It then learns to ignore the page.
+\subsection{Many metrics}
+Each metric adds alarms (Table~\ref{tab}). With the three-point rule and eight metrics, almost every week has an alarm.
 
-\subsection{Metrics that cancel}
-The last case splits a total of 100 hours into hours with a reason code and hours with no code. The share with no code rises by 12 points. The coded hours fall by \val{pair_drop}\% and look like an improvement. The total changes by $\val{pair_tot}$\%. The four-week rule on the uncoded part finds the change within 12 weeks in \val{pair_part}\% of the runs. The same rule on the total gives an alarm in \val{pair_sum}\% of the runs, which is close to its false alarm rate over the same period.
+\subsection{The total}
+In the week of January 15, 2024, the total moved by \val{exT} points. One airline moved by \val{exU} points and another by \val{exD} (Figure~\ref{fig}). This is common: in \val{both} of the \val{flat} flat weeks, one airline rose and another fell by more than three points.
 
-\fig{Left: regret against the relative cost of a late week, for one small shift a year. Right: one synthetic example in which the two parts of a total cancel.}
+\fig{Left: weeks with an alarm against the number of metrics. Right: the change of each airline in the week of January 15, 2024. The black line is the total.}
 
 \section{Discussion}
-Three design rules follow. First, write the alarm rule on the page, next to the metric. A page with no rule has unknown error rates. Second, keep the first page to a handful of metrics and move the others behind it. The number of metrics has more effect on false alarms than the choice of rule. Third, when a metric has a complement, show the pair. A fall in recorded losses is good news only if the unrecorded losses did not rise by the same quantity.
-
-The ratio $r$ is a decision and not a statistic. A group can set it with one question: how many weeks of delay would we accept to prevent one wasted investigation?
+An alarm on such a board says little by itself. Many of these alarms do have a cause, such as a storm. The practical question is whether somebody can act on it this week. A shorter page helps more than a better rule: go from 15 metrics to four, and give each one an owner and a decision that it can trigger. Show the parts next to the total.
 
 \section{Limits}
-The series have equal correlation and no season, trend or holiday effect. Metrics on a real page are correlated, so the chance of at least one false alarm is lower than the independent formula. The experiment has one shift a year and a step form. A slow drift favors the four-week mean and the run rule more than the table shows. The study does not test if a group makes better decisions with such a page. That test needs a group, a period without the page, and a record of the decisions.
+Airline delays have strong weather effects and a season, so other metrics can be calmer. The study has no record of real causes. It counts alarms and cannot say which ones were false. One year gives \val{weeks} test weeks.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the Reporting Carrier On-Time Performance file of the US Bureau of Transportation Statistics for 2024 \citep{bts2024}. It is a work of the US government.}
 \end{document}

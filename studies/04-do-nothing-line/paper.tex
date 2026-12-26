@@ -2,54 +2,46 @@
 \documentclass[11pt]{article}
 \usepackage{study}
 \begin{document}
-\studyhead{04}{Put a Price on Do Nothing}{Idle machine hours, a new machine, and the option that every capital request leaves out}{capital budgeting, capacity expansion, net present value, demand uncertainty}
+\studyhead{04}{Put a Price on Do Nothing}{How often did growth use up the spare capacity of US machine shops, 1972 to 2026?}{capital investment, capacity utilization, machine shops, forecasting}
 \begin{abstract}
-A capital request usually compares a new machine with no machine. It leaves out two options: the cost of no action, and the hours that the current machines stand idle. This paper prices four options for a synthetic cell in which \val{idle}\% of the available hours have no crew. Demand is uncertain. With no action, the expected lost margin over six years is \$\val{exp6} million, with an 80\% range from \$\val{exp6lo} to \$\val{exp6hi} million. A crew for the idle hours has the best net present value, $\val{flow}$ million dollars above no action. A new machine alone gives $\val{buy}$ million. After the idle hours have a crew, the machine adds $\val{addbuy}$ million, so it destroys value at the base margin. The ranking depends on the margin of one unit, and the paper gives the three margins at which the decision changes.
+A request for a new machine usually compares machines. The option to buy nothing often gets no line and no number. This study gives it one, for US machine shops as an industry. The Census Bureau reports that these plants run at \val{full}\% of full production and at \val{emer}\% of the level that is possible in a national emergency. Output must grow by \val{gF}\% to use up the first margin. The study asks how often that happened in \val{months} months of Federal Reserve data. Growth passed the margin within three years after \val{pF3}\% of all start months, within five years after \val{pF5}\% and within ten years after \val{pF10}\%.
 \end{abstract}
-\keywords{capital budgeting, capacity expansion, net present value, demand uncertainty}
+\keywords{capital investment, capacity utilization, machine shops, forecasting}
 
 \section{Question}
-A manager who asks for a machine must show that the machine pays. Two weak points are common in the request. The base case is a flat line, although demand moves and lost orders have a cost. The request also takes the staffed hours as the capacity, although the same machines could run longer. This paper asks how the ranking of the options changes when both points are corrected.
+How likely is it that a shop with the average amount of spare capacity outgrows it, and how soon?
 
 \section{Related work}
-Factory physics separates the capacity of a machine from the capacity of a staffed machine and treats utilization, variability and lead time together \citep{hopp2011}. The benefit of flexible capacity under uncertain demand is well known: a limited quantity of flexibility gives most of the benefit of full flexibility \citep{jordan1995}. Staffed hours are a flexible form of capacity, because a plant can add them in weeks and remove them again.
+Corrado and Mattey describe how capacity utilization is measured and what it can show \citep{corrado1997}. Factory physics explains why a shop does not want to run at 100\%: queues grow quickly near the limit \citep{hopp2011}.
 
-\section{Model}
-The cell can make 24 units a year with a crew on each hour, and makes 15 units with the crew of today. Demand starts at 11 units a year. The growth rate for each path is normal with a mean of 28\% and a standard deviation of 15\%. Monthly noise is lognormal. The horizon is 72 months and the simulation uses 20,000 paths. For option $k$ with monthly capacity $C_k(t)$ and cost $K_k(t)$, the value is
-\begin{equation} \mathrm{NPV}_k = \mathbb{E}\sum_{t=0}^{71}\frac{m\,\min\{D(t),C_k(t)\}-K_k(t)}{(1+i)^{t/12}} - I_k, \end{equation}
-with margin $m=\$0.45$ million a unit and discount rate $i=10\%$. The options are:
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{Do nothing.} Capacity stays at 15 units a year.
-\item \textbf{Staff the idle hours.} Capacity is 24 units a year after three months, for \$0.9 million a year.
-\item \textbf{Buy a machine.} Eight more units a year after 14 months, for \$5.4 million and \$0.4 million a year.
-\item \textbf{Both.}
-\end{itemize}
+\section{Data}
+The Federal Reserve publishes a monthly output index for machine shops, turned products and screws (NAICS 3327) from \val{first} to \val{last} \citep{g17}. The Census Bureau asks plants four times a year for their output as a share of two limits \citep{qpc}. Full production is the most that a plant can make with a realistic schedule and its present machines. National emergency production assumes that the plant can add people and shifts. The study uses the \val{nq} quarters from \val{q0} to \val{q1}. A plant ran \val{hours} hours a week on average, which is \val{clock}\% of the clock.
+
+\section{Method}
+With utilization $u$, output can grow by $1/u-1$ before it reaches the limit. This is \val{gF}\% for full production and \val{gE}\% for the emergency level. For each start month the script looks at the highest output in the next $h$ years. It counts the start months after which the growth passed the margin.
 
 \section{Results}
-\tab{Value of each option above do nothing, in \$ million, at a margin of \$0.45 million a unit.}{lcccc}{
-Option & Mean & 10th percentile & 90th percentile & Chance of a loss (\%)\\\midrule
-Staff the idle hours & $\val{flow}$ & $\val{flowlo}$ & $\val{flowhi}$ & \val{flowneg}\\
-Buy a machine & $\val{buy}$ & $\val{buylo}$ & $\val{buyhi}$ & \val{buyneg}\\
-Both & $\val{both}$ & $\val{bothlo}$ & $\val{bothhi}$ & \val{bothneg}}
+\tab{What happened after each start month since 1972 (\% of start months, and median growth in \%).}{lcccc}{
+Years after the start & Past full & Past emergency & Lower output & Median growth\\\midrule
+1 & \val{pF1} & \val{pE1} & \val{dn1} & \val{md1}\\
+3 & \val{pF3} & \val{pE3} & \val{dn3} & \val{md3}\\
+5 & \val{pF5} & \val{pE5} & \val{dn5} & \val{md5}\\
+7 & \val{pF7} & \val{pE7} & \val{dn7} & \val{md7}\\
+10 & \val{pF10} & \val{pE10} & \val{dn10} & \val{md10}}
 
-\subsection{No action has a cost}
-Demand first passes the staffed capacity after a median of \val{cross} months. The expected loss is \val{lost1} units in year one, \val{lost3} in year three and \val{lost6} in year six. The loss is small when the request is written and large when the machine would arrive. A request that shows only the first year will always favor no action.
+\subsection{Doing nothing was often sufficient}
+In five of six cases, three years of growth did not use up the margin to full production. The output was lower after three years in \val{dn3}\% of the cases. The emergency margin lasted five years in almost every case.
 
-\subsection{Order of the options}
-Table~\ref{tab} shows that the idle hours come first. They need no capital, start in three months, and stop if demand does not come. The machine has a positive mean when it stands alone, but its value comes from units that the idle hours could also make. After those hours have a crew, the machine is worth $\val{addbuy}$ million.
+\subsection{The recent years are calmer}
+Most of the strong growth came in the 1990s. For start months since 2000, growth passed the margin within three years in \val{r3}\% of the cases and within five years in \val{r5}\%. The output of the last 12 months is \val{since}\% against the year 2000, and \val{last} is \val{frompeak}\% against the peak of \val{peak}.
 
-\subsection{Margins that change the decision}
-The margin is the input that people dispute most. The model gives the margins at which each decision changes. Idle hours pay above \$\val{be_flow} million a unit. A machine alone pays above \$\val{be_buy} million. A machine after the idle hours pays only above \$\val{be_add} million. A group that cannot agree on the margin can perhaps agree on which side of these three values it is.
-
-\fig{Left: median demand with an 80\% band, against the two capacities. Right: value above do nothing for each margin.}
+\fig{Left: output of US machine shops. Right: the share of start months after which growth passed each margin.}
 
 \section{Discussion}
-A good request has four lines. The first line is the expected loss with no action, for each year and with a range. The second line is the best option that needs no capital. The third line is the machine, valued after the second line and not before it. The fourth line is the break-even margin. The paper does not say that machines are a bad purchase. With faster growth or a higher margin, the third line becomes positive, and the same table shows it.
-
-It is also useful to state a trigger. For example: buy the machine when demand stays above 90\% of the full capacity for six months. A trigger turns a debate about a forecast into a measurement.
+A capital request can carry one more row: do nothing, with the chance that the present machines are sufficient over the life of the plan. If the chance is high, the new machine must earn its price in another way, such as quality, labor or a part that no present machine can make. The gap between the two limits is also an option. A second shift is easier to undo than a machine purchase.
 
 \section{Limits}
-All inputs are made up. The model has one product and one resource, so it cannot show a bottleneck that moves. It assumes that a crew can be found in three months and that lost demand never comes back. It includes no tax, no resale value and no cost of overtime. A lead time that grows as utilization approaches one would add a cost to no action before demand passes the capacity, so the loss here is a low estimate in that respect.
+The industry is a sum of thousands of shops. One shop has larger moves in both directions, so its chances can be very different. The test uses the present utilization for every start month, because this set has only recent quarters of the survey for this industry. It also assumes a constant capacity. The start months overlap, so 55 years hold only a few independent periods of ten years.
 
-\studytail{All data in this paper is synthetic. No number describes a real company, plant, product or person.}
+\studytail{The data is the G.17 release of the Federal Reserve Board \citep{g17} and the Quarterly Survey of Plant Capacity Utilization of the US Census Bureau \citep{qpc}. Both are works of the US government.}
 \end{document}
